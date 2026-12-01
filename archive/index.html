@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/vice-theme.css?v=15">
+  <link rel="stylesheet" href="/assets/vice-theme.css?v=23">
   <link rel="stylesheet" href="/assets/vice-game.css?v=32">
   <style>
     /* =====================================================================
@@ -86,8 +86,9 @@
       background: rgba(255, 245, 238, 0.08);
     }
     .ar-jump-btn.active {
-      background: linear-gradient(135deg, var(--vc-pink), var(--vc-orange));
-      color: #FFF5EE;
+      background: var(--vc-grad);
+      color: var(--vc-on-hot);
+      font-weight: 800;
       box-shadow: 0 6px 18px rgba(255, 46, 136, 0.34);
     }
     .ar-jump-btn.active em {
@@ -166,30 +167,30 @@
       opacity: 1;
     }
 
-    /* Curated Era Palettes (echoing the exact old archive hues + 2026 Vice City) */
+    /* Unified Vice City Era Palettes (all harmonized to main-site hues) */
     .ar-card--2026 {
       --card-bg:
-        radial-gradient(520px 320px at 88% 14%, rgba(255, 211, 107, 0.22), transparent 68%),
-        linear-gradient(135deg, #240840 0%, #6D145C 52%, #B82563 100%);
+        radial-gradient(520px 320px at 88% 14%, rgba(255, 138, 42, 0.24), transparent 68%),
+        linear-gradient(135deg, #1B0A2E 0%, #3A0F5E 48%, #B3236F 100%);
       --card-accent: #21E6D1;
     }
     .ar-card--2024 {
       --card-bg:
-        radial-gradient(520px 320px at 88% 14%, rgba(241, 179, 165, 0.30), transparent 68%),
-        linear-gradient(135deg, #3A1008 0%, #8A2611 52%, #CF3F1F 100%);
+        radial-gradient(520px 320px at 88% 14%, rgba(255, 211, 107, 0.24), transparent 68%),
+        linear-gradient(135deg, #1B0A2E 0%, #3A0F5E 52%, #8C1B58 100%);
       --card-accent: #FFD36B;
     }
     .ar-card--2023 {
       --card-bg:
-        radial-gradient(520px 320px at 88% 14%, rgba(114, 164, 255, 0.26), transparent 68%),
-        linear-gradient(135deg, #04133D 0%, #0335B1 58%, #1A52DB 100%);
-      --card-accent: #9EC5FF;
+        radial-gradient(520px 320px at 88% 14%, rgba(33, 230, 209, 0.22), transparent 68%),
+        linear-gradient(135deg, #12051F 0%, #2A0B45 56%, #45146E 100%);
+      --card-accent: #21E6D1;
     }
     .ar-card--2022 {
       --card-bg:
-        radial-gradient(520px 320px at 88% 14%, rgba(82, 230, 176, 0.22), transparent 68%),
-        linear-gradient(135deg, #051B14 0%, #0C4130 58%, #15664C 100%);
-      --card-accent: #7CF2C6;
+        radial-gradient(520px 320px at 88% 14%, rgba(255, 46, 136, 0.22), transparent 68%),
+        linear-gradient(135deg, #12051F 0%, #24103B 54%, #52135E 100%);
+      --card-accent: #FF8A2A;
     }
 
     .ar-card-copy {
@@ -251,8 +252,8 @@
       height: 44px;
       padding: 0 22px;
       border-radius: 10px;
-      background: #FFF5EE;
-      color: #12051F;
+      background: var(--vc-grad);
+      color: var(--vc-on-hot);
       font-family: var(--font-cond);
       font-size: 14.5px;
       font-weight: 800;
@@ -261,13 +262,13 @@
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 10px 26px rgba(255, 46, 136, 0.32);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, box-shadow 0.18s ease;
     }
     .ar-visit-btn:hover {
       transform: translateY(-2px);
-      background: #FFFFFF;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 32px rgba(255, 46, 136, 0.48);
     }
     .ar-sec-btn {
       display: inline-flex;
@@ -783,7 +784,7 @@
     </section>
   </main>
 
-  <script src="/assets/vice-district.js?v=16"></script>
+  <script src="/assets/vice-district.js?v=23"></script>
   <script src="/assets/vice-game.js?v=58"></script>
   <script>
     (function () {

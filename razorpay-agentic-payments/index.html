@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/vice-theme.css?v=15">
+  <link rel="stylesheet" href="/assets/vice-theme.css?v=23">
   <link rel="stylesheet" href="/assets/vice-game.css?v=32">
   <style>
     /* =====================================================================
@@ -17,7 +17,7 @@
     .dv-hero {
       padding: clamp(32px, 5.5vh, 60px) 0 clamp(44px, 6.5vh, 72px);
       background:
-        linear-gradient(180deg, rgba(255, 138, 42, 0.08) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(255, 46, 136, 0.08) 0%, transparent 55%),
         repeating-linear-gradient(90deg, rgba(255, 245, 238, 0.025) 0 1px, transparent 1px 64px);
     }
     .dv-hero-grid {
@@ -30,14 +30,14 @@
     /* Interactive MCP Streaming Terminal + Spend-Cap Guardrail */
     .dv-term {
       border-radius: 18px;
-      border: 1px solid rgba(255, 138, 42, 0.44);
-      background: #0C0417;
-      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 138, 42, 0.12);
+      border: 1px solid rgba(255, 46, 136, 0.42);
+      background: var(--vc-night);
+      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 46, 136, 0.12);
       overflow: hidden;
     }
     .dv-term-bar {
       padding: 11px 16px;
-      background: rgba(27, 10, 46, 0.92);
+      background: var(--vc-panel);
       border-bottom: 1px solid var(--vc-line);
       display: flex;
       align-items: center;
@@ -46,10 +46,10 @@
       font-size: 11px;
       color: var(--vc-ink-3);
     }
-    .dv-term-bar strong { color: var(--vc-orange); font-weight: 600; letter-spacing: 0.08em; }
+    .dv-term-bar strong { color: var(--vc-teal); font-weight: 600; letter-spacing: 0.08em; }
     .dv-guard {
       padding: 13px 16px;
-      background: rgba(255, 138, 42, 0.07);
+      background: rgba(255, 46, 136, 0.08);
       border-bottom: 1px solid var(--vc-line);
       display: flex;
       align-items: center;
@@ -65,7 +65,7 @@
       color: var(--vc-ink-2);
     }
     .dv-guard label b { color: var(--vc-gold); font-size: 13px; margin-left: 6px; }
-    .dv-guard input { flex: 1 1 140px; accent-color: var(--vc-orange); cursor: pointer; }
+    .dv-guard input { flex: 1 1 140px; accent-color: var(--vc-pink); cursor: pointer; }
     .dv-prompts {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -77,18 +77,18 @@
       padding: 10px 12px;
       border-radius: 9px;
       border: 1px solid var(--vc-line);
-      background: rgba(27, 10, 46, 0.56);
+      background: var(--vc-panel);
       transition: all 0.16s ease;
     }
     .dv-pbtn:hover { border-color: var(--vc-line-hi); transform: translateY(-1px); }
-    .dv-pbtn.active { border-color: var(--vc-orange); background: rgba(255, 138, 42, 0.16); }
+    .dv-pbtn.active { border-color: var(--vc-pink); background: rgba(255, 46, 136, 0.16); }
     .dv-pbtn b { display: block; font-family: var(--font-cond); font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--vc-ink); }
     .dv-pbtn span { font-family: var(--font-mono); font-size: 10.5px; color: var(--vc-ink-3); }
     .dv-stream {
       margin: 4px 16px 14px;
       padding: 14px;
       border-radius: 11px;
-      background: #07020E;
+      background: var(--vc-night-deep);
       border: 1px solid var(--vc-line);
       min-height: 168px;
       font-family: var(--font-mono);
@@ -113,8 +113,8 @@
       flex: 1;
       padding: 11px 16px;
       border-radius: 9px;
-      background: linear-gradient(135deg, var(--vc-orange), var(--vc-pink));
-      color: #FFF5EE;
+      background: var(--vc-grad);
+      color: var(--vc-on-hot);
       font-family: var(--font-cond);
       font-size: 14.5px;
       font-weight: 800;
@@ -154,8 +154,8 @@
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .dv-matrix.compressed .dv-cell {
-      background: rgba(255, 138, 42, 0.16);
-      border-color: var(--vc-orange);
+      background: rgba(255, 46, 136, 0.16);
+      border-color: var(--vc-pink);
       color: var(--vc-ink);
       font-size: 11px;
     }
@@ -165,8 +165,8 @@
       margin-top: 24px;
       padding: clamp(22px, 3vw, 34px);
       border-radius: 20px;
-      border: 1px solid rgba(255, 138, 42, 0.36);
-      background: linear-gradient(155deg, rgba(36, 14, 62, 0.88), rgba(11, 3, 21, 0.96));
+      border: 1px solid rgba(255, 46, 136, 0.36);
+      background: linear-gradient(155deg, var(--vc-panel-2), var(--vc-night));
     }
     .dv-pipe {
       display: grid;
@@ -179,11 +179,11 @@
       padding: 16px 14px;
       border-radius: 12px;
       border: 1px solid var(--vc-line-hi);
-      background: rgba(11, 3, 21, 0.88);
+      background: var(--vc-night);
       position: relative;
     }
     .dv-node small {
-      display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vc-orange); margin-bottom: 4px;
+      display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vc-teal); margin-bottom: 4px;
     }
     .dv-node strong {
       display: block; font-family: var(--font-cond); font-size: 17px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--vc-ink);
@@ -202,12 +202,12 @@
       padding: 16px;
       border-radius: 12px;
       border: 1px solid var(--vc-line);
-      background: rgba(27, 10, 46, 0.62);
+      background: var(--vc-panel);
       transition: all 0.2s ease;
     }
     .dv-mbtn.active {
-      border-color: var(--vc-orange);
-      background: rgba(255, 138, 42, 0.16);
+      border-color: var(--vc-pink);
+      background: rgba(255, 46, 136, 0.16);
       transform: translateY(-3px);
     }
     .dv-mbtn small { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--vc-teal); letter-spacing: 0.12em; text-transform: uppercase; }
@@ -216,7 +216,7 @@
       padding: 20px 24px;
       border-radius: 14px;
       border: 1px solid var(--vc-line-hi);
-      background: rgba(11, 3, 21, 0.82);
+      background: var(--vc-panel);
       font-size: 15.5px;
       color: var(--vc-ink-2);
       margin-bottom: 28px;
@@ -229,8 +229,8 @@
       border-radius: 20px;
       border: 1px solid var(--vc-line-hi);
       background:
-        radial-gradient(520px 260px at 50% 0%, rgba(255, 138, 42, 0.10), transparent 72%),
-        #0A0214;
+        radial-gradient(520px 260px at 50% 0%, rgba(255, 46, 136, 0.12), transparent 72%),
+        var(--vc-night);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -241,8 +241,8 @@
       max-width: 960px;
       border-radius: 14px;
       overflow: hidden;
-      border: 2px solid rgba(255, 138, 42, 0.45);
-      background: #0B0315;
+      border: 2px solid rgba(255, 46, 136, 0.45);
+      background: var(--vc-night);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
       transition: max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, border-radius 0.35s ease;
     }
@@ -732,7 +732,7 @@
       }));
     })();
   </script>
-  <script src="/assets/vice-district.js?v=16"></script>
+  <script src="/assets/vice-district.js?v=23"></script>
   <script src="/assets/vice-game.js?v=58"></script>
 </body>
 </html>

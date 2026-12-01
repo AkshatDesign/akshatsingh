@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/vice-theme.css?v=15">
+  <link rel="stylesheet" href="/assets/vice-theme.css?v=23">
   <link rel="stylesheet" href="/assets/vice-game.css?v=32">
   <style>
     /* =====================================================================
@@ -27,10 +27,10 @@
     /* Interactive Animated SVG Route Map + Perforated Boarding Pass */
     .lh-lounge {
       border-radius: 22px;
-      border: 1px solid rgba(255, 211, 107, 0.42);
+      border: 1px solid rgba(255, 46, 136, 0.42);
       background:
-        radial-gradient(420px 220px at 85% 15%, rgba(255, 211, 107, 0.14), transparent 70%),
-        linear-gradient(160deg, rgba(38, 16, 61, 0.94), rgba(13, 4, 24, 0.98));
+        radial-gradient(420px 220px at 85% 15%, rgba(255, 46, 136, 0.16), transparent 70%),
+        linear-gradient(160deg, var(--vc-panel-2), var(--vc-night));
       box-shadow: 0 32px 76px rgba(0, 0, 0, 0.58);
       overflow: hidden;
       position: relative;
@@ -39,13 +39,13 @@
       padding: 12px 16px 8px;
       background:
         radial-gradient(280px 150px at 50% 52%, rgba(33, 230, 209, 0.08), transparent 72%),
-        rgba(10, 2, 20, 0.84);
-      border-bottom: 1px dashed rgba(255, 211, 107, 0.34);
+        var(--vc-night);
+      border-bottom: 1px dashed rgba(255, 46, 136, 0.36);
     }
     .lh-map-svg { width: 100%; height: 196px; display: block; }
     .lh-india-land {
-      fill: rgba(45, 24, 78, 0.72);
-      stroke: rgba(33, 230, 209, 0.34);
+      fill: var(--vc-panel-2);
+      stroke: rgba(33, 230, 209, 0.36);
       stroke-width: 1.4;
       stroke-linejoin: round;
     }
@@ -53,7 +53,7 @@
       font-family: var(--font-mono);
       font-size: 8.5px;
       letter-spacing: 0.16em;
-      fill: rgba(255, 245, 238, 0.24);
+      fill: rgba(199, 182, 218, 0.34);
       text-transform: uppercase;
     }
     .lh-arc {
@@ -63,7 +63,7 @@
       stroke-dasharray: 5 5;
       transition: stroke 0.3s ease, stroke-width 0.3s ease;
     }
-    .lh-arc.active { stroke: var(--vc-gold); stroke-width: 3; stroke-dasharray: none; filter: drop-shadow(0 0 8px rgba(255, 211, 107, 0.72)); }
+    .lh-arc.active { stroke: var(--vc-pink); stroke-width: 3; stroke-dasharray: none; filter: drop-shadow(0 0 8px rgba(255, 46, 136, 0.72)); }
     .lh-city-dot { cursor: pointer; }
     #lhPlane { transition: cx 0.45s cubic-bezier(0.22, 1, 0.36, 1), cy 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 
@@ -78,11 +78,11 @@
       padding: 10px 11px;
       border-radius: 10px;
       border: 1px solid var(--vc-line);
-      background: rgba(255, 245, 238, 0.03);
+      background: var(--vc-panel);
       transition: all 0.18s ease;
     }
     .lh-leg:hover { border-color: var(--vc-line-hi); }
-    .lh-leg.active { border-color: var(--vc-gold); background: rgba(255, 211, 107, 0.16); transform: translateY(-2px); }
+    .lh-leg.active { border-color: var(--vc-pink); background: rgba(255, 46, 136, 0.16); transform: translateY(-2px); }
     .lh-leg small { display: block; font-family: var(--font-mono); font-size: 9.5px; color: var(--vc-ink-3); text-transform: uppercase; }
     .lh-leg b { display: block; margin-top: 2px; font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--vc-ink); }
 
@@ -106,7 +106,7 @@
       line-height: 0.9;
       padding: 6px 12px;
       border-radius: 7px;
-      background: #0A0214;
+      background: var(--vc-night);
       border: 1px solid var(--vc-line-hi);
       color: var(--vc-gold);
       letter-spacing: 0.04em;
@@ -166,8 +166,8 @@
     .lh-cards-arena.chaos .lh-bcard:nth-child(2) { transform: rotate(3.5deg) translateY(-8px); border-color: var(--vc-pink); }
     .lh-cards-arena.chaos .lh-bcard:nth-child(3) { transform: rotate(-2.5deg) translateY(10px); border-color: var(--vc-orange); }
     .lh-cards-arena.chaos .lh-bcard:nth-child(4) { transform: rotate(4deg) translateY(-4px); border-color: var(--vc-pink); }
-    .lh-cards-arena.calm .lh-bcard { transform: none; border-color: rgba(33, 230, 209, 0.42); background: linear-gradient(155deg, rgba(16, 42, 48, 0.42), rgba(27, 10, 46, 0.86)); }
-    .lh-bcard small { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vc-gold); margin-bottom: 6px; }
+    .lh-cards-arena.calm .lh-bcard { transform: none; border-color: rgba(33, 230, 209, 0.42); background: linear-gradient(155deg, var(--vc-panel-2), var(--vc-panel)); }
+    .lh-bcard small { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vc-teal); margin-bottom: 6px; }
     .lh-bcard b { display: block; font-family: var(--font-cond); font-size: 18px; text-transform: uppercase; color: var(--vc-ink); margin-bottom: 6px; }
     .lh-bcard span { display: block; font-size: 13px; color: var(--vc-ink-2); }
 
@@ -175,8 +175,8 @@
     .lh-sandbox {
       padding: clamp(22px, 3vw, 34px);
       border-radius: 20px;
-      border: 1px solid rgba(255, 211, 107, 0.34);
-      background: linear-gradient(155deg, rgba(36, 14, 62, 0.86), rgba(11, 3, 21, 0.96));
+      border: 1px solid rgba(255, 46, 136, 0.34);
+      background: linear-gradient(155deg, var(--vc-panel-2), var(--vc-night));
     }
     .lh-triggers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
     .lh-trig {
@@ -184,10 +184,10 @@
       padding: 14px 15px;
       border-radius: 12px;
       border: 1px solid var(--vc-line);
-      background: rgba(11, 3, 21, 0.72);
+      background: var(--vc-panel);
       transition: all 0.18s ease;
     }
-    .lh-trig.active { border-color: var(--vc-gold); background: rgba(255, 211, 107, 0.14); }
+    .lh-trig.active { border-color: var(--vc-pink); background: rgba(255, 46, 136, 0.16); }
     .lh-trig small { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
     .lh-trig b { display: block; margin-top: 3px; font-family: var(--font-cond); font-size: 17px; text-transform: uppercase; color: var(--vc-ink); }
     .lh-alert-stage {
@@ -209,8 +209,8 @@
     .lh-fix-btn {
       padding: 11px 18px;
       border-radius: 9px;
-      background: linear-gradient(135deg, var(--vc-gold), var(--vc-orange));
-      color: #12051F;
+      background: var(--vc-grad);
+      color: var(--vc-on-hot);
       font-family: var(--font-cond);
       font-size: 14px;
       font-weight: 800;
@@ -222,16 +222,16 @@
 
     /* Trade-Off Decisions */
     .lh-acc { display: flex; flex-direction: column; gap: 10px; }
-    .lh-acc-item { border-radius: 14px; border: 1px solid var(--vc-line); background: rgba(27, 10, 46, 0.68); overflow: hidden; }
-    .lh-acc-item.open { border-color: rgba(255, 211, 107, 0.48); }
+    .lh-acc-item { border-radius: 14px; border: 1px solid var(--vc-line); background: var(--vc-panel); overflow: hidden; }
+    .lh-acc-item.open { border-color: rgba(255, 46, 136, 0.48); }
     .lh-acc-head { width: 100%; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; }
-    .lh-acc-id { font-family: var(--font-mono); font-size: 11px; color: var(--vc-gold); flex-shrink: 0; }
+    .lh-acc-id { font-family: var(--font-mono); font-size: 11px; color: var(--vc-teal); flex-shrink: 0; }
     .lh-acc-title { flex: 1; font-family: var(--font-cond); font-size: 19px; font-weight: 700; text-transform: uppercase; color: var(--vc-ink); }
     .lh-acc-plus { font-family: var(--font-mono); font-size: 18px; color: var(--vc-ink-3); transition: transform 0.2s ease; }
-    .lh-acc-item.open .lh-acc-plus { transform: rotate(45deg); color: var(--vc-gold); }
+    .lh-acc-item.open .lh-acc-plus { transform: rotate(45deg); color: var(--vc-pink); }
     .lh-acc-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--vc-line); }
     .lh-acc-item.open .lh-acc-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 16px; }
-    .lh-acc-body small { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vc-gold); margin-bottom: 4px; }
+    .lh-acc-body small { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vc-teal); margin-bottom: 4px; }
     .lh-acc-body p { font-size: 13.5px; color: var(--vc-ink-2); }
 
     /* Clickable 8-Screen Interactive Phone Walkthrough */
@@ -246,8 +246,8 @@
       max-width: 360px;
       margin: 0 auto;
       border-radius: 32px;
-      border: 2px solid rgba(255, 211, 107, 0.45);
-      background: linear-gradient(175deg, #210B3B 0%, #0C0316 100%);
+      border: 2px solid rgba(255, 46, 136, 0.45);
+      background: linear-gradient(175deg, var(--vc-dusk) 0%, var(--vc-night) 100%);
       padding: 14px;
       box-shadow: 0 32px 76px rgba(0, 0, 0, 0.62);
     }
@@ -256,7 +256,7 @@
       min-height: 416px;
       border-radius: 20px;
       border: 1px solid var(--vc-line);
-      background: #120622;
+      background: var(--vc-night);
       padding: 18px 16px;
       display: flex;
       flex-direction: column;
@@ -272,19 +272,19 @@
     .lh-ui-row b { color: var(--vc-ink); font-weight: 600; }
     .lh-phone-cta {
       width: 100%; padding: 12px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--vc-gold), var(--vc-orange));
-      color: #12051F; font-family: var(--font-cond); font-size: 14.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      background: var(--vc-grad);
+      color: var(--vc-on-hot); font-family: var(--font-cond); font-size: 14.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
       transition: transform 0.15s ease;
     }
     .lh-phone-cta:hover { transform: translateY(-2px); }
 
     .lh-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
     .lh-sbtn {
-      text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--vc-line); background: rgba(27, 10, 46, 0.64);
+      text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--vc-line); background: var(--vc-panel);
       transition: all 0.16s ease;
     }
-    .lh-sbtn.active { border-color: var(--vc-gold); background: rgba(255, 211, 107, 0.16); transform: translateY(-2px); }
-    .lh-sbtn small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--vc-gold); }
+    .lh-sbtn.active { border-color: var(--vc-pink); background: rgba(255, 46, 136, 0.16); transform: translateY(-2px); }
+    .lh-sbtn small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--vc-teal); }
     .lh-sbtn b { display: block; margin-top: 2px; font-family: var(--font-cond); font-size: 15.5px; text-transform: uppercase; color: var(--vc-ink); }
     .lh-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
@@ -768,7 +768,7 @@
       renderScreen(0, false);
     })();
   </script>
-  <script src="/assets/vice-district.js?v=16"></script>
+  <script src="/assets/vice-district.js?v=23"></script>
   <script src="/assets/vice-game.js?v=58"></script>
 </body>
 </html>

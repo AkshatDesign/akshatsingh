@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/vice-theme.css?v=15">
+  <link rel="stylesheet" href="/assets/vice-theme.css?v=23">
   <link rel="stylesheet" href="/assets/vice-game.css?v=32">
   <style>
     /* =====================================================================
@@ -210,8 +210,8 @@
     .ob-act-pri {
       padding: 12px 14px;
       border-radius: 9px;
-      background: linear-gradient(135deg, var(--vc-pink), var(--vc-orange));
-      color: #FFF5EE;
+      background: var(--vc-grad);
+      color: var(--vc-on-hot);
       font-family: var(--font-cond);
       font-size: 14.5px;
       font-weight: 800;
@@ -335,7 +335,7 @@
       transition: all 0.16s ease;
     }
     .ob-vote:hover { border-color: var(--vc-pink); color: var(--vc-pink); transform: translateY(-1px); }
-    .ob-vote.voted { background: var(--vc-pink); border-color: var(--vc-pink); color: #FFF5EE; }
+    .ob-vote.voted { background: var(--vc-grad); border-color: transparent; color: var(--vc-on-hot); font-weight: 700; }
 
     /* Morphing Breakpoint Blueprint Stage */
     .ob-bp-layout {
@@ -425,9 +425,10 @@
       transition: all 0.18s ease;
     }
     .ob-film-chip.active {
-      border-color: var(--vc-pink);
-      background: var(--vc-pink);
-      color: #FFF5EE;
+      border-color: transparent;
+      background: var(--vc-grad);
+      color: var(--vc-on-hot);
+      font-weight: 800;
       transform: translateY(-2px);
     }
 
@@ -996,7 +997,7 @@
       }));
     })();
   </script>
-  <script src="/assets/vice-district.js?v=16"></script>
+  <script src="/assets/vice-district.js?v=23"></script>
   <script src="/assets/vice-game.js?v=58"></script>
 </body>
 </html>

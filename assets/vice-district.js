@@ -117,7 +117,7 @@
       project: 'RazorSense',
       stat: '4 emotional states · 8 living Blade primitives',
       img: '/assets/images/mockup-razorsense-v2.webp',
-      color: '#4F8BFF',
+      color: '#FF2E88',
       url: '/razorsense/',
       liveUrl: 'https://razorpay.com/razorsense/',
       liveLabel: 'Live Site ↗',
@@ -762,13 +762,60 @@
       ? `<a class="vcg-cta" href="${active.liveUrl}" target="_blank" rel="noopener">${active.liveLabel || 'Live Site ↗'}</a>`
       : `<a class="vcg-cta" href="/">Portfolio Home →</a>`;
 
-    const welcomeLine = active.isArchive
-      ? "Welcome to Akshat's Portfolio Vault! Jump to any era from '22 to '26 or head straight into a flagship case study."
-      : `You're viewing ${active.project} (${active.stat}). Jump to any section below or fast-travel to the next case study.`;
+    const PROJECT_HUMOR = {
+      'razorsense': {
+        say: "RazorSense: AI that spots payment failures before they happen. Wish I had that before the Forelli deal went sideways.",
+        bub: "AI predicting payment fails before they blow up? Click me—I'll drive you around RazorSense."
+      },
+      'magic-checkout': {
+        say: "5× faster checkout. Faster than me ditching a two-star wanted level in an Infernus. Jump anywhere below.",
+        bub: "Magic Checkout—5× faster than a normal checkout, and twice as shady-free. Click me to hop sections!"
+      },
+      'agentic-payments': {
+        say: "AI agents paying for stuff automatically. Relax, I checked—they can't buy a yacht behind your back. Yet.",
+        bub: "Robots doing checkout now? At least Akshat made it look sharp. Click me for fast-travel!"
+      },
+      'ai-launches': {
+        say: "India's AI launches, zero robot uprisings. Akshat's keeping the future stylish—pick a stop below.",
+        bub: "Three AI launches and nobody had to fight a terminator. Click me to skip around!"
+      },
+      'fix-my-itch': {
+        say: "A startup called FixMyItch and Akshat still made it look like a million-dollar Ocean Drive billboard. Respect.",
+        bub: "Wait till you see how clean he made 'FixMyItch' look. Click me to warp through the case study!"
+      },
+      'journey': {
+        say: "19 screens, zero boring stock gradients. Even my travel agent in Vice Point is quietly taking notes.",
+        bub: "Need a vacation? Journey's 19 screens are smoother than an Ocean Beach sunset. Click me!"
+      },
+      'archive': {
+        say: "Ah, the Portfolio Vault—'22 to '26. Like cracking open a safe and finding better kerning every single year.",
+        bub: "Raiding Akshat's Portfolio Vault? Click me—I know which eras have the best loot."
+      }
+    };
 
-    const bubbleIntro = active.isArchive
-      ? "Exploring the Vault? Click me anytime to jump eras or open any case study!"
-      : `Checking out ${active.project}? Click me to jump sections or hop to the next case study!`;
+    const SUB_QUIPS = [
+      "I'm 32 pixels tall and still somehow the main character in this corner.",
+      "Click any section button—I don't use turn signals, I just teleport you there.",
+      "Yes, I wear sunglasses indoors. Have you SEEN how bright this neon is?",
+      "If you're a recruiter, tell your team Tommy Vercetti personally vouches for Akshat.",
+      "No, you can't borrow the Hawaiian shirt. It's load-bearing pixel art.",
+      "Bored of reading? Hit 'Play 3D Game' below. I won't tell your manager.",
+      "Every time someone skips a case study without scrolling, a palm tree sighs."
+    ];
+
+    const JUMP_QUIPS = [
+      lbl => `Fast-traveling to ${lbl}. Buckle up—I never learned where the brakes are.`,
+      lbl => `Dropping you at ${lbl}. Try to look impressed, Akshat stayed up late on this.`,
+      lbl => `Welcome to ${lbl}. No extra cab fare—consider it Vice City hospitality.`,
+      lbl => `Warped straight to ${lbl}. Smooth, right? Better than taking the bridge.`
+    ];
+
+    const humor = PROJECT_HUMOR[active.key] || {
+      say: `You're in ${active.project} (${active.stat}). Pick a stop below—I'll keep the engine warm.`,
+      bub: `Checking out ${active.project}? Click me to skip the traffic and warp anywhere!`
+    };
+    const welcomeLine = humor.say;
+    const bubbleIntro = humor.bub;
 
     const guideEl = document.createElement('aside');
     guideEl.className = 'vcg';
@@ -781,10 +828,13 @@
             `<strong>Tommy Vercetti · Guide</strong>` +
             `<small id="vcgZone">${active.project}</small>` +
           `</div>` +
-          `<button class="vcg-close" id="vcgClose" type="button" aria-label="Close guide">×</button>` +
+          `<div class="vcg-hd-r">` +
+            `<button class="vcg-roam-btn" id="vcgRoamBtn" type="button" aria-pressed="true" title="Toggle Tommy section spots">Spots: On</button>` +
+            `<button class="vcg-close" id="vcgClose" type="button" aria-label="Close guide">×</button>` +
+          `</div>` +
         `</div>` +
         `<div class="vcg-body">` +
-          `<div class="vcg-say" id="vcgSay">${welcomeLine}</div>` +
+          `<div class="vcg-say" id="vcgSay" title="Click for another Tommy quip">${welcomeLine}</div>` +
           `<div class="vcg-tour-row">${primaryCtaHtml}${secondaryCtaHtml}</div>` +
           `<div>` +
             `<p class="vcg-lbl">On This Page</p>` +
@@ -810,7 +860,8 @@
         `<span id="vcgBubTxt">${bubbleIntro}</span>` +
       `</div>` +
       `<button class="vcg-btn" id="vcgBtn" type="button" aria-expanded="false" aria-controls="vcGuidePanel" aria-label="Open Tommy Vercetti navigation guide">` +
-        `<span class="vcg-pad"><canvas id="vcTommyCv" width="32" height="40" aria-hidden="true"></canvas></span>` +
+        `<span class="vcg-rope" aria-hidden="true"></span>` +
+        `<span class="vcg-pad"><canvas id="vcTommyCv" width="44" height="48" aria-hidden="true"></canvas></span>` +
         `<span class="vcg-tag">Tommy · Guide</span>` +
       `</button>`;
     document.body.appendChild(guideEl);
@@ -891,6 +942,13 @@
     WAVE[28] = '...KYYKTTTTTTTTTTTTTTTTK........';
     WAVE[29] = '....KKKUUUUTTTTTTTTTUUK.........';
 
+    const WAVE2 = WAVE.slice();
+    WAVE2[19] = '.......KKBBBBBBBBBBBBKK...KKK...';
+    WAVE2[20] = '.........KKKKKKKKKKKK....KSSK...';
+    WAVE2[21] = '......KKAAATTKSSKTTUUUKK.KSSK...';
+    WAVE2[22] = '.....KAFAAATTKYYKTTFUUTKKSSK....';
+    WAVE2[23] = '....KAAATTTTTKOYKTTTTUUTKKK.....';
+
     const POINT = IDLE.slice();
     POINT[17] = '.....KBBSSSKWWWWKSSSSDBBK.......';
     POINT[23] = 'KKKKAAATTTTTTKOYKTTTTUUTTK......';
@@ -901,41 +959,387 @@
     POINT[28] = '......KTTTTTTTTTTTTTTTTKSSK.....';
     POINT[29] = '......KUUUUTTTTTTTTTUUUUKK......';
 
-    let pose = 'idle', poseUntil = 0, tick = 0, dismissed = false, bubTimer = 0, open = false;
+    const SIT_L = IDLE.slice();
+    SIT_L[30] = '......KKKKKKKKYYKKKKKKKK........';
+    SIT_L[31] = '.....KJJEEJJJJJJJJNNJJJK........';
+    SIT_L[32] = '....KJJEEJJJJJJJJJJNNJJJK.......';
+    SIT_L[33] = '...KWWWWWWWK.KKKKJJNNJJJK.......';
+    SIT_L[34] = '...KVVXXVVVK.....KJJNNJJK.......';
+    SIT_L[35] = '....KKKKKKK......KWWWWWWWK......';
+    SIT_L[36] = '.................KVVXXVVVK......';
+    SIT_L[37] = '..................KKKKKKK.......';
+    SIT_L[38] = '................................';
+    SIT_L[39] = '................................';
 
-    function drawSprite() {
-      ctx.clearRect(0, 0, 32, 40);
+    const SIT_R = IDLE.slice();
+    SIT_R[30] = '......KKKKKKKKYYKKKKKKKK........';
+    SIT_R[31] = '.....KJJEEJJJJJJJJNNJJJK........';
+    SIT_R[32] = '....KJJEEJJJJJJJJJJNNJJJK.......';
+    SIT_R[33] = '....KJJEEJJJKKKK.KWWWWWWWK......';
+    SIT_R[34] = '....KJJEEJJK.....KVVXXVVVK......';
+    SIT_R[35] = '...KWWWWWWWK......KKKKKKK.......';
+    SIT_R[36] = '...KVVXXVVVK....................';
+    SIT_R[37] = '....KKKKKKK.....................';
+    SIT_R[38] = '................................';
+    SIT_R[39] = '................................';
+
+    const SIT_WAVE = SIT_L.slice();
+    SIT_WAVE[17] = '.....KBBSSSKWmmWKSSSSDBBK.......';
+    SIT_WAVE[18] = '......KBBBBSSmmKSSSDBBBK........';
+    SIT_WAVE[19] = '.......KKBBBBBBBBBBBBKK...KKK...';
+    SIT_WAVE[20] = '.........KKKKKKKKKKKK....KSSK...';
+    SIT_WAVE[21] = '......KKAAATTKSSKTTUUUKK.KSSK...';
+    SIT_WAVE[22] = '.....KAFAAATTKYYKTTFUUTKKSSK....';
+    SIT_WAVE[23] = '....KAAATTTTTKOYKTTTTUUTKKK.....';
+    SIT_WAVE[24] = '...KAAATTFFTTATTTATFFTTUUK......';
+    SIT_WAVE[25] = '...KAAATTATTTAFFTATTTATUUUK.....';
+    SIT_WAVE[26] = '...KSSKTTATTTTATTTTATTKUK.......';
+    SIT_WAVE[27] = '...KSSKTFTTAAATTTAAATFTK........';
+    SIT_WAVE[28] = '...KYYKTTTTTTTTTTTTTTTTK........';
+    SIT_WAVE[29] = '....KKKUUUUTTTTTTTTTUUK.........';
+
+    const PEEK_TOP = IDLE.slice();
+    PEEK_TOP[19] = '..KKKK.KKBBBBBBBBBBBBKK..KKKK...';
+    PEEK_TOP[20] = '.KSSSSK..KKKKKKKKKKKK...KSSSSK..';
+    PEEK_TOP[21] = '.KSKSKK.KKAAATTKSSKTTUU.KKSKSK..';
+    PEEK_TOP[22] = '.KSSSSK.KAFAAATTKYYKTTF.KSSSSK..';
+    PEEK_TOP[23] = '..KKKK..KAAATTTTTKOYKTT..KKKK...';
+
+    const PEEK_WAVE1 = PEEK_TOP.slice();
+    PEEK_WAVE1[14] = '....KKKKSKKKSSSSSKKKKSKKKK.KKK..';
+    PEEK_WAVE1[15] = '....KSLPPSSSSSSSSSSSSPPDDKKSSK..';
+    PEEK_WAVE1[16] = '....KSLSSSSSSSSSSSSSSSSDDKKSSK..';
+    PEEK_WAVE1[17] = '.....KBBSSSKWmmWKSSSSDBBK.KSSK..';
+    PEEK_WAVE1[18] = '......KBBBBSSmmKSSSDBBBK..KKK...';
+    PEEK_WAVE1[19] = '..KKKK.KKBBBBBBBBBBBBKK.........';
+    PEEK_WAVE1[20] = '.KSSSSK..KKKKKKKKKKKK...........';
+    PEEK_WAVE1[21] = '.KSKSKK.KKAAATTKSSKTTUUUKK......';
+    PEEK_WAVE1[22] = '.KSSSSK.KAFAAATTKYYKTTFUUTK.....';
+    PEEK_WAVE1[23] = '..KKKK..KAAATTTTTKOYKTTTTUK.....';
+
+    const PEEK_WAVE2 = PEEK_WAVE1.slice();
+    PEEK_WAVE2[13] = '...KSDKGGGGGKSSSKGGGGGGKDSK.KKK.';
+    PEEK_WAVE2[14] = '....KKKKSKKKSSSSSKKKKSKKKK.KSSK.';
+    PEEK_WAVE2[15] = '....KSLPPSSSSSSSSSSSSPPDDK.KSSK.';
+    PEEK_WAVE2[16] = '....KSLSSSSSSSSSSSSSSSSDDKKSSK..';
+    PEEK_WAVE2[17] = '.....KBBSSSKWmmWKSSSSDBBKKSSK...';
+    PEEK_WAVE2[18] = '......KBBBBSSmmKSSSDBBBK.KKK....';
+
+    const roamBtn = document.getElementById('vcgRoamBtn');
+    let mode = 'idle', tempAnim = '', tempUntil = 0, dismissed = false, bubTimer = 0, open = false;
+    let facing = 1, stageEnabled = true, curStageIdx = 0, popTimer = 0, hoverTimer = 0;
+    let activeHoverCard = null, curHostCard = null, lastSipBub = 0;
+
+    const fx = [];
+    function spawnDust() {
+      if (RM) return;
       const now = performance.now();
-      if (pose !== 'idle' && now > poseUntil) pose = 'idle';
-      const anim = !RM;
-      let frame = IDLE, dy = 0;
-      if (pose === 'wave') { frame = (anim && ((tick >> 1) % 2 === 0)) ? WAVE : IDLE; dy = (anim && ((tick >> 1) % 2 === 0)) ? -1 : 0; }
-      else if (pose === 'point') { frame = POINT; dy = 0; }
-      else { dy = (anim && (tick % 6 === 0)) ? 1 : 0; }
-
-      for (let y = 0; y < 40; y++) {
-        const row = frame[y];
-        const py = y + dy;
-        if (py < 0 || py >= 40) continue;
-        for (let x = 0; x < 32; x++) {
-          const c = PAL[row[x]];
-          if (!c) continue;
-          ctx.fillStyle = c;
-          ctx.fillRect(x, py, 1, 1);
-        }
+      for (let i = 0; i < 5; i++) {
+        fx.push({ kind: 'dust', t0: now, dur: 420 + i * 40, x: 22 + (i - 2) * 4, y: 43, vx: (i - 2) * 0.022, vy: -0.015 - Math.random() * 0.012, col: i % 2 ? '#FFF5EE' : '#21E6D1' });
       }
-      if (anim && (tick % 18 >= 0 && tick % 18 <= 3)) {
-        const gx = tick % 18;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(8 + gx, 11 + Math.min(2, gx), 1, 1);
-        ctx.fillRect(19 + gx, 11 + Math.min(2, gx), 1, 1);
+    }
+    function spawnEmote(kind) {
+      if (RM) return;
+      fx.push({ kind, t0: performance.now(), dur: 1150, x: 34, y: 8, vx: 0.004, vy: -0.008 });
+    }
+    function spawnBubblePx(x, y) {
+      if (RM) return;
+      fx.push({ kind: 'bub', t0: performance.now(), dur: 720, x, y, vx: (Math.random() - 0.5) * 0.006, vy: -0.014 - Math.random() * 0.006, col: Math.random() > 0.5 ? '#21E6D1' : '#FFD36B' });
+    }
+    function px(x, y, c) { if (c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), 1, 1); } }
+
+    function drawEmote(kind, x, y, alpha) {
+      ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      const ix = Math.round(x), iy = Math.round(y);
+      if (kind === 'bang') {
+        const p = ['.KKK.', '.KYK.', '.KYK.', '.KKK.', '.KYK.'];
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+          const ch = p[r][c]; if (ch === 'K') px(ix + c, iy + r, '#12051F'); else if (ch === 'Y') px(ix + c, iy + r, '#FFD36B');
+        }
+      } else if (kind === 'star') {
+        const p = ['..Y..', '.YYY.', 'YYYYY', '.YYY.', '..Y..'];
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) if (p[r][c] === 'Y') px(ix + c, iy + r, (r === 2 && c === 2) ? '#FFFFFF' : '#FFD36B');
+      } else if (kind === 'heart') {
+        const p = ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'];
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) if (p[r][c] === 'X') px(ix + c, iy + r, (r === 1 && c === 1) ? '#FFF5EE' : '#FF2E88');
+      }
+      ctx.restore();
+    }
+
+    function drawCocktail(cx, cy) {
+      const g = ['...KKK..', '..KYYYK.', '.KYYXYYK', 'KKKCKKKK', 'KXXXXXXK', '.KXXXXK.', '..KXXK..', '...KK...', '..KKKK..'];
+      const map = { 'K': '#12051F', 'Y': '#FFD36B', 'X': '#FF2E88', 'C': '#21E6D1' };
+      for (let r = 0; r < g.length; r++) for (let c = 0; c < g[r].length; c++) {
+        const col = map[g[r][c]]; if (col) px(cx + c, cy + r, col);
       }
     }
 
-    drawSprite();
-    setInterval(() => { tick++; if (!document.hidden) drawSprite(); }, 240);
+    function renderFrame(now) {
+      const anim = !RM;
+      ctx.clearRect(0, 0, 44, 48);
+      if (tempAnim && now > tempUntil) tempAnim = '';
 
-    function setPose(p, ms) { pose = p; poseUntil = performance.now() + (ms || 1800); drawSprite(); }
+      const t = now * 0.001;
+      const active = tempAnim || mode;
+      let frame = IDLE, headShift = 0, dy = 0, upsideDown = false, swayRad = 0, drawDrink = false, sipAmt = 0;
+
+      if (active === 'peek_wave') {
+        frame = (Math.floor(now / 180) % 2 === 0) ? PEEK_WAVE1 : PEEK_WAVE2;
+      } else if (active === 'peek_spy') {
+        frame = PEEK_TOP;
+        if (anim) {
+          const cyc = t % 5.4;
+          if (cyc > 1.2 && cyc < 2.3) headShift = -1;
+          else if (cyc > 3.3 && cyc < 4.4) headShift = 1;
+          dy = (Math.sin(t * 2.6) > 0.72) ? 1 : 0;
+        }
+      } else if (active === 'grapple' || active === 'grapple_wave') {
+        upsideDown = true;
+        frame = (active === 'grapple_wave')
+          ? ((Math.floor(now / 180) % 2 === 0) ? SIT_WAVE : SIT_L)
+          : ((anim && Math.floor(now / 420) % 2 === 0) ? SIT_L : SIT_R);
+        if (anim) swayRad = Math.sin(t * 2.1) * 0.075;
+      } else if (active === 'chill_sip') {
+        frame = (anim && Math.floor(now / 620) % 2 === 0) ? SIT_L : SIT_R;
+        drawDrink = true;
+        if (anim) {
+          const cyc = t % 4.2;
+          if (cyc > 2.4 && cyc < 3.7) {
+            const p = (cyc - 2.4) / 1.3;
+            sipAmt = p < 0.25 ? (p / 0.25) : p > 0.75 ? ((1 - p) / 0.25) : 1;
+            if (sipAmt > 0.85 && now - lastSipBub > 240) {
+              lastSipBub = now;
+              spawnBubblePx(facing < 0 ? 9 : 35, 17);
+            }
+          }
+          dy = (Math.sin(t * 2.2) > 0.75) ? 1 : 0;
+        }
+      } else if (active === 'sit_wave') {
+        frame = (Math.floor(now / 180) % 2 === 0) ? SIT_WAVE : SIT_L;
+      } else if (active === 'wave') {
+        frame = (anim && Math.floor(now / 175) % 2 === 0) ? WAVE : WAVE2;
+        dy = (anim && Math.floor(now / 175) % 2 === 0) ? -1 : 0;
+      } else if (active === 'point') {
+        frame = POINT;
+      } else {
+        frame = IDLE;
+        if (anim) dy = (Math.sin(t * 2.8) > 0.75) ? 1 : 0;
+      }
+
+      ctx.save();
+      if (upsideDown) {
+        ctx.translate(22, 24);
+        ctx.rotate(Math.PI + swayRad);
+        ctx.translate(-22, -24);
+      }
+
+      const ox = 6, oy = 6 + dy;
+      for (let y = 0; y < 40; y++) {
+        const row = frame[y];
+        const hs = (y <= 18) ? headShift : 0;
+        const py = oy + y;
+        if (py < 0 || py >= 48) continue;
+        for (let x = 0; x < 32; x++) {
+          const c = PAL[row[x]];
+          if (!c) continue;
+          const rx = facing < 0 ? (31 - x) : x;
+          px(ox + rx + hs, py, c);
+        }
+      }
+
+      if (anim) {
+        const gp = Math.floor(t * 5) % 22;
+        if (gp >= 0 && gp <= 3) {
+          const x1 = 8 + gp, x2 = 19 + gp, gy = 11 + Math.min(2, gp);
+          const rx1 = facing < 0 ? (31 - x1) : x1, rx2 = facing < 0 ? (31 - x2) : x2;
+          px(ox + rx1 + headShift, oy + gy, '#FFFFFF');
+          px(ox + rx2 + headShift, oy + gy, '#FFFFFF');
+        }
+      }
+
+      if (drawDrink) {
+        const lift = Math.round(sipAmt * 6);
+        const gx = facing < 0 ? (3 + Math.round(sipAmt * 3)) : (33 - Math.round(sipAmt * 3));
+        drawCocktail(gx, 22 - lift + dy);
+      }
+      ctx.restore();
+
+      for (let i = fx.length - 1; i >= 0; i--) {
+        const p = fx[i], age = now - p.t0;
+        if (age >= p.dur) { fx.splice(i, 1); continue; }
+        const prog = age / p.dur;
+        const cx = p.x + p.vx * age, cy = p.y + p.vy * age;
+        if (p.kind === 'dust' || p.kind === 'bub') {
+          ctx.save(); ctx.globalAlpha = 1 - prog; ctx.fillStyle = p.col;
+          const sz = (p.kind === 'dust' && prog < 0.5) ? 2 : 1;
+          ctx.fillRect(Math.round(cx), Math.round(cy), sz, sz);
+          ctx.restore();
+        } else {
+          drawEmote(p.kind, cx, cy, prog < 0.15 ? (prog / 0.15) : (1 - prog));
+        }
+      }
+    }
+
+    function loop(now) {
+      requestAnimationFrame(loop);
+      if (!document.hidden) renderFrame(now);
+    }
+    requestAnimationFrame(loop);
+
+    function playTemp(animName, ms, emote) {
+      tempAnim = animName;
+      tempUntil = performance.now() + (ms || 1400);
+      if (emote) spawnEmote(emote);
+    }
+    function triggerClassAnim(cls, ms) {
+      if (RM) return;
+      btn.classList.remove(cls);
+      void btn.offsetWidth;
+      btn.classList.add(cls);
+      setTimeout(() => btn.classList.remove(cls), ms);
+    }
+    function waveForCurrentMode(ms) {
+      if (mode === 'peek_spy') playTemp('peek_wave', ms || 1400, 'star');
+      else if (mode === 'grapple') playTemp('grapple_wave', ms || 1400, 'heart');
+      else if (mode === 'chill_sip') playTemp('sit_wave', ms || 1400, 'star');
+      else playTemp('wave', ms || 1400, 'star');
+    }
+
+    const BTN_POS_CLS = ['in-world', 'pos-behind', 'pos-sit', 'pos-grapple', 'duck', 'rappel-in', 'enter-drop'];
+    function setHostCard(card) {
+      if (curHostCard && curHostCard !== card) curHostCard.classList.remove('vcg-host-card');
+      curHostCard = card || null;
+      if (curHostCard) curHostCard.classList.add('vcg-host-card');
+    }
+    function resetBtnStyle() {
+      setHostCard(null);
+      BTN_POS_CLS.forEach(c => btn.classList.remove(c));
+      btn.style.left = ''; btn.style.top = ''; btn.style.right = ''; btn.style.bottom = '';
+    }
+    function mountInCorner() {
+      clearTimeout(popTimer);
+      resetBtnStyle();
+      if (btn.parentElement !== guideEl) guideEl.appendChild(btn);
+      mode = 'idle'; tempAnim = ''; facing = 1;
+    }
+
+    function ensureRelative(el) {
+      if (!el) return;
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    }
+
+    function positionOnCard(card, style, animatePop) {
+      if (!card) return mountInCorner();
+      const parent = card.parentElement;
+      if (!parent) return mountInCorner();
+      ensureRelative(parent);
+      const cw = cv.offsetWidth || 88, ch = cv.offsetHeight || 96;
+      const targetLeft = Math.max(4, Math.round(card.offsetLeft + card.offsetWidth - cw - 14));
+
+      if (style === 'grapple' && card.offsetHeight >= 160 && card.tagName !== 'A' && card.tagName !== 'BUTTON') {
+        clearTimeout(popTimer);
+        const already = (btn.parentElement === card && btn.classList.contains('pos-grapple'));
+        if (!already) {
+          resetBtnStyle();
+          ensureRelative(card);
+          btn.classList.add('in-world', 'pos-grapple');
+          card.appendChild(btn);
+          triggerClassAnim('rappel-in', 920);
+          setTimeout(() => spawnEmote('star'), 520);
+        }
+        mode = 'grapple'; tempAnim = ''; facing = -1;
+        return;
+      }
+
+      if (style === 'chill') {
+        clearTimeout(popTimer);
+        const already = (btn.parentElement === parent && btn.classList.contains('pos-sit') && curHostCard === card);
+        if (!already) {
+          resetBtnStyle();
+          setHostCard(card);
+          btn.classList.add('in-world', 'pos-sit');
+          btn.style.left = targetLeft + 'px';
+          btn.style.top = Math.round(card.offsetTop - ch * 0.80) + 'px';
+          parent.appendChild(btn);
+          triggerClassAnim('enter-drop', 640);
+          setTimeout(spawnDust, 260);
+        } else {
+          btn.style.left = targetLeft + 'px';
+          btn.style.top = Math.round(card.offsetTop - ch * 0.80) + 'px';
+        }
+        mode = 'chill_sip'; tempAnim = ''; facing = -1;
+        return;
+      }
+
+      /* Default: physically BEHIND the real card (z-index: 3 behind z-index: 4 active card!) */
+      const targetTop = Math.round(card.offsetTop - ch * 0.58);
+      const sameHost = (btn.parentElement === parent && btn.classList.contains('pos-behind'));
+      clearTimeout(popTimer);
+      if (sameHost && animatePop && !RM) {
+        btn.classList.add('duck');
+        popTimer = setTimeout(() => {
+          setHostCard(card);
+          btn.style.left = targetLeft + 'px';
+          btn.style.top = targetTop + 'px';
+          mode = 'peek_spy'; tempAnim = ''; facing = -1;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            btn.classList.remove('duck');
+            spawnEmote('bang');
+          }));
+        }, 165);
+        return;
+      }
+
+      resetBtnStyle();
+      setHostCard(card);
+      btn.classList.add('in-world', 'pos-behind');
+      if (!RM) btn.classList.add('duck');
+      btn.style.left = targetLeft + 'px';
+      btn.style.top = targetTop + 'px';
+      if (btn.parentElement !== parent) parent.appendChild(btn);
+      mode = 'peek_spy'; tempAnim = ''; facing = -1;
+      if (!RM) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          btn.classList.remove('duck');
+          spawnEmote('star');
+        }));
+      }
+    }
+
+    const PROP_SEL = '.cs-frame, .cs-creator, .cs-card, .vc-dcard, .arch-card';
+    function mountStage(idx, animatePop) {
+      if (!stageEnabled || RM) { mountInCorner(); return; }
+      if (activeHoverCard) {
+        positionOnCard(activeHoverCard, 'behind', animatePop);
+        return;
+      }
+      if (idx === 0) { mountInCorner(); return; }
+      const secId = pageSections[idx - 1] && pageSections[idx - 1].id;
+      const secEl = secId && document.getElementById(secId);
+      const prop = (secEl && secEl.querySelector(PROP_SEL)) || document.querySelector(PROP_SEL);
+      if (!prop) { mountInCorner(); return; }
+      const slot = idx % 3;
+      if (slot === 1) positionOnCard(prop, 'behind', animatePop);
+      else if (slot === 2) positionOnCard(prop, 'chill', false);
+      else positionOnCard(prop, 'grapple', false);
+    }
+
+    mountStage(0, false);
+    addEventListener('resize', () => mountStage(curStageIdx, false), { passive: true });
+
+    /* Calm hover-settle (150ms) on any showcase frame or card: Tommy ducks & pops up behind THAT card! */
+    document.querySelectorAll(PROP_SEL).forEach(el => {
+      el.addEventListener('pointerenter', () => {
+        if (!stageEnabled || activeHoverCard === el) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+          activeHoverCard = el;
+          mountStage(curStageIdx || 1, true);
+        }, 150);
+      });
+      el.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    });
+
     function showBubble(msg, ms) {
       if (open || dismissed) return;
       if (bubTxt) bubTxt.textContent = msg;
@@ -946,9 +1350,12 @@
     function setOpen(next) {
       open = !!next;
       panel.hidden = !open;
+      guideEl.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
-      if (open) { bub.classList.remove('show'); setPose('wave', 1600); }
-      else { setPose('idle', 0); }
+      if (open) {
+        bub.classList.remove('show');
+        waveForCurrentMode(1600);
+      }
     }
 
     function setActiveNav(id) {
@@ -958,32 +1365,69 @@
       });
     }
 
-    btn.addEventListener('click', () => setOpen(!open));
-    btn.addEventListener('pointerenter', () => { if (!open) setPose('wave', 1200); });
+    btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); });
+    btn.addEventListener('pointerenter', () => { if (!open) waveForCurrentMode(1200); });
     closeBtn.addEventListener('click', () => setOpen(false));
+    if (roamBtn) {
+      roamBtn.addEventListener('click', () => {
+        stageEnabled = !stageEnabled;
+        roamBtn.textContent = stageEnabled ? 'Spots: On' : 'Spots: Off';
+        roamBtn.setAttribute('aria-pressed', String(stageEnabled));
+        if (sayEl) sayEl.textContent = stageEnabled
+          ? "Back in action! Watch me sip cocktails, spy behind frames, and rappel down cards."
+          : "Got it—I'll stay parked quietly in the corner like a lawn flamingo.";
+        mountStage(curStageIdx, false);
+      });
+    }
     bubX.addEventListener('click', e => { e.stopPropagation(); dismissed = true; bub.classList.remove('show'); });
     bub.addEventListener('click', () => setOpen(true));
+
+    let lastQuip = '';
+    const pickQuip = () => {
+      let q = SUB_QUIPS[Math.floor(Math.random() * SUB_QUIPS.length)];
+      if (q === lastQuip) q = SUB_QUIPS[(SUB_QUIPS.indexOf(q) + 1) % SUB_QUIPS.length];
+      lastQuip = q;
+      return q;
+    };
+
+    if (sayEl) {
+      sayEl.style.cursor = 'pointer';
+      sayEl.addEventListener('click', () => {
+        sayEl.textContent = pickQuip();
+        waveForCurrentMode(1300);
+      });
+    }
 
     const topBtn = panel.querySelector('[data-vcg-top]');
     if (topBtn) {
       topBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
         setActiveNav(null);
-        if (sayEl) sayEl.textContent = welcomeLine;
-        setPose('point', 1800);
+        curStageIdx = 0;
+        activeHoverCard = null;
+        mountStage(0, false);
+        if (sayEl) sayEl.textContent = "Back to the penthouse! Enjoy the view from the top.";
+        playTemp('point', 1800, 'star');
         if (innerWidth <= 768) setOpen(false);
       });
     }
 
-    panel.querySelectorAll('[data-vcg-sec]').forEach(b => {
+    let jumpIdx = 0;
+    panel.querySelectorAll('[data-vcg-sec]').forEach((b, bIdx) => {
       b.addEventListener('click', () => {
         const id = b.getAttribute('data-vcg-sec');
         const target = id && document.getElementById(id);
         if (target) target.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
         setActiveNav(id);
+        curStageIdx = bIdx + 1;
+        activeHoverCard = null;
+        mountStage(curStageIdx, false);
         const found = pageSections.find(s => s.id === id);
-        if (sayEl && found) sayEl.textContent = `Jumping to ${found.label} in ${active.project}.`;
-        setPose('point', 1800);
+        if (sayEl && found) {
+          sayEl.textContent = JUMP_QUIPS[jumpIdx % JUMP_QUIPS.length](found.label);
+          jumpIdx++;
+        }
+        waveForCurrentMode(1600);
         if (innerWidth <= 768) setOpen(false);
       });
     });
@@ -992,36 +1436,51 @@
     if (gameBtn) {
       gameBtn.addEventListener('click', () => {
         setOpen(false);
-        setPose('wave', 1600);
+        waveForCurrentMode(1600);
         const opener = document.querySelector('[data-open-game]');
         if (opener) opener.click();
       });
     }
 
     if (pageSections.length) {
-      const secEls = pageSections.map(s => ({ id: s.id, el: document.getElementById(s.id) })).filter(x => x.el);
+      const secEls = pageSections.map((s, idx) => ({ id: s.id, idx: idx + 1, el: document.getElementById(s.id) })).filter(x => x.el);
       let scrollTick = false;
       const syncNav = () => {
         scrollTick = false;
-        if (scrollY < 160) { setActiveNav(null); return; }
+        if (scrollY < 160) {
+          setActiveNav(null);
+          if (curStageIdx !== 0) {
+            curStageIdx = 0;
+            activeHoverCard = null;
+            mountStage(0, false);
+          }
+          return;
+        }
         const mid = innerHeight * 0.42;
         let hit = null;
         secEls.forEach(s => {
           const r = s.el.getBoundingClientRect();
-          if (r.top <= mid && r.bottom > 80) hit = s.id;
+          if (r.top <= mid && r.bottom > 80) hit = s;
         });
-        if (hit) setActiveNav(hit);
+        if (hit) {
+          setActiveNav(hit.id);
+          if (curStageIdx !== hit.idx) {
+            curStageIdx = hit.idx;
+            activeHoverCard = null;
+            mountStage(curStageIdx, false);
+          }
+        }
       };
       addEventListener('scroll', () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(syncNav); } }, { passive: true });
     }
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) setOpen(false); });
-    document.addEventListener('pointerdown', e => { if (open && !guideEl.contains(e.target)) setOpen(false); });
+    document.addEventListener('pointerdown', e => { if (open && !guideEl.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
 
     setTimeout(() => {
       if (!open && !dismissed) {
-        setPose('wave', 2000);
-        showBubble(bubbleIntro, 6800);
+        waveForCurrentMode(2000);
+        showBubble(bubbleIntro, 7000);
       }
     }, 1800);
   })();

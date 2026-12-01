@@ -1075,31 +1075,90 @@ html.calm .city svg{filter:none!important}
 .pj:hover::before{opacity:1}
 .pj .pj-top,.pj .bot{position:relative;z-index:1}
 .calm .pj::before{display:none!important}
-/* ===== Chibi 32-Bit Pixel Tommy Vercetti Website Navigator ===== */
-.vcg{position:fixed;right:clamp(12px,1.8vw,22px);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:46;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;transition:bottom .45s var(--ease)}
-.vcg.up{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+/* ===== Chibi 32-Bit Pixel Tommy Vercetti — 60fps Animated Navigator ===== */
+.nums,.work,.proj,.news{position:relative}
+.wc,.pj{z-index:2}
+.vcg-host-card{z-index:4!important}
+.vcg{position:fixed;right:18px;bottom:18px;z-index:44;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
 .vcg-panel,.vcg-bub,.vcg-btn{pointer-events:auto}
-.vcg-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;cursor:pointer;outline-offset:4px;transition:transform .22s var(--ease)}
-.vcg-btn:hover{transform:translateY(-3px) scale(1.04)}
-.vcg-btn:active{transform:translateY(0) scale(.97)}
-.vcg-pad{position:relative;display:grid;place-items:center;padding:0 4px}
-.vcg-pad::after{content:"";position:absolute;bottom:2px;left:50%;translate:-50% 0;width:54px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(33,230,209,.48),rgba(255,46,136,.24) 60%,transparent 100%);filter:blur(2px);z-index:-1}
-#vcTommyCv{display:block;width:70px;height:88px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 6px 12px rgba(0,0,0,.62))}
+.vcg-btn{position:relative;z-index:44;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;cursor:pointer;outline-offset:4px;will-change:transform}
+.vcg-btn:not(.in-world){transition:transform .24s var(--ease)}
+.vcg-btn:not(.in-world):hover{transform:translateY(-3px) scale(1.04)}
+.vcg-btn:not(.in-world):active{transform:scale(.96)}
+.vcg-pad{position:relative;display:grid;place-items:center;padding:0}
+.vcg-pad::after{content:"";position:absolute;bottom:4px;left:50%;translate:-50% 0;width:54px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(33,230,209,.48),rgba(255,46,136,.24) 60%,transparent 100%);filter:blur(2px);z-index:-1;transition:opacity .22s ease}
+#vcTommyCv{display:block;width:88px;height:96px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));transform-origin:50% 88%;transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
 .vcg-tag{padding:2px 6px;background:rgba(18,5,31,.92);border:1.5px solid rgba(33,230,209,.7);box-shadow:2px 2px 0 #FF2E88,0 5px 12px rgba(0,0,0,.55);font:700 .6rem/1.1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#fff;white-space:nowrap}
-.vcg-bub{display:none;position:relative;max-width:228px;margin-bottom:4px;padding:7px 22px 7px 10px;background:rgba(20,6,34,.95);border:1.5px solid #21E6D1;box-shadow:3px 3px 0 #FF2E88,0 12px 24px rgba(0,0,0,.55);font:500 .74rem/1.34 var(--body);color:#FFF5EE;pointer-events:none;animation:vcgPop .24s var(--ease) both}
+.vcg-rope{display:none;pointer-events:none}
+/* Native DOM-mounted in-world choreography — 120fps scroll, true z-index, squash & stretch */
+.vcg-btn.in-world{position:absolute;margin:0}
+.vcg-btn.in-world .vcg-tag,.vcg-btn.in-world .vcg-pad::after{display:none}
+.vcg-btn.pos-hero{left:14px;top:-78px;z-index:44;animation:float 6s ease-in-out infinite}
+.vcg-btn.pos-beam{right:10px;top:-78px;z-index:44}
+.vcg-btn.pos-behind{z-index:3}
+.vcg-btn.pos-behind #vcTommyCv{transform-origin:50% 100%;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.vcg-btn.pos-behind.duck #vcTommyCv{transform:translateY(62px) scaleX(1.06) scaleY(.86);transition:transform .16s cubic-bezier(.55,0,1,.45)}
+.vcg-btn.pos-behind:not(.duck):hover #vcTommyCv{transform:translateY(-5px) scale(1.03)}
+.vcg-btn.pos-grapple{right:12px;top:22px;z-index:44}
+.vcg-btn.pos-grapple .vcg-rope{display:block;position:absolute;bottom:calc(100% - 18px);left:50%;width:3px;height:180px;margin-left:-1.5px;background:repeating-linear-gradient(180deg,#21E6D1 0 4px,#FF2E88 4px 8px);box-shadow:0 0 8px rgba(33,230,209,.7);z-index:-1}
+.vcg-btn.pos-grapple .vcg-rope::after{content:"";position:absolute;bottom:-3px;left:50%;width:7px;height:5px;margin-left:-3.5px;background:#FFD36B;box-shadow:0 0 0 1px #12051F}
+.vcg-btn.pos-grapple.rappel-in{animation:vcgRappelDrop .88s cubic-bezier(.22,1,.36,1) both}
+@keyframes vcgRappelDrop{
+  0%{transform:translateY(-118px)}
+  52%{transform:translateY(12px)}
+  74%{transform:translateY(-5px)}
+  89%{transform:translateY(2px)}
+  100%{transform:translateY(0)}
+}
+.vcg-btn.pos-news{right:6px;z-index:44;transition:top .44s cubic-bezier(.22,1,.36,1)}
+.vcg-btn.pos-news.hopping #vcTommyCv{animation:vcgRowHop .44s cubic-bezier(.22,1,.36,1)}
+@keyframes vcgRowHop{
+  0%{transform:translate(0,0) scale(1.12,.86)}
+  35%{transform:translate(-16px,-14px) scale(.92,1.12) rotate(-6deg)}
+  72%{transform:translate(-5px,-4px) scale(.96,1.06) rotate(3deg)}
+  88%{transform:translate(0,2px) scale(1.12,.86)}
+  100%{transform:translate(0,0) scale(1,1)}
+}
+.vcg-btn.pos-sign{right:20px;top:-76px;z-index:44}
+.vcg-btn.enter-drop #vcTommyCv{animation:vcgDropBounce .62s cubic-bezier(.22,1,.36,1) both}
+@keyframes vcgDropBounce{
+  0%{transform:translateY(-36px) scale(.88,1.14);opacity:0}
+  45%{transform:translateY(3px) scale(1.14,.84);opacity:1}
+  70%{transform:translateY(-7px) scale(.94,1.08)}
+  88%{transform:translateY(1px) scale(1.05,.95)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.vcg-btn.hop #vcTommyCv{animation:vcgJumpArc .62s cubic-bezier(.22,1,.36,1)}
+@keyframes vcgJumpArc{
+  0%{transform:translateY(0) scale(1.14,.84)}
+  34%{transform:translateY(-28px) scale(.9,1.14) rotate(-8deg)}
+  64%{transform:translateY(-10px) scale(.96,1.06) rotate(5deg)}
+  82%{transform:translateY(3px) scale(1.16,.82)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.vcg-btn.cheer-bounce #vcTommyCv{animation:vcgCheer .52s ease-in-out 3}
+@keyframes vcgCheer{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  40%{transform:translateY(-12px) scale(.94,1.08) rotate(-4deg)}
+  75%{transform:translateY(2px) scale(1.08,.92) rotate(3deg)}
+}
+.vcg-bub{display:none;position:relative;width:max-content;max-width:min(242px,calc(100vw - 28px));padding:7px 22px 7px 10px;background:rgba(20,6,34,.95);border:1.5px solid #21E6D1;box-shadow:3px 3px 0 #FF2E88,0 12px 24px rgba(0,0,0,.55);font:500 .74rem/1.34 var(--body);color:#FFF5EE;pointer-events:none;animation:vcgPop .24s var(--ease) both}
 .vcg-bub.show{display:block;pointer-events:auto}
 .vcg-panel:not([hidden]) ~ .vcg-bub{display:none!important}
-.vcg-bub::after{content:"";position:absolute;right:24px;bottom:-7px;width:10px;height:10px;background:rgba(20,6,34,.96);border-right:1.5px solid #21E6D1;border-bottom:1.5px solid #21E6D1;transform:rotate(45deg)}
 .vcg-bub b{display:block;margin-bottom:2px;font:700 .58rem/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#FFD36B}
 .vcg-bub-x{position:absolute;top:4px;right:5px;width:16px;height:16px;display:grid;place-items:center;border:0;background:none;color:rgba(255,255,255,.6);font:700 .8rem/1 sans-serif;cursor:pointer}
 .vcg-bub-x:hover{color:#fff}
-.vcg-panel{width:min(268px,calc(100vw - 24px));max-height:min(calc(100svh - 148px),400px);margin-bottom:4px;overflow:auto;background:linear-gradient(180deg,rgba(24,7,42,.97),rgba(14,4,25,.98));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1.5px solid rgba(33,230,209,.65);box-shadow:4px 4px 0 rgba(255,46,136,.85),0 20px 50px rgba(0,0,0,.72);color:#FFF5EE;animation:vcgPop .24s var(--ease) both}
-@keyframes vcgPop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.vcg-panel{position:relative;width:min(268px,calc(100vw - 24px));max-height:min(calc(100svh - 110px),410px);overflow:auto;background:linear-gradient(180deg,rgba(24,7,42,.97),rgba(14,4,25,.98));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1.5px solid rgba(33,230,209,.65);box-shadow:4px 4px 0 rgba(255,46,136,.85),0 20px 50px rgba(0,0,0,.72);color:#FFF5EE;animation:vcgPop .24s var(--ease) both}
+@keyframes vcgPop{from{opacity:0;transform:translateY(8px) scale(.96)}}
 .vcg-panel[hidden]{display:none!important}
 .vcg-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,rgba(255,46,136,.22),rgba(33,230,209,.12))}
 .vcg-hd-l{display:flex;flex-direction:column;gap:2px}
 .vcg-hd-l strong{font:800 .78rem/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#fff}
 .vcg-hd-l small{font:600 .58rem/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#21E6D1}
+.vcg-hd-r{display:flex;align-items:center;gap:4px}
+.vcg-roam-btn{height:22px;padding:0 6px;border:1px solid rgba(33,230,209,.45);background:rgba(33,230,209,.12);color:#21E6D1;font:700 .56rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+.vcg-roam-btn:hover{background:#21E6D1;color:#12051F}
+.vcg-roam-btn[aria-pressed="false"]{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:rgba(255,255,255,.72)}
 .vcg-close{width:22px;height:22px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.06);color:#fff;font:700 .88rem/1 sans-serif;cursor:pointer;transition:background .18s,color .18s}
 .vcg-close:hover{background:#FF2E88;border-color:#FF2E88;color:#14041F}
 .vcg-body{padding:8px 10px 9px;display:grid;gap:7px}
@@ -1121,16 +1180,18 @@ html.calm .city svg{filter:none!important}
 .vcg-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-top:5px;border-top:1px solid rgba(255,255,255,.1)}
 .vcg-act{display:flex;align-items:center;justify-content:center;gap:4px;height:25px;padding:0 6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;font:700 .62rem/1 var(--cond);letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:border-color .18s,background .18s,color .18s}
 .vcg-act:hover{border-color:#21E6D1;color:#21E6D1;background:rgba(33,230,209,.12)}
-body.vice-game-open .vcg{display:none!important}
-@media print{.vcg{display:none!important}}
+body.vice-game-open .vcg,body.vice-game-open .vcg-btn{display:none!important}
+@media print{.vcg,.vcg-btn{display:none!important}}
 @media (max-width:720px){
-  .vcg{right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  .vcg.up{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
-  #vcTommyCv{width:56px;height:70px}
-  .vcg-pad::after{width:44px}
+  .vcg{right:10px;bottom:14px}
+  #vcTommyCv{width:66px;height:72px}
+  .vcg-pad::after{width:42px}
   .vcg-tag{font-size:.54rem;padding:2px 5px}
-  .vcg-bub{max-width:200px;font-size:.7rem}
-  .vcg-panel{width:min(254px,calc(100vw - 20px));max-height:min(calc(100svh - 128px),380px)}
+  .vcg-bub{max-width:min(210px,calc(100vw - 24px));font-size:.7rem}
+  .vcg-panel{width:min(254px,calc(100vw - 20px));max-height:min(calc(100svh - 90px),380px)}
+  .vcg-btn.pos-beam{top:-58px;right:4px}
+  .vcg-btn.pos-sign{top:-56px;right:10px}
+  .vcg-btn.pos-behind.duck #vcTommyCv{transform:translateY(48px) scaleX(1.05) scaleY(.88)}
 }
 </style>
 <link rel="stylesheet" href="/assets/vice-game.css?v=32">
@@ -1503,10 +1564,13 @@ body.vice-game-open .vcg{display:none!important}
         <strong>Tommy Vercetti · Guide</strong>
         <small id="vcgZone">Ocean Beach · Hero</small>
       </div>
-      <button class="vcg-close" id="vcgClose" type="button" aria-label="Close guide">×</button>
+      <div class="vcg-hd-r">
+        <button class="vcg-roam-btn" id="vcgRoamBtn" type="button" aria-pressed="true" title="Toggle Tommy section spots">Spots: On</button>
+        <button class="vcg-close" id="vcgClose" type="button" aria-label="Close guide">×</button>
+      </div>
     </div>
     <div class="vcg-body">
-      <div class="vcg-say" id="vcgSay">Welcome to Vice City, pal. Tell me where you want to go and I'll drive you right there.</div>
+      <div class="vcg-say" id="vcgSay" title="Click for another Tommy quip">Yeah, yeah, I'm tiny. Still run this whole portfolio. Pick a stop before the palm trees judge you.</div>
       <div class="vcg-tour-row">
         <button class="vcg-cta" id="vcgTourBtn" type="button">Start Guided Tour →</button>
         <button class="vcg-cta hot" type="button" data-vcg-action="dossier">Hiring? Resume</button>
@@ -1544,10 +1608,11 @@ body.vice-game-open .vcg{display:none!important}
   <div class="vcg-bub" id="vcgBub" role="status" aria-live="polite">
     <button class="vcg-bub-x" id="vcgBubX" type="button" aria-label="Dismiss tip">×</button>
     <b>Tommy Vercetti</b>
-    <span id="vcgBubTxt">Need a ride around Vice City? Click me to fast-travel anywhere!</span>
+    <span id="vcgBubTxt">I survived '86 Vice City and now I'm a 32-bit tour guide. Click me!</span>
   </div>
   <button class="vcg-btn" id="vcgBtn" type="button" aria-expanded="false" aria-controls="vcGuidePanel" aria-label="Open Tommy Vercetti navigation guide">
-    <span class="vcg-pad"><canvas id="vcTommyCv" width="32" height="40" aria-hidden="true"></canvas></span>
+    <span class="vcg-rope" aria-hidden="true"></span>
+    <span class="vcg-pad"><canvas id="vcTommyCv" width="44" height="48" aria-hidden="true"></canvas></span>
     <span class="vcg-tag">Tommy · Guide</span>
   </button>
 </aside>
@@ -2972,6 +3037,28 @@ const sparkle=(x,y,n)=>document.dispatchEvent(new CustomEvent('sparkle',{detail:
   WAVE[28]='...KYYKTTTTTTTTTTTTTTTTK........';
   WAVE[29]='....KKKUUUUTTTTTTTTTUUK.........';
 
+  const WAVE2=WAVE.slice();
+  WAVE2[19]='.......KKBBBBBBBBBBBBKK...KKK...';
+  WAVE2[20]='.........KKKKKKKKKKKK....KSSK...';
+  WAVE2[21]='......KKAAATTKSSKTTUUUKK.KSSK...';
+  WAVE2[22]='.....KAFAAATTKYYKTTFUUTKKSSK....';
+  WAVE2[23]='....KAAATTTTTKOYKTTTTUUTKKK.....';
+
+  const CHEER=IDLE.slice();
+  CHEER[17]='.....KBBSSSKWmmWKSSSSDBBK.......';
+  CHEER[18]='......KBBBBSSmmKSSSDBBBK........';
+  CHEER[19]='..KKK..KKBBBBBBBBBBBBKK...KKK...';
+  CHEER[20]='.KSSK....KKKKKKKKKKKK....KSSK...';
+  CHEER[21]='.KSSK.KKAAATTKSSKTTUUUKK.KSSK...';
+  CHEER[22]='..KSSKKAFAAATTKYYKTTFUUTKKSSK...';
+  CHEER[23]='...KKKAAATTTTTKOYKTTTTUUTKKK....';
+  CHEER[24]='.....KAAATTFFTTATTTATFFTTK......';
+  CHEER[25]='.....KAAATTATTTAFFTATTTATK......';
+  CHEER[26]='......KTTATTTTATTTTATTKUK.......';
+  CHEER[27]='......KTFTTAAATTTAAATFTK........';
+  CHEER[28]='......KTTTTTTTTTTTTTTTTK........';
+  CHEER[29]='.......KUUUUTTTTTTTTTUUK........';
+
   const POINT=IDLE.slice();
   POINT[17]='.....KBBSSSKWWWWKSSSSDBBK.......';
   POINT[23]='KKKKAAATTTTTTKOYKTTTTUUTTK......';
@@ -2982,57 +3069,673 @@ const sparkle=(x,y,n)=>document.dispatchEvent(new CustomEvent('sparkle',{detail:
   POINT[28]='......KTTTTTTTTTTTTTTTTKSSK.....';
   POINT[29]='......KUUUUTTTTTTTTTUUUUKK......';
 
+  const WALK1=IDLE.slice();
+  WALK1[25]='..KKAAATTATTTAFFTATTTATUUTK.....';
+  WALK1[26]='..KSSKTTTATTTTATTTTATTKUSSK.....';
+  WALK1[27]='...KKKTFTTAAATTTAAATFTKSSK......';
+  WALK1[31]='.....KJJEEJJJJJJJJNNJJK.........';
+  WALK1[32]='....KJJEEJJJKKKJJJNNJJK.........';
+  WALK1[33]='....KJJEEJJK...KJJNNJJJK........';
+  WALK1[34]='....KWWWWWWK....KJJNNJJK........';
+  WALK1[35]='....KVVXXVVK....KNNNNJJK........';
+  WALK1[36]='.....KKKKKK.....KKKKKKKK........';
+  WALK1[37]='...............KWWWWWWWK........';
+  WALK1[38]='...............KVVXXVVVK........';
+  WALK1[39]='................KKKKKKK.........';
+
+  const WALK2=IDLE.slice();
+  WALK2[25]='...KAAATTATTTAFFTATTTATUUTKK....';
+  WALK2[26]='...KSSKTTATTTTATTTTATTKKUSSK....';
+  WALK2[27]='....KSSKTFTTAAATTTAAATFTKKK.....';
+  WALK2[31]='.......KJJEEJJJJJJJJNNJJK.......';
+  WALK2[32]='.......KJJEEJJJKKKJJNNJJJK......';
+  WALK2[33]='......KJJEEJJK...KJJNNJJJK......';
+  WALK2[34]='......KJJJJJJK....KWWWWWWK......';
+  WALK2[35]='......KNNNNJJK....KVVXXVVK......';
+  WALK2[36]='......KKKKKKKK.....KKKKKK.......';
+  WALK2[37]='.....KWWWWWWWK..................';
+  WALK2[38]='.....KVVXXVVVK..................';
+  WALK2[39]='......KKKKKKK...................' ;
+
+  const JUMP=CHEER.slice();
+  JUMP[30]='......KKKKKKKKYYKKKKKKKK........';
+  JUMP[31]='.....KJJEEJJJJJJJJNNJJJK........';
+  JUMP[32]='....KJJEEJJJKKKKKKJJNNJJK.......';
+  JUMP[33]='...KWWWWWWWK......KWWWWWWWK.....';
+  JUMP[34]='...KVVXXVVVK......KVVXXVVVK.....';
+  JUMP[35]='....KKKKKKK........KKKKKKK......';
+  JUMP[36]='................................';
+  JUMP[37]='................................';
+  JUMP[38]='................................';
+  JUMP[39]='................................';
+
+  /* Seated with alternating kicking sneakers (SIT_L & SIT_R) */
+  const SIT_L=IDLE.slice();
+  SIT_L[30]='......KKKKKKKKYYKKKKKKKK........';
+  SIT_L[31]='.....KJJEEJJJJJJJJNNJJJK........';
+  SIT_L[32]='....KJJEEJJJJJJJJJJNNJJJK.......';
+  SIT_L[33]='...KWWWWWWWK.KKKKJJNNJJJK.......';
+  SIT_L[34]='...KVVXXVVVK.....KJJNNJJK.......';
+  SIT_L[35]='....KKKKKKK......KWWWWWWWK......';
+  SIT_L[36]='.................KVVXXVVVK......';
+  SIT_L[37]='..................KKKKKKK.......';
+  SIT_L[38]='................................';
+  SIT_L[39]='................................';
+
+  const SIT_R=IDLE.slice();
+  SIT_R[30]='......KKKKKKKKYYKKKKKKKK........';
+  SIT_R[31]='.....KJJEEJJJJJJJJNNJJJK........';
+  SIT_R[32]='....KJJEEJJJJJJJJJJNNJJJK.......';
+  SIT_R[33]='....KJJEEJJJKKKK.KWWWWWWWK......';
+  SIT_R[34]='....KJJEEJJK.....KVVXXVVVK......';
+  SIT_R[35]='...KWWWWWWWK......KKKKKKK.......';
+  SIT_R[36]='...KVVXXVVVK....................';
+  SIT_R[37]='....KKKKKKK.....................';
+  SIT_R[38]='................................';
+  SIT_R[39]='................................';
+
+  const SIT_WAVE=SIT_L.slice();
+  SIT_WAVE[17]='.....KBBSSSKWmmWKSSSSDBBK.......';
+  SIT_WAVE[18]='......KBBBBSSmmKSSSDBBBK........';
+  SIT_WAVE[19]='.......KKBBBBBBBBBBBBKK...KKK...';
+  SIT_WAVE[20]='.........KKKKKKKKKKKK....KSSK...';
+  SIT_WAVE[21]='......KKAAATTKSSKTTUUUKK.KSSK...';
+  SIT_WAVE[22]='.....KAFAAATTKYYKTTFUUTKKSSK....';
+  SIT_WAVE[23]='....KAAATTTTTKOYKTTTTUUTKKK.....';
+  SIT_WAVE[24]='...KAAATTFFTTATTTATFFTTUUK......';
+  SIT_WAVE[25]='...KAAATTATTTAFFTATTTATUUUK.....';
+  SIT_WAVE[26]='...KSSKTTATTTTATTTTATTKUK.......';
+  SIT_WAVE[27]='...KSSKTFTTAAATTTAAATFTK........';
+  SIT_WAVE[28]='...KYYKTTTTTTTTTTTTTTTTK........';
+  SIT_WAVE[29]='....KKKUUUUTTTTTTTTTUUK.........';
+
+  /* Behind-card spy peek + 2-frame peek wave (lower body stays hidden behind card!) */
+  const PEEK_TOP=IDLE.slice();
+  PEEK_TOP[19]='..KKKK.KKBBBBBBBBBBBBKK..KKKK...';
+  PEEK_TOP[20]='.KSSSSK..KKKKKKKKKKKK...KSSSSK..';
+  PEEK_TOP[21]='.KSKSKK.KKAAATTKSSKTTUU.KKSKSK..';
+  PEEK_TOP[22]='.KSSSSK.KAFAAATTKYYKTTF.KSSSSK..';
+  PEEK_TOP[23]='..KKKK..KAAATTTTTKOYKTT..KKKK...';
+
+  const PEEK_WAVE1=PEEK_TOP.slice();
+  PEEK_WAVE1[14]='....KKKKSKKKSSSSSKKKKSKKKK.KKK..';
+  PEEK_WAVE1[15]='....KSLPPSSSSSSSSSSSSPPDDKKSSK..';
+  PEEK_WAVE1[16]='....KSLSSSSSSSSSSSSSSSSDDKKSSK..';
+  PEEK_WAVE1[17]='.....KBBSSSKWmmWKSSSSDBBK.KSSK..';
+  PEEK_WAVE1[18]='......KBBBBSSmmKSSSDBBBK..KKK...';
+  PEEK_WAVE1[19]='..KKKK.KKBBBBBBBBBBBBKK.........';
+  PEEK_WAVE1[20]='.KSSSSK..KKKKKKKKKKKK...........';
+  PEEK_WAVE1[21]='.KSKSKK.KKAAATTKSSKTTUUUKK......';
+  PEEK_WAVE1[22]='.KSSSSK.KAFAAATTKYYKTTFUUTK.....';
+  PEEK_WAVE1[23]='..KKKK..KAAATTTTTKOYKTTTTUK.....';
+
+  const PEEK_WAVE2=PEEK_WAVE1.slice();
+  PEEK_WAVE2[13]='...KSDKGGGGGKSSSKGGGGGGKDSK.KKK.';
+  PEEK_WAVE2[14]='....KKKKSKKKSSSSSKKKKSKKKK.KSSK.';
+  PEEK_WAVE2[15]='....KSLPPSSSSSSSSSSSSPPDDK.KSSK.';
+  PEEK_WAVE2[16]='....KSLSSSSSSSSSSSSSSSSDDKKSSK..';
+  PEEK_WAVE2[17]='.....KBBSSSKWmmWKSSSSDBBKKSSK...';
+  PEEK_WAVE2[18]='......KBBBBSSmmKSSSDBBBK.KKK....';
+
+  const LOOKOUT=IDLE.slice();
+  LOOKOUT[8]='....KhKLLLSSSSSSSSSSSDKHHhKKK...';
+  LOOKOUT[9]='....KKKLLSSSSSSSSSSSSSDDKKSSK...';
+  LOOKOUT[10]='...KSDKKKKKKKKYYKKKKKKKKKSSK....';
+  LOOKOUT[11]='...KSDKCWGGGKKSKKCWGGGGKKK......';
+  LOOKOUT[21]='......KKAAATTKSSKTTUUUKK........';
+  LOOKOUT[22]='.....KAFAAATTKYYKTTFUUTK........';
+  LOOKOUT[23]='....KAAATTTTTKOYKTTTTUUK........';
+  LOOKOUT[24]='...KAAATTFFTTATTTATFFTTK........';
+  LOOKOUT[25]='...KAAATTATTTAFFTATTTATK........';
+
+  const roamBtn=$('#vcgRoamBtn');
   const noMotion=()=>RM||root.classList.contains('calm');
-  let pose='idle', poseUntil=0, tick=0, dismissed=false, bubTimer=0, open=false, tourIdx=-1;
+  let mode='sit_kick', tempAnim='', tempUntil=0;
+  let dismissed=false, bubTimer=0, open=false, tourIdx=-1;
+  let facing=1, stageEnabled=true, curZone='#hero', lastQuip='', popTimer=0, hoverTimer=0, hopTimer=0;
+  let activePjEl=null, activeWcEl=null, activeNewsEl=null;
+  let lastAutoNote=0;
 
-  function drawSprite(){
-    ctx.clearRect(0,0,32,40);
+  /* Live 60fps pixel particles (dust puffs, cocktail bubbles, floating emotes) */
+  const fx=[];
+  function spawnDust(){
+    if(noMotion()) return;
     const now=performance.now();
-    if(pose!=='idle'&&now>poseUntil) pose='idle';
-    const anim=!noMotion();
-    let frame=IDLE, dy=0;
-    if(pose==='wave'){ frame=(anim&&((tick>>1)%2===0))?WAVE:IDLE; dy=(anim&&((tick>>1)%2===0))?-1:0; }
-    else if(pose==='point'){ frame=POINT; dy=0; }
-    else { dy=(anim&&(tick%6===0))?1:0; }
-
-    for(let y=0;y<40;y++){
-      const row=frame[y];
-      const py=y+dy; if(py<0||py>=40) continue;
-      for(let x=0;x<32;x++){
-        const c=PAL[row[x]];
-        if(!c) continue;
-        ctx.fillStyle=c;
-        ctx.fillRect(x,py,1,1);
-      }
+    for(let i=0;i<5;i++){
+      fx.push({kind:'dust',t0:now,dur:420+i*40,x:22+(i-2)*4,y:43,vx:(i-2)*0.022,vy:-0.015-Math.random()*0.012,col:i%2?'#FFF5EE':'#21E6D1'});
     }
-    /* animated sunglasses cyan glint sweep */
-    if(anim&&(tick%18>=0&&tick%18<=3)){
-      const gx=tick%18;
-      ctx.fillStyle='#FFFFFF';
-      ctx.fillRect(8+gx,11+Math.min(2,gx),1,1);
-      ctx.fillRect(19+gx,11+Math.min(2,gx),1,1);
+  }
+  function spawnEmote(kind){
+    if(noMotion()) return;
+    fx.push({kind,t0:performance.now(),dur:1150,x:34,y:8,vx:0.004,vy:-0.008});
+  }
+  function spawnBubblePx(x,y){
+    if(noMotion()) return;
+    fx.push({kind:'bub',t0:performance.now(),dur:720,x,y,vx:(Math.random()-.5)*0.006,vy:-0.014-Math.random()*0.006,col:Math.random()>.5?'#21E6D1':'#FFD36B'});
+  }
+
+  function px(x,y,c){ if(c){ ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),1,1); } }
+
+  /* Hand-crafted 5x5 pixel emotes & props */
+  function drawEmote(kind,x,y,alpha){
+    ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
+    const ix=Math.round(x), iy=Math.round(y);
+    if(kind==='note'){
+      const p=['..CCC','.C..C','.C..C','CC.CC','CC.CC'];
+      for(let r=0;r<5;r++)for(let c=0;c<5;c++) if(p[r][c]==='C') px(ix+c,iy+r,r<2?'#FF2E88':'#21E6D1');
+    } else if(kind==='bang'){
+      const p=['.KKK.','.KYK.','.KYK.','.KKK.','.KYK.'];
+      for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+        const ch=p[r][c]; if(ch==='K') px(ix+c,iy+r,'#12051F'); else if(ch==='Y') px(ix+c,iy+r,'#FFD36B');
+      }
+    } else if(kind==='star'){
+      const p=['..Y..','.YYY.','YYYYY','.YYY.','..Y..'];
+      for(let r=0;r<5;r++)for(let c=0;c<5;c++) if(p[r][c]==='Y') px(ix+c,iy+r,(r===2&&c===2)?'#FFFFFF':'#FFD36B');
+    } else if(kind==='heart'){
+      const p=['.X.X.','XXXXX','XXXXX','.XXX.','..X..'];
+      for(let r=0;r<5;r++)for(let c=0;c<5;c++) if(p[r][c]==='X') px(ix+c,iy+r,(r===1&&c===1)?'#FFF5EE':'#FF2E88');
+    }
+    ctx.restore();
+  }
+
+  /* Crisp Vice City pixel cocktail glass + umbrella + straw */
+  function drawCocktail(cx,cy){
+    const g=[
+      '...KKK..',
+      '..KYYYK.',
+      '.KYYXYYK',
+      'KKKCKKKK',
+      'KXXXXXXK',
+      '.KXXXXK.',
+      '..KXXK..',
+      '...KK...',
+      '..KKKK..'
+    ];
+    const map={'K':'#12051F','Y':'#FFD36B','X':'#FF2E88','C':'#21E6D1'};
+    for(let r=0;r<g.length;r++){
+      for(let c=0;c<g[r].length;c++){
+        const col=map[g[r][c]];
+        if(col) px(cx+c,cy+r,col);
+      }
     }
   }
 
-  drawSprite();
-  setInterval(()=>{ tick++; if(!document.hidden) drawSprite(); },240);
+  let lastSipBub=0;
+  function renderFrame(now){
+    const anim=!noMotion();
+    ctx.clearRect(0,0,44,48);
+    if(tempAnim && now>tempUntil) tempAnim='';
+
+    const t=now*0.001;
+    const active=tempAnim||mode;
+    let frame=IDLE, headShift=0, dy=0, upsideDown=false, swayRad=0, drawDrink=false, sipAmt=0;
+
+    if(active==='jump'){
+      frame=JUMP; dy=-2;
+    } else if(active==='walk'){
+      frame=(Math.floor(now/115)%2===0)?WALK1:WALK2;
+      dy=(Math.floor(now/115)%2===0)?-1:0;
+    } else if(active==='cheer'){
+      frame=(Math.floor(now/180)%2===0)?CHEER:WAVE;
+      dy=(Math.floor(now/180)%2===0)?-1:0;
+    } else if(active==='peek_wave'){
+      frame=(Math.floor(now/180)%2===0)?PEEK_WAVE1:PEEK_WAVE2;
+      dy=0;
+    } else if(active==='peek_spy'){
+      frame=PEEK_TOP;
+      if(anim){
+        const cyc=t%5.4;
+        if(cyc>1.2 && cyc<2.3) headShift=-1;
+        else if(cyc>3.3 && cyc<4.4) headShift=1;
+        dy=(Math.sin(t*2.6)>0.72)?1:0;
+      }
+    } else if(active==='grapple' || active==='grapple_wave'){
+      upsideDown=true;
+      if(active==='grapple_wave'){
+        frame=(Math.floor(now/180)%2===0)?SIT_WAVE:SIT_L;
+      } else {
+        frame=(anim && Math.floor(now/420)%2===0)?SIT_L:SIT_R;
+      }
+      if(anim) swayRad=Math.sin(t*2.1)*0.075;
+    } else if(active==='chill_sip'){
+      frame=(anim && Math.floor(now/620)%2===0)?SIT_L:SIT_R;
+      drawDrink=true;
+      if(anim){
+        const cyc=t%4.2;
+        if(cyc>2.4 && cyc<3.7){
+          const p=(cyc-2.4)/1.3;
+          sipAmt=p<0.25?(p/0.25):p>0.75?((1-p)/0.25):1;
+          if(sipAmt>0.85 && now-lastSipBub>240){
+            lastSipBub=now;
+            spawnBubblePx(facing<0?9:35,17);
+          }
+        }
+        dy=(Math.sin(t*2.2)>0.75)?1:0;
+      }
+    } else if(active==='sit_wave'){
+      frame=(Math.floor(now/180)%2===0)?SIT_WAVE:SIT_L;
+      dy=0;
+    } else if(active==='sit_kick'){
+      frame=(anim && Math.floor(now/420)%2===0)?SIT_L:SIT_R;
+      if(anim){
+        dy=(Math.sin(t*3.1)>0.78)?1:0;
+        if(now-lastAutoNote>5800){
+          lastAutoNote=now;
+          spawnEmote('note');
+        }
+      }
+    } else if(active==='lookout'){
+      frame=LOOKOUT;
+      if(anim){
+        const cyc=t%4.8;
+        if(cyc>1.4 && cyc<2.4) headShift=-1;
+        else if(cyc>3.0 && cyc<4.0) headShift=1;
+      }
+    } else if(active==='wave'){
+      frame=(anim && Math.floor(now/175)%2===0)?WAVE:WAVE2;
+      dy=(anim && Math.floor(now/175)%2===0)?-1:0;
+    } else if(active==='point'){
+      frame=POINT;
+    } else {
+      frame=IDLE;
+      if(anim) dy=(Math.sin(t*2.8)>0.75)?1:0;
+    }
+
+    ctx.save();
+    if(upsideDown){
+      ctx.translate(22,24);
+      ctx.rotate(Math.PI + swayRad);
+      ctx.translate(-22,-24);
+    }
+
+    const ox=6, oy=6+dy;
+    for(let y=0;y<40;y++){
+      const row=frame[y];
+      const hs=(y<=18)?headShift:0;
+      const py=oy+y;
+      if(py<0||py>=48) continue;
+      for(let x=0;x<32;x++){
+        const c=PAL[row[x]];
+        if(!c) continue;
+        const rx=facing<0?(31-x):x;
+        px(ox+rx+hs,py,c);
+      }
+    }
+
+    /* Animated sunglasses glint sweep */
+    if(anim){
+      const gp=Math.floor(t*5)%22;
+      if(gp>=0 && gp<=3){
+        const x1=8+gp, x2=19+gp, gy=11+Math.min(2,gp);
+        const rx1=facing<0?(31-x1):x1, rx2=facing<0?(31-x2):x2;
+        px(ox+rx1+headShift,oy+gy,'#FFFFFF');
+        px(ox+rx2+headShift,oy+gy,'#FFFFFF');
+      }
+    }
+
+    /* Animated cocktail glass that smoothly lifts to sip */
+    if(drawDrink){
+      const lift=Math.round(sipAmt*6);
+      const gx=facing<0?(3+Math.round(sipAmt*3)):(33-Math.round(sipAmt*3));
+      const gy=22-lift+dy;
+      drawCocktail(gx,gy);
+    }
+
+    ctx.restore();
+
+    /* Render crisp 60fps pixel particles & emotes (always right-side-up) */
+    for(let i=fx.length-1;i>=0;i--){
+      const p=fx[i], age=now-p.t0;
+      if(age>=p.dur){ fx.splice(i,1); continue; }
+      const prog=age/p.dur;
+      const cx=p.x + p.vx*age;
+      const cy=p.y + p.vy*age;
+      if(p.kind==='dust' || p.kind==='bub'){
+        ctx.save();
+        ctx.globalAlpha=1-prog;
+        ctx.fillStyle=p.col;
+        const sz=(p.kind==='dust' && prog<0.5)?2:1;
+        ctx.fillRect(Math.round(cx),Math.round(cy),sz,sz);
+        ctx.restore();
+      } else {
+        drawEmote(p.kind,cx,cy,prog<0.15?(prog/0.15):(1-prog));
+      }
+    }
+  }
+
+  let rafId=0;
+  function loop(now){
+    rafId=requestAnimationFrame(loop);
+    if(!document.hidden) renderFrame(now);
+  }
+  rafId=requestAnimationFrame(loop);
+
+  function playTemp(animName, ms, emote){
+    tempAnim=animName;
+    tempUntil=performance.now()+(ms||1400);
+    if(emote) spawnEmote(emote);
+  }
+  function triggerClassAnim(cls, ms){
+    if(noMotion()) return;
+    btn.classList.remove(cls);
+    void btn.offsetWidth;
+    btn.classList.add(cls);
+    setTimeout(()=>btn.classList.remove(cls), ms);
+  }
+  function triggerHop(){
+    playTemp('jump', 540, 'bang');
+    triggerClassAnim('hop', 640);
+    setTimeout(spawnDust, 470);
+  }
+  function waveForCurrentMode(ms){
+    if(mode==='peek_spy') playTemp('peek_wave', ms||1400, 'star');
+    else if(mode==='grapple') playTemp('grapple_wave', ms||1400, 'heart');
+    else if(mode==='sit_kick' || mode==='chill_sip') playTemp('sit_wave', ms||1400, 'star');
+    else playTemp('wave', ms||1400, 'star');
+  }
+
+  const BTN_POS_CLS=['in-world','pos-hero','pos-beam','pos-behind','pos-grapple','pos-news','pos-sign','duck','rappel-in','enter-drop','hopping','hop','cheer-bounce'];
+  let curHostCard=null;
+  function setHostCard(card){
+    if(curHostCard && curHostCard!==card) curHostCard.classList.remove('vcg-host-card');
+    curHostCard=card||null;
+    if(curHostCard) curHostCard.classList.add('vcg-host-card');
+  }
+  function resetBtnStyle(){
+    setHostCard(null);
+    BTN_POS_CLS.forEach(c=>btn.classList.remove(c));
+    btn.style.left=''; btn.style.top=''; btn.style.right=''; btn.style.bottom='';
+  }
+
+  function mountInCorner(){
+    clearTimeout(popTimer); clearTimeout(hopTimer);
+    resetBtnStyle();
+    if(btn.parentElement!==rootEl) rootEl.appendChild(btn);
+    mode='idle'; tempAnim=''; facing=1;
+  }
+
+  function positionBehindCard(container, card, animatePop){
+    if(!container||!card) return mountInCorner();
+    const cw=cv.offsetWidth||88, ch=cv.offsetHeight||96;
+    const targetLeft=Math.max(4, Math.round(card.offsetLeft + card.offsetWidth - cw - 14));
+    const targetTop=Math.round(card.offsetTop - ch*0.58);
+    const sameHost=(btn.parentElement===container && btn.classList.contains('pos-behind'));
+
+    clearTimeout(popTimer);
+    if(sameHost && animatePop && !noMotion()){
+      btn.classList.add('duck');
+      popTimer=setTimeout(()=>{
+        setHostCard(card);
+        btn.style.left=targetLeft+'px';
+        btn.style.top=targetTop+'px';
+        mode='peek_spy'; tempAnim=''; facing=-1;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          btn.classList.remove('duck');
+          spawnEmote('bang');
+        }));
+      },165);
+      return;
+    }
+
+    resetBtnStyle();
+    setHostCard(card);
+    btn.classList.add('in-world','pos-behind');
+    if(!noMotion()) btn.classList.add('duck');
+    btn.style.left=targetLeft+'px';
+    btn.style.top=targetTop+'px';
+    if(btn.parentElement!==container) container.appendChild(btn);
+    mode='peek_spy'; tempAnim=''; facing=-1;
+    if(!noMotion()){
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        btn.classList.remove('duck');
+        spawnEmote('star');
+      }));
+    }
+  }
+
+  function mountStage(secId, animatePop){
+    if(!stageEnabled||noMotion()){ mountInCorner(); return; }
+
+    if(secId==='#hero'){
+      const pass=$('.pass');
+      if(pass && innerWidth>900){
+        clearTimeout(popTimer);
+        const already=(btn.parentElement===pass && btn.classList.contains('pos-hero'));
+        if(!already){
+          resetBtnStyle();
+          btn.classList.add('in-world','pos-hero');
+          pass.appendChild(btn);
+          triggerClassAnim('enter-drop', 640);
+          setTimeout(spawnDust, 260);
+        }
+        mode='sit_kick'; tempAnim=''; facing=1;
+      } else {
+        mountInCorner();
+      }
+      return;
+    }
+
+    if(secId==='#state'){
+      const nums=$('#nums');
+      if(!nums){ mountInCorner(); return; }
+      clearTimeout(popTimer);
+      const already=(btn.parentElement===nums && btn.classList.contains('pos-beam'));
+      if(!already){
+        resetBtnStyle();
+        btn.classList.add('in-world','pos-beam');
+        nums.appendChild(btn);
+        triggerClassAnim('enter-drop', 640);
+        setTimeout(spawnDust, 260);
+      }
+      mode='chill_sip'; tempAnim=''; facing=-1;
+      return;
+    }
+
+    if(secId==='#work'){
+      const grid=$('#workGrid');
+      const cards=$$('#workGrid .wc');
+      const card=activeWcEl || cards[1] || cards[0];
+      activeWcEl=card;
+      positionBehindCard(grid, card, animatePop);
+      return;
+    }
+
+    if(secId==='#projects'){
+      const proj=$('.proj');
+      const cards=$$('.pj');
+      const card=activePjEl || cards[1] || cards[0];
+      activePjEl=card;
+      positionBehindCard(proj, card, animatePop);
+      return;
+    }
+
+    if(secId==='#more'){
+      const tiles=$$('#triGrid .tile');
+      const tile=tiles[tiles.length-1]||tiles[0];
+      if(!tile){ mountInCorner(); return; }
+      clearTimeout(popTimer);
+      const already=(btn.parentElement===tile && btn.classList.contains('pos-grapple'));
+      if(!already){
+        resetBtnStyle();
+        btn.classList.add('in-world','pos-grapple');
+        tile.appendChild(btn);
+        triggerClassAnim('rappel-in', 920);
+        setTimeout(()=>spawnEmote('star'), 520);
+      }
+      mode='grapple'; tempAnim=''; facing=-1;
+      return;
+    }
+
+    if(secId==='#news'){
+      const list=$('#newsList');
+      const items=$$('#newsList li');
+      const li=activeNewsEl || items[0];
+      if(!list||!li){ mountInCorner(); return; }
+      activeNewsEl=li;
+      const ch=cv.offsetHeight||96;
+      clearTimeout(popTimer); clearTimeout(hopTimer);
+      const sameHost=(btn.parentElement===list && btn.classList.contains('pos-news'));
+      if(!sameHost){
+        resetBtnStyle();
+        btn.classList.add('in-world','pos-news');
+        list.appendChild(btn);
+        btn.style.top=Math.round(li.offsetTop - ch*0.90)+'px';
+        triggerClassAnim('enter-drop', 640);
+        setTimeout(spawnDust, 260);
+      } else {
+        playTemp('walk', 440);
+        triggerClassAnim('hopping', 460);
+        btn.style.top=Math.round(li.offsetTop - ch*0.90)+'px';
+        hopTimer=setTimeout(()=>{ spawnDust(); spawnEmote('bang'); }, 390);
+      }
+      mode='lookout'; facing=-1;
+      return;
+    }
+
+    if(secId==='#contact'){
+      const sw=$('#sw');
+      if(!sw){ mountInCorner(); return; }
+      clearTimeout(popTimer);
+      const already=(btn.parentElement===sw && btn.classList.contains('pos-sign'));
+      if(!already){
+        resetBtnStyle();
+        btn.classList.add('in-world','pos-sign');
+        sw.appendChild(btn);
+        triggerClassAnim('enter-drop', 640);
+        setTimeout(spawnDust, 260);
+      }
+      mode='sit_kick'; tempAnim=''; facing=-1;
+      return;
+    }
+
+    mountInCorner();
+  }
+
+  mountStage('#hero', false);
+  addEventListener('resize',()=>{
+    if(curZone==='#hero'||curZone==='#work'||curZone==='#projects'||curZone==='#news'){
+      mountStage(curZone, false);
+    }
+  },{passive:true});
+
+  /* Resident Pass flip → Tommy jumps high with squash-and-stretch + dust puffs! */
+  $('#idc')?.addEventListener('click',()=>{
+    if(curZone==='#hero'&&stageEnabled&&!noMotion()){
+      triggerHop();
+      showBubble("Whoa—hold the pass! Nearly spilled my Vice City suntan oil.",3200);
+    }
+  });
+
+  /* Pulling the swinging neon sign → Tommy throws both arms up cheering while swinging! */
+  $('#sign')?.addEventListener('click',()=>{
+    if(stageEnabled&&!noMotion()){
+      if(curZone!=='#contact'){ curZone='#contact'; mountStage('#contact',false); }
+      playTemp('cheer', 1650, 'star');
+      triggerClassAnim('cheer-bounce', 1600);
+      showBubble("Whoa! Easy on the neon sign—I don't have a seatbelt up here!",3200);
+    }
+  });
+
+  /* Calm hover-settle (150ms) on Project Cards & Work Cards — zero zone lockout! */
+  $$('.pj').forEach(card=>{
+    card.addEventListener('pointerenter',()=>{
+      if(!stageEnabled || (curZone==='#projects' && activePjEl===card)) return;
+      clearTimeout(hoverTimer);
+      hoverTimer=setTimeout(()=>{
+        curZone='#projects';
+        activePjEl=card;
+        mountStage('#projects', true);
+      },150);
+    });
+    card.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+  });
+
+  $('#workGrid')?.addEventListener('pointerover',e=>{
+    const card=e.target&&e.target.closest&&e.target.closest('.wc');
+    if(!card||!stageEnabled||(curZone==='#work'&&activeWcEl===card)) return;
+    clearTimeout(hoverTimer);
+    hoverTimer=setTimeout(()=>{
+      curZone='#work';
+      activeWcEl=card;
+      mountStage('#work', true);
+    },150);
+  });
+  $('#workGrid')?.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+
+  $('#newsList')?.addEventListener('pointerover',e=>{
+    const li=e.target&&e.target.closest&&e.target.closest('li');
+    if(!li||!stageEnabled||(curZone==='#news'&&activeNewsEl===li)) return;
+    clearTimeout(hoverTimer);
+    hoverTimer=setTimeout(()=>{
+      curZone='#news';
+      activeNewsEl=li;
+      mountStage('#news', true);
+    },150);
+  });
+  $('#newsList')?.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+
+  const pick=(arr,prev)=>{
+    if(!Array.isArray(arr)||!arr.length) return '';
+    if(arr.length===1) return arr[0];
+    let next=arr[Math.floor(Math.random()*arr.length)];
+    if(next===prev) next=arr[(arr.indexOf(next)+1)%arr.length];
+    return next;
+  };
 
   const TIPS={
-    '#hero':{zone:'Ocean Beach · Hero',line:"Welcome to Vice City, pal! Flip Akshat's Resident Pass or let me fast-travel you anywhere."},
-    '#state':{zone:'Downtown · Overview',line:"Design Engineer & Top 1% Framer Creator. Scroll down or click me to jump straight to case studies."},
-    '#work':{zone:'Little Havana · Experience',line:"Razorpay, Freelance & Design Engineering roles — click any card for the full mission brief."},
-    '#projects':{zone:'Ocean Drive · Case Studies',line:"6 flagship case studies right here! Don't miss RazorSense & Magic Checkout."},
-    '#more':{zone:'Starfish Island · Skills',line:"Pro tip: click any skill badge to filter Akshat's work live, or check his 9.01 CGPA."},
-    '#news':{zone:'Vice Point · Timeline',line:"From Awwwards Young Jury '26 to Razorpay AI launches — career highlights in order."},
-    '#contact':{zone:'Washington Beach · Contact',line:"Ready to hire Akshat? Hit 'Hire / Brief' or 'Resume' in my menu to get rolling."}
+    '#hero':{zone:'Ocean Beach · Hero',lines:[
+      "Best seat in Vice City—kicking my sneakers right on top of Akshat's Resident Pass! Flip the card to see me jump.",
+      "Perched on the VIP pass while you drag the sunset like you own the sky."
+    ]},
+    '#state':{zone:'Downtown · Overview',lines:[
+      "Sipping my pink Vice City cocktail on the stat beam. Top 1% Framer Creator & Design Engineer—cheers to that.",
+      "Chilling up here with pixel punch so I never block the manifesto. Zero fluff, 100% shipped pixels."
+    ]},
+    '#work':{zone:'Little Havana · Experience',lines:[
+      "Psst—peeking from behind the role cards! Hover any card and watch me duck and pop right behind it.",
+      "Look at that work history. Only thing missing is 'acquired a marina in 1986.'"
+    ]},
+    '#projects':{zone:'Ocean Drive · Case Studies',lines:[
+      "Hiding behind the project cards! Rest your mouse on any district card and watch me spy from behind it.",
+      "Six flagship launches. Don't skip RazorSense or Magic Checkout—both move faster than a stolen Cheetah."
+    ]},
+    '#more':{zone:'Starfish Island · Skills',lines:[
+      "Rappelled into the Education tile to fact-check that 9.01 CGPA upside-down. Yep, totally legit.",
+      "Hanging on a neon grapple cord while you test the skill filters. More tools than my trunk in Little Havana."
+    ]},
+    '#news':{zone:'Vice Point · Timeline',lines:[
+      "Standing lookout on the timeline! Hover any milestone row and watch me hop over to inspect it.",
+      "Career highlights in order. Notice how none involve fleeing VCPD. Suspiciously clean."
+    ]},
+    '#contact':{zone:'Washington Beach · Contact',lines:[
+      "Kicking my feet on the swinging 'Available' neon sign! Pull the sign if you dare—or hit 'Hire / Brief'.",
+      "Ready to make an offer he can't refuse? Grab the Resume or drop a brief while I ride these chains!"
+    ]}
   };
 
   const TOUR=[
-    {sec:'#hero',label:'Next: Experience →',say:"Stop 1/5 — Ocean Beach: Flip Akshat's holographic Resident Pass or adjust the sunset time slider."},
-    {sec:'#work',label:'Next: Case Studies →',say:"Stop 2/5 — Experience: Razorpay Communication Designer & Top 1% Framer Expert. Click any role card for metrics."},
-    {sec:'#projects',label:'Next: Skills & Edu →',say:"Stop 3/5 — Case Studies: 6 interactive launches including RazorSense, Magic Checkout (5× faster), and Agentic Payments."},
-    {sec:'#more',label:'Next: Contact →',say:"Stop 4/5 — Skills & Credentials: Click any skill to filter projects, and check out Awwwards Young Jury '26."},
-    {sec:'#contact',label:'Finish Tour ✓',say:"Stop 5/5 — Contact: You're all set! Open the Resume PDF or send a quick Hiring Brief right from here."}
+    {sec:'#hero',label:'Next: Experience →',say:"Stop 1/5 — Ocean Beach: Flip the holographic Resident Pass and mess with the sunset. Yes, Akshat over-engineered the sky."},
+    {sec:'#work',label:'Next: Case Studies →',say:"Stop 2/5 — Experience: Razorpay & Top 1% Framer Expert. Click any card to inspect the receipts—all legally earned."},
+    {sec:'#projects',label:'Next: Skills & Edu →',say:"Stop 3/5 — Case Studies: Six launches including RazorSense & 5× faster Magic Checkout. Try not to drop your sunglasses."},
+    {sec:'#more',label:'Next: Contact →',say:"Stop 4/5 — Skills & Creds: Click any skill to filter projects live. 9.01 CGPA & Awwwards Young Jury—total show-off."},
+    {sec:'#contact',label:'Finish Tour ✓',say:"Stop 5/5 — Contact: End of the line, pal! Grab the Resume or send a Hiring Brief—I'll keep the engine running."}
+  ];
+
+  const QUIPS=[
+    "I'm 32 pixels tall and still the best-dressed guy on this screen.",
+    "Akshat gave me sunglasses indoors because the neon here is basically a health hazard.",
+    "If a recruiter asks 'can he code too?' just gesture vaguely at this entire website and walk away.",
+    "No, you can't borrow the Hawaiian shirt. It's load-bearing pixel art.",
+    "Scroll too fast and VCPD hands out speeding tickets. Don't ask how I know.",
+    "Hit 'Play 3D Game' when your boss isn't looking. I'll keep watch from behind the cards.",
+    "I tried Figma Auto-Layout once. Took me less time to take over Vice City.",
+    "Don't mind me hiding behind the case studies—I stay out of the way while you read."
+  ];
+
+  const BUSTED_QUIPS=[
+    mph=>`Easy on the scroll wheel, pal! VCPD clocked you at ${mph} MPH—even my Infernus is sweating.`,
+    mph=>`${mph} MPH?! You're scrolling like you owe Lance Vance money. Enjoy the $500 fine.`,
+    mph=>`Busted at ${mph} MPH! Slow down, you're gonna miss the typography AND pay my bail.`
   ];
 
   function showBubble(msg,ms){
@@ -3042,38 +3745,64 @@ const sparkle=(x,y,n)=>document.dispatchEvent(new CustomEvent('sparkle',{detail:
     clearTimeout(bubTimer);
     if(ms) bubTimer=setTimeout(()=>bub.classList.remove('show'),ms);
   }
-  function setPose(p,ms){ pose=p; poseUntil=performance.now()+(ms||1800); drawSprite(); }
 
   function setOpen(next){
     open=!!next;
     panel.hidden=!open;
+    rootEl.classList.toggle('is-open',open);
     btn.setAttribute('aria-expanded',String(open));
-    if(open){ bub.classList.remove('show'); setPose('wave',1600); }
-    else { setPose('idle',0); }
+    if(open){
+      bub.classList.remove('show');
+      waveForCurrentMode(1600);
+    }
   }
 
   function highlightSec(secId){
+    curZone=secId;
     const info=TIPS[secId]||TIPS['#hero'];
+    const line=pick(info.lines, sayEl?sayEl.textContent:'');
     if(zoneEl) zoneEl.textContent=info.zone;
-    if(sayEl&&tourIdx<0) sayEl.textContent=info.line;
+    if(sayEl&&tourIdx<0) sayEl.textContent=line;
     $$('.vcg-nav',panel).forEach(b=>b.classList.toggle('cur',b.dataset.vcgSec===secId));
+    return line;
   }
 
-  btn.addEventListener('click',()=>{ setOpen(!open); });
-  btn.addEventListener('pointerenter',()=>{ if(!open) setPose('wave',1200); });
+  btn.addEventListener('click',e=>{ e.stopPropagation(); setOpen(!open); });
+  btn.addEventListener('pointerenter',()=>{ if(!open) waveForCurrentMode(1200); });
   closeBtn.addEventListener('click',()=>setOpen(false));
+  if(roamBtn){
+    roamBtn.addEventListener('click',()=>{
+      stageEnabled=!stageEnabled;
+      roamBtn.textContent=stageEnabled?'Spots: On':'Spots: Off';
+      roamBtn.setAttribute('aria-pressed',String(stageEnabled));
+      if(sayEl) sayEl.textContent=stageEnabled
+        ?"Back in action! Watch me kick, sip, spy behind cards, rappel, and ride the neon sign."
+        :"Got it—I'll stay parked quietly in the corner like a lawn flamingo.";
+      mountStage(curZone, false);
+    });
+  }
   bubX.addEventListener('click',e=>{ e.stopPropagation(); dismissed=true; bub.classList.remove('show'); });
   bub.addEventListener('click',()=>setOpen(true));
+  if(sayEl){
+    sayEl.style.cursor='pointer';
+    sayEl.addEventListener('click',()=>{
+      lastQuip=pick(QUIPS,lastQuip);
+      sayEl.textContent=lastQuip;
+      waveForCurrentMode(1300);
+    });
+  }
 
   $$('[data-vcg-sec]',panel).forEach(b=>{
     b.addEventListener('click',()=>{
       const id=b.dataset.vcgSec, target=$(id);
       tourIdx=-1; if(tourBtn) tourBtn.textContent='Start Guided Tour →';
       if(target) target.scrollIntoView({behavior:noMotion()?'auto':'smooth',block:'start'});
-      highlightSec(id);
-      const info=TIPS[id];
-      if(sayEl&&info) sayEl.textContent=info.line;
-      setPose('point',2000);
+      const line=highlightSec(id);
+      if(sayEl&&line) sayEl.textContent=line;
+      activePjEl=null; activeWcEl=null; activeNewsEl=null;
+      mountStage(id, false);
+      if(mode==='idle'||mode==='lookout') playTemp('point',1800,'star');
+      else waveForCurrentMode(1500);
       if(innerWidth<=720) setOpen(false);
     });
   });
@@ -3084,9 +3813,12 @@ const sparkle=(x,y,n)=>document.dispatchEvent(new CustomEvent('sparkle',{detail:
       const step=TOUR[tourIdx], target=$(step.sec);
       if(target) target.scrollIntoView({behavior:noMotion()?'auto':'smooth',block:'start'});
       highlightSec(step.sec);
+      activePjEl=null; activeWcEl=null; activeNewsEl=null;
+      mountStage(step.sec, false);
       if(sayEl) sayEl.textContent=step.say;
       tourBtn.textContent=step.label;
-      setPose('point',2200);
+      if(mode==='idle'||mode==='lookout') playTemp('point',1800,'star');
+      else waveForCurrentMode(1500);
       if(tourIdx===TOUR.length-1){ setTimeout(()=>{ tourIdx=-1; tourBtn.textContent='Replay Guided Tour →'; },4500); }
     });
   }
@@ -3095,7 +3827,7 @@ const sparkle=(x,y,n)=>document.dispatchEvent(new CustomEvent('sparkle',{detail:
     b.addEventListener('click',()=>{
       const act=b.dataset.vcgAction;
       setOpen(false);
-      setPose('wave',1800);
+      waveForCurrentMode(1600);
       if(act==='dossier') $('[data-open-dossier]')?.click();
       else if(act==='inquiry') $('[data-open-inquiry]')?.click();
       else if(act==='map') $('[data-open-map]')?.click();
@@ -3106,29 +3838,34 @@ const sparkle=(x,y,n)=>document.dispatchEvent(new CustomEvent('sparkle',{detail:
   document.addEventListener('vczone',e=>{
     const id=e.detail&&e.detail.id;
     if(!id||!TIPS[id]) return;
+    const prev=curZone;
     highlightSec(id);
-    if(!open&&!dismissed&&id!=='#hero'){
-      setPose('wave',1400);
-      showBubble(TIPS[id].line,4800);
+    if(id!==prev){
+      activePjEl=null; activeWcEl=null; activeNewsEl=null;
+      mountStage(id, false);
     }
   });
 
+  let bustCount=0;
   document.addEventListener('vcbusted',e=>{
     const mph=(e.detail&&e.detail.mph)||120;
+    const msg=BUSTED_QUIPS[bustCount%BUSTED_QUIPS.length](mph);
+    bustCount++;
+    if(sayEl) sayEl.textContent=msg;
     if(!open&&!dismissed){
-      setPose('wave',1800);
-      showBubble('Easy on the gas, pal! VCPD just clocked you at '+mph+' MPH!',4500);
+      waveForCurrentMode(1800);
+      showBubble(msg,4800);
     }
   });
 
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&open) setOpen(false); });
-  document.addEventListener('pointerdown',e=>{ if(open&&!rootEl.contains(e.target)) setOpen(false); });
+  document.addEventListener('pointerdown',e=>{ if(open&&!rootEl.contains(e.target)&&!btn.contains(e.target)) setOpen(false); });
 
-  /* friendly initial welcome wave after boot clears */
+  /* witty initial welcome wave after boot clears */
   setTimeout(()=>{
     if(!open&&!dismissed){
-      setPose('wave',2000);
-      showBubble("Welcome to Vice City! Click me anytime to jump to projects, resume, or start a tour.",7500);
+      waveForCurrentMode(2000);
+      showBubble("I survived '86 Vice City and now I'm a 32-bit tour guide. Click me—I know where Akshat hides the good stuff.",7000);
     }
   },4200);
 })();

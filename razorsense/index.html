@@ -9,28 +9,28 @@
   <meta property="og:description" content="Framer production case study of RazorSense — Razorpay's living design language where every state carries an emotion and every interaction has a pulse.">
   <meta property="og:image" content="/assets/images/mockup-razorsense-v2.webp">
   <meta property="og:type" content="article">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312051F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='16' fill='%234F8BFF'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312051F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='16' fill='%23FF2E88'%3EAS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/vice-theme.css?v=15">
+  <link rel="stylesheet" href="/assets/vice-theme.css?v=23">
   <link rel="stylesheet" href="/assets/vice-game.css?v=32">
   <style>
     /* ==========================================================================
        DISTRICT 06: WASHINGTON BEACH — RAZORSENSE (LIVING DESIGN LANGUAGE)
-       Electric cobalt flutes + luminous studio bezels inside Vice City night.
+       Unified main-website Vice City palette across living motion studio & reels.
        ========================================================================== */
     :root {
-      --rs-state: #4F8BFF;
+      --rs-state: #FF2E88;
       --rs-state-2: #21E6D1;
       --rs-hue: 0deg;
       --rs-flute-speed: 3.2s;
     }
 
-    /* ── Custom Cobalt Chrome Row inside Iconic Vice City Hero Title ───────── */
+    /* ── Vice City Sunset Chrome Row inside Iconic Vice City Hero Title ────── */
     .vc-hero-title .vc-cobalt {
-      background-image: linear-gradient(180deg, #F4F9FF 0%, #9CC2FF 32%, #4F8BFF 72%, #1D4ED8 100%);
-      filter: drop-shadow(3px 5px 0 #1B0A2E) drop-shadow(0 0 26px rgba(79, 139, 255, 0.42));
+      background-image: linear-gradient(180deg, #FFF7FB 0%, #FFB0DC 28%, #FF2E88 70%, #C40E63 100%);
+      filter: drop-shadow(3px 5px 0 #0E8F86) drop-shadow(0 0 24px rgba(255, 46, 136, 0.36));
     }
 
     /* ── Hero Stage ─────────────────────────────────────────────────────────── */
@@ -39,8 +39,8 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(760px 420px at 84% 18%, color-mix(in srgb, var(--rs-state) 22%, transparent), transparent 68%),
-        linear-gradient(180deg, rgba(79, 139, 255, 0.08) 0%, transparent 56%),
+        radial-gradient(760px 420px at 84% 18%, color-mix(in srgb, var(--rs-state) 20%, transparent), transparent 68%),
+        linear-gradient(180deg, rgba(255, 46, 136, 0.08) 0%, transparent 56%),
         repeating-linear-gradient(108deg, rgba(255, 245, 238, 0.022) 0 1px, transparent 1px 58px);
       transition: background 0.5s ease;
     }
@@ -339,7 +339,7 @@
     .rs-reel-bar strong { color: var(--vc-ink-2); font-weight: 500; }
     .rs-reel-stage {
       position: relative;
-      background: #F4F8FF;
+      background: var(--vc-night);
       overflow: hidden;
     }
     .rs-reel-stage video,
@@ -356,7 +356,7 @@
       gap: 12px;
       padding: 12px 16px;
       border-top: 1px solid var(--vc-line);
-      background: rgba(14, 5, 28, 0.96);
+      background: var(--vc-night);
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--vc-ink-3);
@@ -369,13 +369,13 @@
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--vc-line-hi);
-      background: #0B0316;
+      background: var(--vc-night);
       box-shadow: 0 28px 68px rgba(0, 0, 0, 0.52);
     }
     .rs-manifesto-media {
       position: relative;
       aspect-ratio: 16 / 8.4;
-      background: #EAF2FF;
+      background: var(--vc-panel);
       overflow: hidden;
     }
     .rs-manifesto-media img,
@@ -463,9 +463,9 @@
       border-radius: 12px;
       border: 1px solid var(--vc-line);
       background:
-        repeating-linear-gradient(90deg, rgba(79, 139, 255, 0.06) 0 1px, transparent 1px 26px),
-        repeating-linear-gradient(0deg, rgba(79, 139, 255, 0.06) 0 1px, transparent 1px 26px),
-        rgba(10, 3, 20, 0.92);
+        repeating-linear-gradient(90deg, rgba(255, 46, 136, 0.08) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(0deg, rgba(255, 46, 136, 0.08) 0 1px, transparent 1px 26px),
+        var(--vc-night);
       padding: 20px;
       display: grid;
       grid-template-columns: 124px minmax(0, 1fr);
@@ -548,8 +548,8 @@
       height: var(--h, 52px);
       border-radius: 4px;
       transform: skewX(-18deg);
-      background: linear-gradient(180deg, var(--fc1, #4F8BFF), var(--fc2, #21E6D1));
-      box-shadow: 0 0 18px color-mix(in srgb, var(--fc1, #4F8BFF) 38%, transparent);
+      background: linear-gradient(180deg, var(--fc1, #FF2E88), var(--fc2, #21E6D1));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--fc1, #FF2E88) 38%, transparent);
       animation: rs-epulse var(--fs, 1.4s) ease-in-out infinite;
       animation-delay: calc(var(--i) * 0.07s);
       transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -562,7 +562,7 @@
       padding: 12px 14px;
       border-radius: 8px;
       border: 1px solid var(--vc-line);
-      background: rgba(24, 10, 42, 0.72);
+      background: var(--vc-panel);
       font-family: var(--font-mono);
       font-size: 11.5px;
       line-height: 1.55;
@@ -573,7 +573,7 @@
     .rs-inspector {
       border-radius: 18px;
       border: 1px solid color-mix(in srgb, var(--rs-state) 45%, var(--vc-line));
-      background: linear-gradient(155deg, rgba(24, 10, 44, 0.92), rgba(11, 3, 22, 0.98));
+      background: linear-gradient(155deg, var(--vc-panel-2), var(--vc-night));
       padding: clamp(20px, 2.8vw, 30px);
       display: grid;
       grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
@@ -584,8 +584,8 @@
     .rs-insp-video-wrap {
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #F4F8FF;
+      border: 1px solid var(--vc-line);
+      background: var(--vc-night);
       aspect-ratio: 4 / 3;
       box-shadow: 0 20px 46px rgba(0, 0, 0, 0.46);
     }
@@ -646,7 +646,7 @@
     }
     .rs-pcard-vid {
       aspect-ratio: 4 / 3;
-      background: #F4F8FF;
+      background: var(--vc-night);
       overflow: hidden;
       position: relative;
     }
@@ -670,7 +670,7 @@
       font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--vc-accent);
+      color: var(--vc-teal);
     }
     .rs-pcard-name {
       font-family: var(--font-display);
@@ -689,8 +689,8 @@
       border-radius: 20px;
       border: 1px solid var(--vc-line-hi);
       background:
-        radial-gradient(540px 260px at 50% 0%, rgba(79, 139, 255, 0.14), transparent 72%),
-        #0A0214;
+        radial-gradient(540px 260px at 50% 0%, rgba(255, 46, 136, 0.16), transparent 72%),
+        var(--vc-night);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -701,13 +701,13 @@
       max-width: 960px;
       border-radius: 14px;
       overflow: hidden;
-      border: 2px solid rgba(79, 139, 255, 0.48);
-      background: #F6F9FF;
+      border: 2px solid rgba(255, 46, 136, 0.48);
+      background: var(--vc-night);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
       transition: max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, border-radius 0.35s ease;
     }
     .rs-bezel.tablet { max-width: 580px; border-color: var(--vc-teal); border-radius: 18px; }
-    .rs-bezel.mobile { max-width: 340px; border-color: var(--vc-pink); border-radius: 28px; }
+    .rs-bezel.mobile { max-width: 340px; border-color: var(--vc-orange); border-radius: 28px; }
     .rs-bezel.mobile .cs-dev-dots,
     .rs-bezel.mobile .cs-dev-url { display: none; }
     .rs-bezel.mobile .cs-dev-island { display: block; }
@@ -716,18 +716,19 @@
     .rs-sim-vp {
       height: clamp(410px, 56vh, 520px);
       overflow-y: auto;
-      background: #F7FAFF;
-      color: #0D162C;
+      background: var(--vc-night);
+      color: var(--vc-ink);
       container-type: inline-size;
       scrollbar-width: thin;
-      scrollbar-color: #4F8BFF rgba(13, 22, 44, 0.08);
+      scrollbar-color: var(--vc-pink) rgba(255, 255, 255, 0.08);
     }
     .rs-sim-hero {
       position: relative;
       padding: 36px 26px 32px;
       overflow: hidden;
       text-align: center;
-      border-bottom: 1px solid rgba(13, 22, 44, 0.08);
+      background: linear-gradient(180deg, var(--vc-dusk), var(--vc-night));
+      border-bottom: 1px solid var(--vc-line);
     }
     .rs-sim-hero video {
       position: absolute;
@@ -735,7 +736,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.48;
+      opacity: 0.24;
       pointer-events: none;
     }
     .rs-sim-hero-in { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
@@ -745,12 +746,12 @@
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.12;
-      color: #09132B;
+      color: var(--vc-ink);
     }
     .rs-sim-hero p {
       margin-top: 10px;
       font-size: 13.5px;
-      color: #364566;
+      color: var(--vc-ink-2);
       line-height: 1.5;
     }
     .rs-sim-bento {
@@ -765,14 +766,14 @@
     .rs-sim-tile {
       border-radius: 12px;
       overflow: hidden;
-      background: #FFFFFF;
-      border: 1px solid rgba(13, 22, 44, 0.08);
-      box-shadow: 0 8px 24px rgba(13, 22, 44, 0.06);
+      background: var(--vc-panel);
+      border: 1px solid var(--vc-line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
     .rs-sim-tile video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
     .rs-sim-tile div { padding: 11px 13px; }
-    .rs-sim-tile strong { display: block; font-size: 13.5px; color: #09132B; }
-    .rs-sim-tile span { font-size: 11.5px; color: #546485; }
+    .rs-sim-tile strong { display: block; font-size: 13.5px; color: var(--vc-ink); }
+    .rs-sim-tile span { font-size: 11.5px; color: var(--vc-ink-2); }
 
     .rs-craft-grid {
       display: grid;
@@ -908,10 +909,10 @@
 
           <div class="rs-studio-controls">
             <div class="rs-mood-row" role="tablist" aria-label="Choose emotional state">
-              <button class="rs-mood-btn active" type="button" role="tab" aria-selected="true" data-mood="calm" style="--mc:#4F8BFF"><i aria-hidden="true"></i>Calm</button>
+              <button class="rs-mood-btn active" type="button" role="tab" aria-selected="true" data-mood="calm" style="--mc:#FF2E88"><i aria-hidden="true"></i>Calm</button>
               <button class="rs-mood-btn" type="button" role="tab" aria-selected="false" data-mood="joyful" style="--mc:#21E6D1"><i aria-hidden="true"></i>Joyful</button>
               <button class="rs-mood-btn" type="button" role="tab" aria-selected="false" data-mood="caution" style="--mc:#FFD36B"><i aria-hidden="true"></i>Caution</button>
-              <button class="rs-mood-btn" type="button" role="tab" aria-selected="false" data-mood="regret" style="--mc:#FF4D6D"><i aria-hidden="true"></i>Regret</button>
+              <button class="rs-mood-btn" type="button" role="tab" aria-selected="false" data-mood="regret" style="--mc:#FF8A2A"><i aria-hidden="true"></i>Regret</button>
             </div>
             <button class="rs-journey-btn" type="button" id="rsPlayJourney">⚡ Play 4-State Payment Choreography</button>
           </div>
@@ -971,14 +972,14 @@
         </div>
 
         <div class="rs-token-grid" data-reveal>
-          <button class="rs-token-card active" type="button" data-mood-card="calm" style="--mc:#4F8BFF">
+          <button class="rs-token-card active" type="button" data-mood-card="calm" style="--mc:#FF2E88">
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span class="rs-token-swatch" aria-hidden="true"></span>
               <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--vc-ink-3);">01 / 04</span>
             </div>
             <h3>Calm</h3>
-            <p>Steady cobalt clarity for dashboards, scheduled settlements, and daily review — letting complex financial state breathe effortlessly.</p>
-            <div class="rs-token-specs"><span>#4F8BFF</span><span>3.2s Breathe</span></div>
+            <p>Steady clarity for dashboards, scheduled settlements, and daily review — letting complex financial state breathe effortlessly.</p>
+            <div class="rs-token-specs"><span>#FF2E88</span><span>3.2s Breathe</span></div>
           </button>
 
           <button class="rs-token-card" type="button" data-mood-card="joyful" style="--mc:#21E6D1">
@@ -1001,14 +1002,14 @@
             <div class="rs-token-specs"><span>#FFD36B</span><span>2.2s Focus</span></div>
           </button>
 
-          <button class="rs-token-card" type="button" data-mood-card="regret" style="--mc:#FF4D6D">
+          <button class="rs-token-card" type="button" data-mood-card="regret" style="--mc:#FF8A2A">
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span class="rs-token-swatch" aria-hidden="true"></span>
               <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--vc-ink-3);">04 / 04</span>
             </div>
             <h3>Regret</h3>
-            <p>Empathetic coral-rose recovery when issuing bank rails pause — clarifying what stayed safe and queueing automatic retry.</p>
-            <div class="rs-token-specs"><span>#FF4D6D</span><span>4.0s Settle</span></div>
+            <p>Empathetic sunset-orange recovery when issuing bank rails pause — clarifying what stayed safe and queueing automatic retry.</p>
+            <div class="rs-token-specs"><span>#FF8A2A</span><span>4.0s Settle</span></div>
           </button>
         </div>
       </div>
@@ -1054,10 +1055,10 @@
 
               <div class="rs-blueprint" style="margin-top:18px;">
                 <svg viewBox="0 0 140 140" fill="none" aria-hidden="true">
-                  <line x1="20" y1="122" x2="62" y2="16" stroke="rgba(79,139,255,0.48)" stroke-dasharray="4 4"/>
+                  <line x1="20" y1="122" x2="62" y2="16" stroke="rgba(255,46,136,0.48)" stroke-dasharray="4 4"/>
                   <line x1="68" y1="122" x2="110" y2="16" stroke="rgba(33,230,209,0.52)" stroke-dasharray="4 4"/>
                   <line x1="12" y1="110" x2="128" y2="110" stroke="rgba(255,255,255,0.18)"/>
-                  <path id="rsGlyphPath" d="M88 22L36 86h28L52 118l56-68H78L88 22Z" fill="rgba(79,139,255,0.24)" stroke="#4F8BFF" stroke-width="2.2"/>
+                  <path id="rsGlyphPath" d="M88 22L36 86h28L52 118l56-68H78L88 22Z" fill="rgba(255,46,136,0.24)" stroke="#FF2E88" stroke-width="2.2"/>
                   <circle cx="88" cy="22" r="3.5" fill="#21E6D1"/>
                   <circle cx="52" cy="118" r="3.5" fill="#21E6D1"/>
                 </svg>
@@ -1303,7 +1304,7 @@
                   <source src="/assets/video/razorsense/flutes-bg.mp4" type="video/mp4">
                 </video>
                 <div class="rs-sim-hero-in">
-                  <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1D4ED8;margin-bottom:8px;">Razorpay · Design Language</div>
+                  <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--vc-teal);margin-bottom:8px;">Razorpay · Design Language</div>
                   <h4>The new Razorpay design language, built for the future.</h4>
                   <p>Where every product moment thinks, responds, and feels more alive.</p>
                 </div>
@@ -1397,15 +1398,15 @@
       const MOODS = {
         calm: {
           name: 'Calm', sub: 'Assured · Quiet Confidence', mode: 'CALM · 3.2s BREATHE', pulse: '3.2s EASE',
-          c1: '#4F8BFF', c2: '#21E6D1', hue: '0deg', speed: '3.2s',
+          c1: '#FF2E88', c2: '#21E6D1', hue: '0deg', speed: '3.2s',
           kicker: 'RAZORPAY · LIVE SETTLEMENT', metric: '99.98% UPTIME',
           title: '₹1,48,200 scheduled for morning settlement',
-          body: 'All 142 UPI and card captures verified cleanly. Cobalt flutes hold a calm breathing cadence so merchants stay focused.',
+          body: 'All 142 UPI and card captures verified cleanly. Flutes hold a calm breathing cadence so merchants stay focused.',
           pct: '74%'
         },
         joyful: {
           name: 'Joyful', sub: 'Luminous · Instant Milestone', mode: 'JOYFUL · 1.6s BLOOM', pulse: '1.6s SPRING',
-          c1: '#21E6D1', c2: '#6CFFB8', hue: '-48deg', speed: '1.6s',
+          c1: '#21E6D1', c2: '#FFD36B', hue: '-48deg', speed: '1.6s',
           kicker: 'INSTANT PAYOUT · SETTLED', metric: '1.1s LATENCY',
           title: 'Payment captured · ₹24,990 settled instantly',
           body: 'Zero friction on UPI Autopay. Flutes accelerate into an upward mint bloom that celebrates momentum effortlessly.',
@@ -1421,10 +1422,10 @@
         },
         regret: {
           name: 'Regret', sub: 'Empathetic · Safe Recovery', mode: 'REGRET · 4.0s SETTLE', pulse: '4.0s GENTLE',
-          c1: '#FF4D6D', c2: '#FF8A2A', hue: '125deg', speed: '4.0s',
+          c1: '#FF8A2A', c2: '#FF2E88', hue: '125deg', speed: '4.0s',
           kicker: 'BANK RAIL PAUSED · AUTO-RETRY', metric: '₹0 DEBITED',
           title: 'Issuing bank timed out — customer funds are safe',
-          body: 'Replaces harsh error banners with reassuring coral warmth and an automatic retry queue so trust stays intact.',
+          body: 'Replaces harsh error banners with reassuring warm sunset tones and an automatic retry queue so trust stays intact.',
           pct: '28%'
         }
       };
@@ -1523,7 +1524,7 @@
         {
           title: '18° Iconic Slash Vector',
           desc: 'Instead of inventing decorative flourishes, RazorSense extracts the forward momentum of the Razorpay mark. Every flute rib, skeleton wave, and specular highlight travels along this exact 18° trajectory.',
-          stroke: '#4F8BFF', fill: 'rgba(79,139,255,0.24)',
+          stroke: '#FF2E88', fill: 'rgba(255,46,136,0.24)',
           metrics: [['18°', 'Signature Slant'], ['1 Core', 'Shared Atomic Root'], ['100%', 'Brand Continuity']]
         },
         {
@@ -1561,10 +1562,10 @@
         {
           kicker: 'Scenario 01 · Conversational Thinking',
           title: 'Ask Ray: Test Keys & Replit SDK',
-          desc: 'When a builder asks Ray to integrate Razorpay Checkout, the Flutes accelerate into an intelligent cobalt-mint sweep — visualizing transparent step-by-step orchestration rather than an opaque spinner.',
+          desc: 'When a builder asks Ray to integrate Razorpay Checkout, the Flutes accelerate into an intelligent harmonic sweep — visualizing transparent step-by-step orchestration rather than an opaque spinner.',
           meta: 'Cadence · <strong style="color:var(--vc-ink);font-weight:500;">1.35s Harmonic Sweep · Calm → Thinking</strong>',
           log: 'RAY ENGINE · Initiating Onboarding → Setting up test API keys & Replit integration...',
-          c1: '#4F8BFF', c2: '#21E6D1', speed: '1.35s',
+          c1: '#FF2E88', c2: '#21E6D1', speed: '1.35s',
           heights: [32, 58, 86, 52, 94, 72, 44, 88, 66, 92, 54, 76, 46, 36]
         },
         {
@@ -1573,7 +1574,7 @@
           desc: 'As RazorSense synthesizes merchant revenue telemetry, Flutes organize into ascending harmonic columns spotlighting clear growth signals without chart clutter.',
           meta: 'Cadence · <strong style="color:var(--vc-ink);font-weight:500;">1.75s Analytical Rise · Insights Active</strong>',
           log: 'RAY INSIGHTS · Payment has gone up by 12% since last month · Deep dive ready ✓',
-          c1: '#21E6D1', c2: '#4F8BFF', speed: '1.75s',
+          c1: '#21E6D1', c2: '#FF8A2A', speed: '1.75s',
           heights: [24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 90, 82, 74, 66]
         },
         {
@@ -1588,10 +1589,10 @@
         {
           kicker: 'Scenario 04 · Joyful Settlement',
           title: 'Instant Merchant Payout Cleared',
-          desc: 'The instant funds land in the merchant account, Flutes bloom into a radiant emerald crescendo — turning routine confirmation into tangible delight.',
+          desc: 'The instant funds land in the merchant account, Flutes bloom into a radiant crescendo — turning routine confirmation into tangible delight.',
           meta: 'Cadence · <strong style="color:var(--vc-ink);font-weight:500;">1.15s Upward Bloom · Joyful State</strong>',
           log: 'SETTLEMENT COMPLETE · ₹3,12,450 credited via IMPS in 1.1s · "You\'re officially in!" ✓',
-          c1: '#21E6D1', c2: '#6CFFB8', speed: '1.15s',
+          c1: '#21E6D1', c2: '#FFD36B', speed: '1.15s',
           heights: [48, 72, 94, 82, 102, 92, 106, 94, 88, 98, 78, 86, 68, 56]
         }
       ];
@@ -1693,7 +1694,7 @@
           inspVid.src = p.src;
           inspVid.play().catch(() => {});
           fx().beep('tick');
-          if (e.clientX && e.clientY) fx().burst(e.clientX, e.clientY, ['#4F8BFF', '#21E6D1', '#FFF5EE']);
+          if (e.clientX && e.clientY) fx().burst(e.clientX, e.clientY, ['#FF2E88', '#FF8A2A', '#21E6D1', '#FFF5EE']);
         });
       });
 
@@ -1720,7 +1721,7 @@
       });
     })();
   </script>
-  <script src="/assets/vice-district.js?v=16"></script>
+  <script src="/assets/vice-district.js?v=23"></script>
   <script src="/assets/vice-game.js?v=58"></script>
 </body>
 </html>
