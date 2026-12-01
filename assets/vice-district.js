@@ -5,10 +5,9 @@
      2. ViceFX Delight Engine: Neon Spark Bursts, Web Audio Tactile Micro-SFX,
         Scroll-Choreographed Reveals, Animated Number Count-Ups, 3D Spotlight Tilt
      3. Fullscreen Lightbox for [data-zoom] media frames
-     4. Exact Main-Page Bottom-Right District Popup (.vc-zone)
+     4. Chibi 32-Bit Pixel Tommy Vercetti Website Guide (.vcg)
      5. 5-District Fast-Travel Footer Bar synced with Resident Pass stamps
      6. Exact Main-Page Car Radio (.rad) with 5 Web Audio Synth Stations
-     7. Exact Main-Page Pixel Pals Cursor Companions (#tommy)
    ========================================================================== */
 (function () {
   const DISTRICTS = [
@@ -462,18 +461,7 @@
   })();
 
   /* ========================================================================
-     2. GTA VICE CITY BOTTOM-RIGHT AREA NAME POPUP (.vc-zone)
-     ======================================================================== */
-  const zone = document.createElement('div');
-  zone.className = 'vc-zone';
-  zone.setAttribute('aria-hidden', 'true');
-  zone.textContent = active.city;
-  document.body.appendChild(zone);
-  requestAnimationFrame(() => requestAnimationFrame(() => zone.classList.add('on')));
-  setTimeout(() => zone.classList.remove('on'), 2800);
-
-  /* ========================================================================
-     3. 5-DISTRICT FAST-TRAVEL FOOTER BAR (.vc-travel)
+     2. 5-DISTRICT FAST-TRAVEL FOOTER BAR (.vc-travel)
      ======================================================================== */
   const activeIdx = DISTRICTS.findIndex(d => d.key === active.key);
   const nextDistrict = activeIdx >= 0 ? DISTRICTS[(activeIdx + 1) % DISTRICTS.length] : null;
@@ -722,257 +710,7 @@
   })();
 
   /* ========================================================================
-     5. EXACT MAIN PAGE PIXEL PALS CURSOR (Tommy / Lucia / Jason)
-     ======================================================================== */
-  (function initPixelPals() {
-    if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    if (document.getElementById('tommy')) return;
-    window.__PALS_SHEETS = window.__PALS_SHEETS || {
-      1: '/assets/images/home-5.webp',
-      2: '/assets/images/home-6.webp',
-      3: '/assets/images/home-7.webp'
-    };
-    const CURSOR_ZOOM = 1, AFK_MS = 3000, AFK_CYCLE = 4000, REVERT_MS = 250, DRAG_PX = 6, SPRITE_SCALE = .68, FOLLOW_OFFSET = [12, 14], FOLLOW_EASE = .25;
-    const KEY = { maxSat: 38, minMean: 33, maxMean: 100, blueBias: 6, bgRGB: [37, 39, 48] };
-    const SHEETS = {
-      1: { w: 5082, h: 3072, artPx: 8.5, cells: {
-        '0,0': [732, 41, 836, 615], '0,1': [1815, 41, 1073, 615], '0,2': [3052, 41, 826, 615], '0,3': [4187, 41, 866, 615],
-        '1,0': [732, 664, 836, 578], '1,1': [1815, 664, 1073, 578], '1,2': [3052, 664, 826, 578], '1,3': [4187, 664, 866, 578],
-        '2,0': [732, 1262, 836, 584], '2,1': [1815, 1262, 1073, 584], '2,2': [3052, 1262, 826, 584], '2,3': [4187, 1262, 866, 584],
-        '3,0': [732, 1836, 836, 573], '3,1': [1815, 1836, 1073, 573], '3,2': [3052, 1836, 826, 573], '3,3': [4187, 1836, 866, 573],
-        '4,0': [732, 2403, 836, 668], '4,1': [1815, 2403, 1073, 668], '4,2': [3052, 2403, 826, 668], '4,3': [4187, 2403, 866, 668]
-      }},
-      2: { w: 2752, h: 1536, artPx: 4.6, cells: {
-        '0,0': [369, 15, 406, 318], '0,1': [917, 15, 453, 318], '0,2': [1550, 15, 510, 318], '0,3': [2094, 15, 431, 318],
-        '1,0': [369, 336, 406, 299], '1,1': [917, 336, 453, 299], '1,2': [1550, 336, 510, 299], '1,3': [2094, 336, 431, 299],
-        '2,0': [369, 635, 406, 291], '2,1': [917, 635, 453, 291], '2,2': [1550, 635, 510, 291], '2,3': [2094, 635, 431, 291],
-        '3,0': [369, 926, 406, 280], '3,1': [917, 926, 453, 303], '3,2': [1550, 915, 510, 291], '3,3': [2094, 926, 431, 280],
-        '4,0': [369, 1206, 406, 329], '4,1': [917, 1229, 453, 245], '4,2': [1550, 1206, 510, 329], '4,3': [2094, 1206, 431, 329]
-      }},
-      3: { w: 2752, h: 1536, artPx: 4.6, cells: {
-        '0,0': [473, 23, 292, 313], '0,1': [1011, 23, 303, 313], '0,2': [1465, 23, 255, 313], '0,3': [1843, 23, 331, 313], '0,4': [2268, 23, 265, 313],
-        '1,0': [387, 336, 360, 297], '1,1': [1011, 336, 303, 297], '1,2': [1436, 336, 312, 297], '1,3': [1833, 336, 412, 297], '1,4': [2249, 336, 369, 297],
-        '2,0': [482, 639, 302, 291], '2,1': [964, 639, 359, 287], '2,2': [1489, 635, 473, 295], '2,3': [2079, 635, 520, 287],
-        '3,0': [369, 968, 485, 242], '3,1': [964, 922, 359, 299], '3,2': [1616, 926, 321, 284],
-        '3,3': [2089, 922, 406, 288, { erase: [[2404, 1036, 227, 189]] }],
-        '4,0': [435, 1219, 406, 308, { erase: [[359, 1406, 181, 95]] }],
-        '4,1': [907, 1229, 444, 236, { erase: [[900, 1232, 144, 83]] }],
-        '4,2': [1489, 1210, 458, 302, { erase: [[1503, 1238, 151, 68]] }],
-        '4,3': [2089, 1210, 321, 325, { erase: [[2089, 1236, 166, 68]] }],
-        '4,4': [2416, 1036, 173, 499]
-      }}
-    };
-    const V = (sheet, row, col, who, label, hot) => ({ sheet, row, col, who, label, hot });
-    const CURSOR_VARIANTS = {
-      default: [V(1, 0, 0, 'tommy', 'Tommy idle'), V(1, 4, 2, 'tommy', 'Hands on hips'), V(1, 0, 3, 'tommy', 'Sunglasses'), V(3, 0, 2, 'lucia', 'Handcuffs'), V(3, 1, 0, 'jason', 'Hat + money bags')],
-      hover: [V(1, 0, 3, 'tommy', 'Sunglasses'), V(2, 0, 2, 'tommy', 'Shades, shocked'), V(1, 0, 0, 'tommy', 'Tommy idle'), V(3, 0, 2, 'lucia', 'Handcuffs'), V(3, 1, 0, 'jason', 'Hat + money bags')],
-      cool: [V(1, 0, 3, 'tommy', 'Sunglasses'), V(2, 0, 2, 'tommy', 'Shades, shocked')],
-      afk: [V(2, 0, 0, 'tommy', 'Rubber duck'), V(2, 0, 1, 'tommy', 'Eating pizza'), V(2, 0, 3, 'tommy', 'Yo-yo'), V(1, 1, 1, 'tommy', 'Waiting in a chair'), V(1, 1, 2, 'tommy', 'Checking the watch'), V(3, 0, 0, 'lucia', 'Flamingo floatie'), V(3, 0, 1, 'lucia', 'Eating a taco'), V(3, 0, 2, 'lucia', 'Handcuffs'), V(3, 1, 0, 'jason', 'Hat + money bags'), V(3, 1, 1, 'jason', 'Yo-yo')],
-      click: [V(2, 2, 0, 'tommy', 'Baseball bat'), V(2, 2, 1, 'tommy', 'Chainsaw', [.97, .55]), V(2, 2, 3, 'tommy', 'Molotov'), V(1, 2, 0, 'tommy', 'Punch', [.98, .46]), V(1, 2, 1, 'tommy', 'Punch 2', [.97, .46]), V(1, 2, 3, 'tommy', 'Finger gun', [.99, .37]), V(3, 2, 1, 'lucia', 'Crowbar'), V(3, 2, 3, 'jason', 'Pistol', [.99, .4]), V(3, 2, 2, 'jason', 'Punch', [.9, .5])],
-      busy: [V(2, 1, 1, 'tommy', 'Brick phone'), V(2, 1, 0, 'tommy', 'Running from police'), V(2, 1, 2, 'tommy', 'Steering wheel panic'), V(1, 1, 3, 'tommy', 'Tapping the watch'), V(2, 1, 3, 'tommy', 'HELP! drowning'), V(1, 1, 0, 'tommy', 'Phone call'), V(3, 0, 3, 'lucia', 'Phone, crying'), V(3, 0, 4, 'lucia', 'Steering wheel panic'), V(3, 1, 2, 'jason', 'Rope'), V(3, 1, 3, 'jason', 'HELP! drowning'), V(3, 1, 4, 'jason', 'Driving panic')],
-      error: [V(2, 3, 0, 'tommy', 'WASTED'), V(2, 3, 3, 'tommy', 'LAG'), V(2, 3, 2, 'tommy', 'Flowerpot'), V(2, 3, 1, 'tommy', 'Crying on knees'), V(1, 3, 3, 'tommy', 'Dropped pizza + phone'), V(1, 3, 1, 'tommy', 'Facepalm'), V(1, 3, 0, 'tommy', 'Panic'), V(1, 3, 2, 'tommy', 'Fall over'), V(3, 3, 0, 'lucia', 'WASTED'), V(3, 3, 2, 'lucia', 'LAG'), V(3, 3, 1, 'jason', 'Dizzy'), V(3, 3, 3, 'jason', 'LAG')],
-      drag: [V(2, 4, 2, 'tommy', 'Pushing the safe'), V(2, 4, 1, 'tommy', 'Superman'), V(2, 4, 0, 'tommy', 'Wrestling the arrow'), V(1, 4, 0, 'tommy', 'Pulling back'), V(1, 4, 1, 'tommy', 'Carrying the arrow'), V(2, 4, 3, 'tommy', 'Hanging upside down'), V(1, 4, 3, 'tommy', 'Hanging by the arms'), V(3, 4, 0, 'lucia', 'Wrestling the arrow'), V(3, 4, 1, 'lucia', 'Superman'), V(3, 4, 4, 'lucia', 'Hanging upside down'), V(3, 4, 2, 'jason', 'Pushing the safe'), V(3, 4, 3, 'jason', 'Hanging upside down')]
-    };
-    const DATA = window.__PALS_SHEETS || {}, root = document.documentElement, POOL_OF = { blocked: 'error', pass: 'cool' }, sprites = {};
-    const sid = v => v.sheet + ':' + v.row + ',' + v.col;
-    const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-
-    function build(img, sh, cell) {
-      const k = img.naturalWidth / sh.w, o = cell[4] || {};
-      const x = Math.max(0, Math.round(cell[0] * k)), y = Math.max(0, Math.round(cell[1] * k));
-      const w = Math.min(img.naturalWidth - x, Math.round(cell[2] * k)), h = Math.min(img.naturalHeight - y, Math.round(cell[3] * k));
-      if (w < 4 || h < 4) return null;
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const cx = cv.getContext('2d', { willReadFrequently: true });
-      cx.drawImage(img, x, y, w, h, 0, 0, w, h);
-      const id = cx.getImageData(0, 0, w, h), d = id.data, N = w * h, bg = KEY.bgRGB;
-      const box = r => [Math.max(0, Math.round(r[0] * k) - x), Math.max(0, Math.round(r[1] * k) - y), Math.min(w, Math.round((r[0] + r[2]) * k) - x), Math.min(h, Math.round((r[1] + r[3]) * k) - y)];
-      const wipe = (r, onlyWhite) => {
-        const b = box(r);
-        for (let yy = b[1]; yy < b[3]; yy++) for (let xx = b[0]; xx < b[2]; xx++) {
-          const p = (yy * w + xx) * 4;
-          if (onlyWhite) {
-            const a = d[p], b2 = d[p + 1], c = d[p + 2], hi = Math.max(a, b2, c), lo = Math.min(a, b2, c);
-            if (!((a + b2 + c) / 3 > 100 && hi - lo < 40)) continue;
-          }
-          d[p] = bg[0]; d[p + 1] = bg[1]; d[p + 2] = bg[2];
-        }
-      };
-      (o.erase || []).forEach(r => wipe(r, false)); (o.white || []).forEach(r => wipe(r, true));
-      const m = new Uint8Array(N);
-      for (let i = 0, p = 0; i < N; i++, p += 4) {
-        const r = d[p], g = d[p + 1], b = d[p + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), mean = (r + g + b) / 3;
-        m[i] = ((mx - mn) < KEY.maxSat && mean < KEY.maxMean && mean >= KEY.minMean && b >= r - KEY.blueBias) ? 0 : 1;
-      }
-      const rad = Math.max(2, Math.round(6 * k)), tmp = new Uint16Array(N), dl = new Uint8Array(N), ps = new Int32Array(Math.max(w, h) + 1);
-      for (let yy = 0; yy < h; yy++) { ps[0] = 0; for (let xx = 0; xx < w; xx++) ps[xx + 1] = ps[xx] + m[yy * w + xx]; for (let xx = 0; xx < w; xx++) tmp[yy * w + xx] = ps[Math.min(w, xx + rad + 1)] - ps[Math.max(0, xx - rad)]; }
-      for (let xx = 0; xx < w; xx++) { ps[0] = 0; for (let yy = 0; yy < h; yy++) ps[yy + 1] = ps[yy] + tmp[yy * w + xx]; for (let yy = 0; yy < h; yy++) dl[yy * w + xx] = (ps[Math.min(h, yy + rad + 1)] - ps[Math.max(0, yy - rad)]) > 0 ? 1 : 0; }
-      const lab = new Int32Array(N), counts = [0], stack = new Int32Array(N); let n = 0;
-      for (let s = 0; s < N; s++) {
-        if (!dl[s] || lab[s]) continue;
-        n++; let sp = 0, c = 0; stack[sp++] = s; lab[s] = n;
-        while (sp) {
-          const q = stack[--sp]; if (m[q]) c++; const qx = q % w;
-          if (qx > 0 && dl[q - 1] && !lab[q - 1]) { lab[q - 1] = n; stack[sp++] = q - 1; }
-          if (qx < w - 1 && dl[q + 1] && !lab[q + 1]) { lab[q + 1] = n; stack[sp++] = q + 1; }
-          if (q >= w && dl[q - w] && !lab[q - w]) { lab[q - w] = n; stack[sp++] = q - w; }
-          if (q < N - w && dl[q + w] && !lab[q + w]) { lab[q + w] = n; stack[sp++] = q + w; }
-        }
-        counts.push(c);
-      }
-      const big = Math.max(...counts), need = Math.max(400 * k * k, big * 0.004), kp = new Uint8Array(N);
-      for (let i = 0; i < N; i++) if (m[i] && counts[lab[i]] >= need) kp[i] = 1;
-      const out = new Uint8Array(N); let sp = 0;
-      const seed = i => { if (!kp[i] && !out[i]) { out[i] = 1; stack[sp++] = i; } };
-      for (let xx = 0; xx < w; xx++) { seed(xx); seed((h - 1) * w + xx); }
-      for (let yy = 0; yy < h; yy++) { seed(yy * w); seed(yy * w + w - 1); }
-      while (sp) { const q = stack[--sp], qx = q % w; if (qx > 0) seed(q - 1); if (qx < w - 1) seed(q + 1); if (q >= w) seed(q - w); if (q < N - w) seed(q + w); }
-      let x0 = w, y0 = h, x1 = -1, y1 = -1;
-      for (let i = 0; i < N; i++) {
-        if (!kp[i] && !out[i]) kp[i] = 1;
-        if (kp[i]) { const xx = i % w, yy = (i - xx) / w; if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
-        d[i * 4 + 3] = kp[i] ? 255 : 0;
-      }
-      if (x1 < 0) return null;
-      cx.putImageData(id, 0, 0);
-      const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
-      const tw = Math.max(1, Math.round(bw / (sh.artPx * k) * SPRITE_SCALE)), th = Math.max(1, Math.round(bh / (sh.artPx * k) * SPRITE_SCALE));
-      const sc = document.createElement('canvas'); sc.width = tw; sc.height = th;
-      const sx = sc.getContext('2d', { willReadFrequently: true });
-      sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'high';
-      sx.drawImage(cv, x0, y0, bw, bh, 0, 0, tw, th);
-      const sd = sx.getImageData(0, 0, tw, th), a = sd.data;
-      for (let i = 3; i < a.length; i += 4) a[i] = a[i] > 110 ? 255 : 0;
-      sx.putImageData(sd, 0, 0);
-      return { cv: sc, w: tw, h: th };
-    }
-
-    const el = document.createElement('div'); el.id = 'tommy'; el.setAttribute('aria-hidden', 'true');
-    const cvs = document.createElement('canvas'); cvs.className = 'sp'; el.appendChild(cvs); document.body.appendChild(el);
-    const g2 = cvs.getContext('2d');
-    let CHAR = 'all', ready = false, cur = { state: '', v: null }, ow = 0, oh = 0;
-    let px = -200, py = -200, mx = -200, my = -200, shown = false, loopOn = false;
-    let target = null, hoverEl = null, down = false, drag = false, sx = 0, sy = 0;
-    let fxState = '', fxT = 0, errT = 0, busyFlag = false, txt = false, afkOn = false, afkT = 0, afkI = 0, lastId = '';
-
-    function aim() {
-      let x = mx + FOLLOW_OFFSET[0], y = my + FOLLOW_OFFSET[1];
-      if (x + ow > innerWidth - 4) x = mx - FOLLOW_OFFSET[0] - ow;
-      if (y + oh > innerHeight - 4) y = my - FOLLOW_OFFSET[1] - oh;
-      return [x, y];
-    }
-    function tick() {
-      const t = aim(), k = RM ? 1 : FOLLOW_EASE;
-      px += (t[0] - px) * k; py += (t[1] - py) * k;
-      el.style.transform = 'translate3d(' + Math.round(px) + 'px,' + Math.round(py) + 'px,0)';
-      if (Math.abs(t[0] - px) > .4 || Math.abs(t[1] - py) > .4) requestAnimationFrame(tick);
-      else loopOn = false;
-    }
-    function place(snap) { if (snap) { const t = aim(); px = t[0]; py = t[1]; } if (!loopOn) { loopOn = true; requestAnimationFrame(tick); } }
-    function pick(state) {
-      const k = POOL_OF[state] || state, all = (CURSOR_VARIANTS[k] || []).filter(v => sprites[sid(v)]);
-      let pool = CHAR === 'all' ? all : all.filter(v => v.who === CHAR);
-      if (!pool.length) pool = all; if (!pool.length) return null;
-      const cand = pool.length > 1 ? pool.filter(v => sid(v) !== lastId) : pool;
-      return cand[Math.floor(Math.random() * cand.length)];
-    }
-    function render(v) {
-      const s = sprites[sid(v)]; if (!s) return;
-      lastId = sid(v); cvs.width = s.w; cvs.height = s.h;
-      g2.imageSmoothingEnabled = false; g2.clearRect(0, 0, s.w, s.h); g2.drawImage(s.cv, 0, 0);
-      cvs.style.width = (s.w * CURSOR_ZOOM) + 'px'; cvs.style.height = (s.h * CURSOR_ZOOM) + 'px';
-      ow = s.w * CURSOR_ZOOM; oh = s.h * CURSOR_ZOOM; place();
-    }
-    function setState(s, force) {
-      if (!ready) return;
-      if (s === cur.state && !force) return;
-      const v = pick(s); cur = { state: s, v: v || cur.v }; el.dataset.s = s;
-      if (v) render(v);
-      if (s !== 'afk') { clearInterval(afkI); afkI = 0; }
-      if (s === 'afk' && !afkI) afkI = setInterval(() => { if (cur.state === 'afk') setState('afk', true); }, AFK_CYCLE);
-      if (cur.state !== 'afk' && afkI && !afkOn) { clearInterval(afkI); afkI = 0; }
-    }
-
-    const CLICKABLE = 'a[href],button,[role="button"],[role="tab"],[role="switch"],[role="menuitem"],summary,select,label[for],input[type="button"],input[type="submit"],input[type="range"],[tabindex]:not([tabindex="-1"]),.rad-p,.knob,.rad-lcd,.vc-dcard,.cs-tab,[data-zoom],[data-interactive]';
-    const BLOCKED = ':disabled,[disabled],[aria-disabled="true"],.disabled,[data-blocked]';
-    const TEXT = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),textarea,[contenteditable=""],[contenteditable="true"]';
-
-    function isBusy() { if (busyFlag || document.readyState !== 'complete') return true; return !!(target && target.closest && target.closest('[aria-busy="true"],.is-loading')); }
-    function resolve(force) {
-      const now = performance.now(), t = target && target.closest ? target : null;
-      let s = 'default';
-      if (errT > now) s = 'error'; else if (drag) s = 'drag'; else if (down) s = 'click'; else if (fxT > now) s = fxState;
-      else {
-        if (t && t.closest(BLOCKED)) s = 'blocked'; else if (t && t.closest(CLICKABLE)) s = 'hover'; else if (isBusy()) s = 'busy';
-        if (afkOn && (s === 'default' || s === 'hover')) s = 'afk';
-      }
-      setState(s, force);
-    }
-    function setTarget(t) {
-      target = t;
-      const tx = !!(t && t.closest && t.closest(TEXT));
-      if (tx !== txt) { txt = tx; root.classList.toggle('tx', tx); el.style.visibility = tx ? 'hidden' : ''; }
-      const hc = (t && t.closest) ? t.closest(CLICKABLE) : null;
-      const fresh = hc && hc !== hoverEl; hoverEl = hc;
-      resolve(!!fresh && !down && !drag && !(errT > performance.now()));
-    }
-    function wake() { afkOn = false; clearTimeout(afkT); clearInterval(afkI); afkI = 0; afkT = setTimeout(() => { afkOn = true; resolve(); }, AFK_MS); }
-    function move(e) {
-      mx = e.clientX; my = e.clientY; place();
-      if (!shown && ready) { shown = true; root.classList.add('tc'); place(true); el.classList.add('on'); }
-      if (afkOn || !afkT) wake(); else { clearTimeout(afkT); afkT = setTimeout(() => { afkOn = true; resolve(); }, AFK_MS); }
-      if (afkOn === false && cur.state === 'afk') resolve();
-      if (down && !drag && Math.hypot(mx - sx, my - sy) > DRAG_PX) { drag = true; resolve(true); }
-      if (e.target !== target) setTarget(e.target);
-    }
-    addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; move(e); }, { passive: true, capture: true });
-    addEventListener('pointerdown', e => {
-      if (e.pointerType === 'touch' || e.button !== 0) return;
-      mx = e.clientX; my = e.clientY; sx = mx; sy = my; down = true; drag = false; wake();
-      if (e.target.closest && e.target.closest(BLOCKED)) { errT = performance.now() + 700; setTimeout(() => resolve(), 720); setTarget(e.target); resolve(true); return; }
-      setTarget(e.target); resolve(true);
-    }, { capture: true });
-    function up() {
-      if (!down) return;
-      fxState = drag ? 'drag' : 'click'; fxT = performance.now() + REVERT_MS; down = false; drag = false;
-      setTimeout(() => resolve(), REVERT_MS + 10); resolve();
-    }
-    addEventListener('pointerup', up, { capture: true }); addEventListener('pointercancel', up, { capture: true });
-    addEventListener('dragstart', () => { if (down && !drag) { drag = true; resolve(true); } }, true);
-    addEventListener('dragend', up, true); addEventListener('blur', up);
-    document.addEventListener('mouseleave', () => { el.classList.remove('on'); shown = false; });
-    document.addEventListener('mouseenter', e => { mx = e.clientX; my = e.clientY; place(true); if (ready && root.classList.contains('tc')) { el.classList.add('on'); shown = true; } });
-    const flashErr = () => { errT = performance.now() + 1800; resolve(true); setTimeout(() => resolve(), 1850); };
-    addEventListener('error', e => { if (e && e.target && e.target !== window) return; flashErr(); });
-    addEventListener('unhandledrejection', flashErr); addEventListener('load', () => resolve());
-    setInterval(() => resolve(), 400);
-
-    const need = [], seen = {};
-    Object.keys(CURSOR_VARIANTS).forEach(k => CURSOR_VARIANTS[k].forEach(v => { const i = sid(v); if (!seen[i]) { seen[i] = 1; need.push(v); } }));
-    const imgs = {};
-    Promise.all(Object.keys(SHEETS).map(n => DATA[n] ? loadImg(DATA[n]).then(i => { imgs[n] = i; }).catch(() => {}) : 0)).then(() => {
-      let i = 0;
-      (function chunk() {
-        const t0 = performance.now();
-        while (i < need.length && performance.now() - t0 < 14) {
-          const v = need[i++], sh = SHEETS[v.sheet], im = imgs[v.sheet], c = sh && sh.cells[v.row + ',' + v.col];
-          if (im && c) { try { const s = build(im, sh, c); if (s) sprites[sid(v)] = s; } catch (_) {} }
-        }
-        if (i < need.length) { setTimeout(chunk, 0); if (!ready && sprites[sid(CURSOR_VARIANTS.default[0])]) start(); return; }
-        if (!ready) start();
-      })();
-    });
-    function start() {
-      if (ready) return;
-      ready = true; setState('default', true); wake();
-      if (mx > -100) { shown = true; root.classList.add('tc'); place(true); el.classList.add('on'); }
-    }
-    window.PixelPals = { sprites, variants: CURSOR_VARIANTS, setChar(c) { CHAR = c; setState(cur.state || 'default', true); }, state: () => cur.state, busy(v) { busyFlag = !!v; resolve(); }, error(ms) { errT = performance.now() + (ms || 1800); resolve(true); setTimeout(() => resolve(), (ms || 1800) + 50); } };
-    window.TommyCursor = window.PixelPals;
-  })();
-
-  /* ========================================================================
-     6. CLEAN SUBPAGE INTERACTIONS (Subtle Magnetic CTA Pull Only)
+     5. CLEAN SUBPAGE INTERACTIONS (Subtle Magnetic CTA Pull Only)
      ======================================================================== */
   if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.cs-btn-primary, .cs-btn-ghost').forEach(btn => {
@@ -985,4 +723,306 @@
       btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
     });
   }
+
+  /* ========================================================================
+     7. CHIBI 32-BIT PIXEL TOMMY VERCETTI — SUBPAGE WEBSITE GUIDE (.vcg)
+     ======================================================================== */
+  (function initChibiTommyGuide() {
+    if (document.getElementById('vcGuide')) return;
+
+    const shortLabel = {
+      'fix-my-itch': 'FixMyItch',
+      'magic-checkout': 'Magic Checkout',
+      'agentic-payments': 'Agentic Pay',
+      'ai-launches': 'AI Launches',
+      'journey': 'Journey App',
+      'razorsense': 'RazorSense'
+    };
+
+    const pageSections = (active.nav || [])
+      .filter(item => item && item.id && document.getElementById(item.id))
+      .slice(0, 5);
+
+    const sectionsHtml = [
+      `<button class="vcg-nav cur" type="button" data-vcg-top="1"><b>00</b>Top</button>`,
+      ...pageSections.map((s, idx) =>
+        `<button class="vcg-nav" type="button" data-vcg-sec="${s.id}"><b>0${idx + 1}</b>${s.label}</button>`
+      )
+    ].join('');
+
+    const caseStudiesHtml = DISTRICTS.map(d =>
+      `<a href="${d.url}"${d.key === active.key ? ' class="cur" aria-current="page"' : ''}>${shortLabel[d.key] || d.project}</a>`
+    ).join('');
+
+    const primaryCtaHtml = nextDistrict
+      ? `<a class="vcg-cta hot" href="${nextDistrict.url}">Next: ${shortLabel[nextDistrict.key] || nextDistrict.project} →</a>`
+      : `<a class="vcg-cta hot" href="/razorsense/">Explore RazorSense →</a>`;
+
+    const secondaryCtaHtml = (active.liveUrl && !active.liveInternal)
+      ? `<a class="vcg-cta" href="${active.liveUrl}" target="_blank" rel="noopener">${active.liveLabel || 'Live Site ↗'}</a>`
+      : `<a class="vcg-cta" href="/">Portfolio Home →</a>`;
+
+    const welcomeLine = active.isArchive
+      ? "Welcome to Akshat's Portfolio Vault! Jump to any era from '22 to '26 or head straight into a flagship case study."
+      : `You're viewing ${active.project} (${active.stat}). Jump to any section below or fast-travel to the next case study.`;
+
+    const bubbleIntro = active.isArchive
+      ? "Exploring the Vault? Click me anytime to jump eras or open any case study!"
+      : `Checking out ${active.project}? Click me to jump sections or hop to the next case study!`;
+
+    const guideEl = document.createElement('aside');
+    guideEl.className = 'vcg';
+    guideEl.id = 'vcGuide';
+    guideEl.setAttribute('aria-label', 'Tommy Vercetti website guide');
+    guideEl.innerHTML =
+      `<div class="vcg-panel" id="vcGuidePanel" role="dialog" aria-label="Tommy Vercetti Navigation Guide" hidden>` +
+        `<div class="vcg-hd">` +
+          `<div class="vcg-hd-l">` +
+            `<strong>Tommy Vercetti · Guide</strong>` +
+            `<small id="vcgZone">${active.project}</small>` +
+          `</div>` +
+          `<button class="vcg-close" id="vcgClose" type="button" aria-label="Close guide">×</button>` +
+        `</div>` +
+        `<div class="vcg-body">` +
+          `<div class="vcg-say" id="vcgSay">${welcomeLine}</div>` +
+          `<div class="vcg-tour-row">${primaryCtaHtml}${secondaryCtaHtml}</div>` +
+          `<div>` +
+            `<p class="vcg-lbl">On This Page</p>` +
+            `<div class="vcg-sec-grid">${sectionsHtml}</div>` +
+          `</div>` +
+          `<div>` +
+            `<p class="vcg-lbl">Case Studies</p>` +
+            `<div class="vcg-cs">${caseStudiesHtml}</div>` +
+          `</div>` +
+          `<div class="vcg-acts">` +
+            `<a class="vcg-act" href="/">← Portfolio Home</a>` +
+            `<a class="vcg-act" href="/#contact">Hire / Contact</a>` +
+            `<button class="vcg-act" type="button" data-vcg-action="game">Play 3D Game</button>` +
+            (active.isArchive
+              ? `<a class="vcg-act" href="/#projects">All Projects</a>`
+              : `<a class="vcg-act" href="/archive/">Archive ↗</a>`) +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="vcg-bub" id="vcgBub" role="status" aria-live="polite">` +
+        `<button class="vcg-bub-x" id="vcgBubX" type="button" aria-label="Dismiss tip">×</button>` +
+        `<b>Tommy Vercetti</b>` +
+        `<span id="vcgBubTxt">${bubbleIntro}</span>` +
+      `</div>` +
+      `<button class="vcg-btn" id="vcgBtn" type="button" aria-expanded="false" aria-controls="vcGuidePanel" aria-label="Open Tommy Vercetti navigation guide">` +
+        `<span class="vcg-pad"><canvas id="vcTommyCv" width="32" height="40" aria-hidden="true"></canvas></span>` +
+        `<span class="vcg-tag">Tommy · Guide</span>` +
+      `</button>`;
+    document.body.appendChild(guideEl);
+
+    const cv = document.getElementById('vcTommyCv');
+    const btn = document.getElementById('vcgBtn');
+    const panel = document.getElementById('vcGuidePanel');
+    const closeBtn = document.getElementById('vcgClose');
+    const bub = document.getElementById('vcgBub');
+    const bubTxt = document.getElementById('vcgBubTxt');
+    const bubX = document.getElementById('vcgBubX');
+    const sayEl = document.getElementById('vcgSay');
+    const ctx = cv && cv.getContext('2d');
+    if (!ctx || !btn || !panel) return;
+
+    const PAL = {
+      '.': null, 'K': '#12051F', 'h': '#1C101E', 'H': '#341E2C', 'R': '#5E3A4C', 'r': '#88586C',
+      'S': '#F4B488', 'L': '#FFD6B4', 'D': '#D0885E', 'B': '#B27456', 'P': '#F28C94',
+      'G': '#181426', 'g': '#2C2A44', 'C': '#40E6E0', 'W': '#FFFAF6', 'T': '#14B4CA',
+      'A': '#4EE8F4', 'U': '#0A728A', 'F': '#D2FCFF', 'Y': '#FFD36B', 'O': '#D08818',
+      'J': '#2E5EA2', 'E': '#5488D0', 'N': '#1A3666', 'V': '#B6B0CC', 'X': '#FF2E88', 'm': '#782A3A'
+    };
+
+    const IDLE = [
+      '..........KKKKKKKKKKK...........',
+      '........KKhhHHRRHHHHHKK.........',
+      '......KKhHHRrrRRHHHHHHhKK.......',
+      '.....KhHHRRRHHHHHHHHHHHHhK......',
+      '....KhHHHHHHHhhhHHHHHHHHHhK.....',
+      '....KhHHHhhKKhHhhKKhhHHHHhK.....',
+      '....KhHhhKKLLSSSSSKKhhHHHhK.....',
+      '....KhHKKLLLSSSSSSSSKKhhHhK.....',
+      '....KhKLLLSSSSSSSSSSSDKHHhK.....',
+      '....KKKLLSSSSSSSSSSSSSDDKKK.....',
+      '...KSDKKKKKKKKYYKKKKKKKKDSK.....',
+      '...KSDKCWGGGKKSKKCWGGGGKDSK.....',
+      '...KSDKGggGGKKYKKGggGGGKDSK.....',
+      '...KSDKGGGGGKSSSKGGGGGGKDSK.....',
+      '....KKKKSKKKSSSSSKKKKSKKKK......',
+      '....KSLPPSSSSSSSSSSSSPPDDK......',
+      '....KSLSSSSSSSSSSSSSSSSDDK......',
+      '.....KBBSSSKWWWWKSSSSDBBK.......',
+      '......KBBBBSSKKSSSSDBBBK........',
+      '.......KKBBBBBBBBBBBBKK.........',
+      '.........KKKKKKKKKKKK...........',
+      '......KKAAATTKSSKTTUUUKK........',
+      '.....KAFAAATTKYYKTTFUUTTK.......',
+      '....KAAATTTTTKOYKTTTTUUTTK......',
+      '...KAAATTFFTTATTTATFFTTUUTK.....',
+      '...KAAATTATTTAFFTATTTATUUTK.....',
+      '...KSSKTTATTTTATTTTATTKUSSK.....',
+      '...KSSKTFTTAAATTTAAATFTKSSK.....',
+      '...KYYKTTTTTTTTTTTTTTTTKSSK.....',
+      '....KKKUUUUTTTTTTTTTUUUUKK......',
+      '......KKKKKKKKYYKKKKKKKK........',
+      '......KJJEEJJJJJJJJNNJJK........',
+      '......KJJEEJJJKKJJJNNJJK........',
+      '......KJJEEJJK..KJJNNJJK........',
+      '......KJJJJJJK..KJJNNJJK........',
+      '......KNNNNJJK..KJJNNNJK........',
+      '......KKKKKKKK..KKKKKKKK........',
+      '.....KWWWWWWWK..KWWWWWWWK.......',
+      '.....KVVXXVVVK..KVVXXVVVK.......',
+      '......KKKKKKK....KKKKKKK........'
+    ];
+
+    const WAVE = IDLE.slice();
+    WAVE[17] = '.....KBBSSSKWmmWKSSSSDBBK.......';
+    WAVE[18] = '......KBBBBSSmmKSSSDBBBK........';
+    WAVE[20] = '.........KKKKKKKKKKKK....KKK....';
+    WAVE[21] = '......KKAAATTKSSKTTUUUKKKSSK....';
+    WAVE[22] = '.....KAFAAATTKYYKTTFUUTTKSSK....';
+    WAVE[23] = '....KAAATTTTTKOYKTTTTUUTKSSK....';
+    WAVE[24] = '...KAAATTFFTTATTTATFFTTUUKK.....';
+    WAVE[25] = '...KAAATTATTTAFFTATTTATUUUK.....';
+    WAVE[26] = '...KSSKTTATTTTATTTTATTKUK.......';
+    WAVE[27] = '...KSSKTFTTAAATTTAAATFTK........';
+    WAVE[28] = '...KYYKTTTTTTTTTTTTTTTTK........';
+    WAVE[29] = '....KKKUUUUTTTTTTTTTUUK.........';
+
+    const POINT = IDLE.slice();
+    POINT[17] = '.....KBBSSSKWWWWKSSSSDBBK.......';
+    POINT[23] = 'KKKKAAATTTTTTKOYKTTTTUUTTK......';
+    POINT[24] = 'KSSYAAATTFFTTATTTATFFTTUUTK.....';
+    POINT[25] = 'KKKKAAATTATTTAFFTATTTATUUTK.....';
+    POINT[26] = '......KTTATTTTATTTTATTKUSSK.....';
+    POINT[27] = '......KTFTTAAATTTAAATFTKSSK.....';
+    POINT[28] = '......KTTTTTTTTTTTTTTTTKSSK.....';
+    POINT[29] = '......KUUUUTTTTTTTTTUUUUKK......';
+
+    let pose = 'idle', poseUntil = 0, tick = 0, dismissed = false, bubTimer = 0, open = false;
+
+    function drawSprite() {
+      ctx.clearRect(0, 0, 32, 40);
+      const now = performance.now();
+      if (pose !== 'idle' && now > poseUntil) pose = 'idle';
+      const anim = !RM;
+      let frame = IDLE, dy = 0;
+      if (pose === 'wave') { frame = (anim && ((tick >> 1) % 2 === 0)) ? WAVE : IDLE; dy = (anim && ((tick >> 1) % 2 === 0)) ? -1 : 0; }
+      else if (pose === 'point') { frame = POINT; dy = 0; }
+      else { dy = (anim && (tick % 6 === 0)) ? 1 : 0; }
+
+      for (let y = 0; y < 40; y++) {
+        const row = frame[y];
+        const py = y + dy;
+        if (py < 0 || py >= 40) continue;
+        for (let x = 0; x < 32; x++) {
+          const c = PAL[row[x]];
+          if (!c) continue;
+          ctx.fillStyle = c;
+          ctx.fillRect(x, py, 1, 1);
+        }
+      }
+      if (anim && (tick % 18 >= 0 && tick % 18 <= 3)) {
+        const gx = tick % 18;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(8 + gx, 11 + Math.min(2, gx), 1, 1);
+        ctx.fillRect(19 + gx, 11 + Math.min(2, gx), 1, 1);
+      }
+    }
+
+    drawSprite();
+    setInterval(() => { tick++; if (!document.hidden) drawSprite(); }, 240);
+
+    function setPose(p, ms) { pose = p; poseUntil = performance.now() + (ms || 1800); drawSprite(); }
+    function showBubble(msg, ms) {
+      if (open || dismissed) return;
+      if (bubTxt) bubTxt.textContent = msg;
+      bub.classList.add('show');
+      clearTimeout(bubTimer);
+      if (ms) bubTimer = setTimeout(() => bub.classList.remove('show'), ms);
+    }
+    function setOpen(next) {
+      open = !!next;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) { bub.classList.remove('show'); setPose('wave', 1600); }
+      else { setPose('idle', 0); }
+    }
+
+    function setActiveNav(id) {
+      panel.querySelectorAll('.vcg-nav').forEach(b => {
+        const isMatch = id ? b.getAttribute('data-vcg-sec') === id : b.hasAttribute('data-vcg-top');
+        b.classList.toggle('cur', isMatch);
+      });
+    }
+
+    btn.addEventListener('click', () => setOpen(!open));
+    btn.addEventListener('pointerenter', () => { if (!open) setPose('wave', 1200); });
+    closeBtn.addEventListener('click', () => setOpen(false));
+    bubX.addEventListener('click', e => { e.stopPropagation(); dismissed = true; bub.classList.remove('show'); });
+    bub.addEventListener('click', () => setOpen(true));
+
+    const topBtn = panel.querySelector('[data-vcg-top]');
+    if (topBtn) {
+      topBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+        setActiveNav(null);
+        if (sayEl) sayEl.textContent = welcomeLine;
+        setPose('point', 1800);
+        if (innerWidth <= 768) setOpen(false);
+      });
+    }
+
+    panel.querySelectorAll('[data-vcg-sec]').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = b.getAttribute('data-vcg-sec');
+        const target = id && document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+        setActiveNav(id);
+        const found = pageSections.find(s => s.id === id);
+        if (sayEl && found) sayEl.textContent = `Jumping to ${found.label} in ${active.project}.`;
+        setPose('point', 1800);
+        if (innerWidth <= 768) setOpen(false);
+      });
+    });
+
+    const gameBtn = panel.querySelector('[data-vcg-action="game"]');
+    if (gameBtn) {
+      gameBtn.addEventListener('click', () => {
+        setOpen(false);
+        setPose('wave', 1600);
+        const opener = document.querySelector('[data-open-game]');
+        if (opener) opener.click();
+      });
+    }
+
+    if (pageSections.length) {
+      const secEls = pageSections.map(s => ({ id: s.id, el: document.getElementById(s.id) })).filter(x => x.el);
+      let scrollTick = false;
+      const syncNav = () => {
+        scrollTick = false;
+        if (scrollY < 160) { setActiveNav(null); return; }
+        const mid = innerHeight * 0.42;
+        let hit = null;
+        secEls.forEach(s => {
+          const r = s.el.getBoundingClientRect();
+          if (r.top <= mid && r.bottom > 80) hit = s.id;
+        });
+        if (hit) setActiveNav(hit);
+      };
+      addEventListener('scroll', () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(syncNav); } }, { passive: true });
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) setOpen(false); });
+    document.addEventListener('pointerdown', e => { if (open && !guideEl.contains(e.target)) setOpen(false); });
+
+    setTimeout(() => {
+      if (!open && !dismissed) {
+        setPose('wave', 2000);
+        showBubble(bubbleIntro, 6800);
+      }
+    }, 1800);
+  })();
 })();

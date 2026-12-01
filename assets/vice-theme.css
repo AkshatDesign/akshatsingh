@@ -2,8 +2,8 @@
    VICE CITY DISTRICTS — BESPOKE SUBPAGE DESIGN SYSTEM (v6)
    Shared tokens, Miami Vice neon typography, 3-zone navbar, delight engine
    styles (reveal springs, 3D spotlight tilt, spark canvas), full-rectangle
-   Akshat portrait credit block, Lightbox, Car Radio (.rad), Pixel Pals
-   (#tommy), District Popup (.vc-zone), and 5-District Fast-Travel Bar.
+   Akshat portrait credit block, Lightbox, Car Radio (.rad),
+   Chibi Pixel Tommy Guide (.vcg), and 5-District Fast-Travel Bar.
    ========================================================================== */
 
 :root {
@@ -784,31 +784,281 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 }
 
 /* ==========================================================================
-   4. BOTTOM-RIGHT GTA VICE CITY DISTRICT POPUP (.vc-zone)
+   4. CHIBI 32-BIT PIXEL TOMMY VERCETTI SUBPAGE GUIDE (.vcg)
    ========================================================================== */
-.vc-zone {
+.vcg {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 900;
+  right: clamp(12px, 1.8vw, 22px);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 910;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
   pointer-events: none;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-style: italic;
-  font-size: clamp(32px, 5vw, 60px);
-  line-height: 0.95;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  background: linear-gradient(180deg, #FFF7EC 0%, #FFD36B 48%, #FF6B2B 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(3px 4px 0 #12051F) drop-shadow(0 0 18px rgba(255, 46, 136, 0.55));
-  opacity: 0;
-  transform: translateY(14px) skewX(-6deg);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.vc-zone.on { opacity: 1; transform: translateY(0) skewX(-6deg); }
+.vcg-panel, .vcg-bub, .vcg-btn { pointer-events: auto; }
+.vcg-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline-offset: 4px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vcg-btn:hover { transform: translateY(-3px) scale(1.04); }
+.vcg-btn:active { transform: translateY(0) scale(0.97); }
+.vcg-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.vcg-pad::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  translate: -50% 0;
+  width: 54px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(33, 230, 209, 0.48), rgba(255, 46, 136, 0.24) 60%, transparent 100%);
+  filter: blur(2px);
+  z-index: -1;
+}
+#vcTommyCv {
+  display: block;
+  width: 70px;
+  height: 88px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.62));
+}
+.vcg-tag {
+  padding: 2px 6px;
+  background: rgba(18, 5, 31, 0.92);
+  border: 1.5px solid rgba(33, 230, 209, 0.72);
+  box-shadow: 2px 2px 0 #FF2E88, 0 5px 12px rgba(0, 0, 0, 0.55);
+  font: 700 0.6rem/1.1 var(--font-cond);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+.vcg-bub {
+  display: none;
+  position: relative;
+  max-width: 228px;
+  margin-bottom: 4px;
+  padding: 7px 22px 7px 10px;
+  background: rgba(20, 6, 34, 0.95);
+  border: 1.5px solid #21E6D1;
+  box-shadow: 3px 3px 0 #FF2E88, 0 12px 24px rgba(0, 0, 0, 0.55);
+  font: 500 0.74rem/1.34 var(--font-sans);
+  color: #FFF5EE;
+  pointer-events: none;
+  animation: vcgPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.vcg-bub.show { display: block; pointer-events: auto; }
+.vcg-panel:not([hidden]) ~ .vcg-bub { display: none !important; }
+.vcg-bub::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  bottom: -7px;
+  width: 10px;
+  height: 10px;
+  background: rgba(20, 6, 34, 0.96);
+  border-right: 1.5px solid #21E6D1;
+  border-bottom: 1.5px solid #21E6D1;
+  transform: rotate(45deg);
+}
+.vcg-bub b {
+  display: block;
+  margin-bottom: 2px;
+  font: 700 0.58rem/1 var(--font-cond);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FFD36B;
+}
+.vcg-bub-x {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  font: 700 0.8rem/1 sans-serif;
+  cursor: pointer;
+}
+.vcg-bub-x:hover { color: #fff; }
+.vcg-panel {
+  width: min(268px, calc(100vw - 24px));
+  max-height: min(calc(100svh - 148px), 400px);
+  margin-bottom: 4px;
+  overflow: auto;
+  background: linear-gradient(180deg, rgba(24, 7, 42, 0.97), rgba(14, 4, 25, 0.98));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(33, 230, 209, 0.65);
+  box-shadow: 4px 4px 0 rgba(255, 46, 136, 0.85), 0 20px 50px rgba(0, 0, 0, 0.72);
+  color: #FFF5EE;
+  animation: vcgPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vcgPop { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+.vcg-panel[hidden] { display: none !important; }
+.vcg-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(90deg, rgba(255, 46, 136, 0.22), rgba(33, 230, 209, 0.12));
+}
+.vcg-hd-l { display: flex; flex-direction: column; gap: 2px; }
+.vcg-hd-l strong {
+  font: 800 0.78rem/1 var(--font-cond);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.vcg-hd-l small {
+  font: 600 0.58rem/1 var(--font-cond);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #21E6D1;
+}
+.vcg-close {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: 700 0.88rem/1 sans-serif;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.vcg-close:hover { background: #FF2E88; border-color: #FF2E88; color: #14041F; }
+.vcg-body { padding: 8px 10px 9px; display: grid; gap: 7px; }
+.vcg-say {
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 46, 136, 0.3);
+  font: 500 0.71rem/1.32 var(--font-sans);
+  color: #F7EBFF;
+}
+.vcg-tour-row { display: flex; gap: 5px; }
+.vcg-cta {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  padding: 0 7px;
+  border: 1.5px solid #21E6D1;
+  background: rgba(33, 230, 209, 0.14);
+  color: #fff;
+  text-decoration: none;
+  font: 700 0.64rem/1 var(--font-cond);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.vcg-cta:hover { background: #21E6D1; color: #12051F; }
+.vcg-cta.hot { border-color: #FF2E88; background: rgba(255, 46, 136, 0.2); }
+.vcg-cta.hot:hover { background: #FF2E88; color: #14041F; }
+.vcg-lbl {
+  margin: 0 0 4px;
+  font: 700 0.58rem/1 var(--font-cond);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+.vcg-sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.vcg-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4.5px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFF5EE;
+  font: 600 0.68rem/1.1 var(--font-cond);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.18s;
+}
+.vcg-nav b { color: #FFD36B; font-size: 0.6rem; }
+.vcg-nav:hover { border-color: #21E6D1; background: rgba(33, 230, 209, 0.14); transform: translateX(2px); }
+.vcg-nav.cur { border-color: #FF2E88; background: rgba(255, 46, 136, 0.22); }
+.vcg-cs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.vcg-cs a {
+  display: block;
+  padding: 4.5px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #EBDDF7;
+  text-decoration: none;
+  text-align: center;
+  font: 600 0.6rem/1.1 var(--font-cond);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.vcg-cs a:hover { border-color: #FFD36B; color: #FFD36B; background: rgba(255, 211, 107, 0.1); }
+.vcg-cs a.cur { border-color: #FF2E88; color: #fff; background: rgba(255, 46, 136, 0.24); }
+.vcg-acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.vcg-act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  text-decoration: none;
+  font: 700 0.62rem/1 var(--font-cond);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.vcg-act:hover { border-color: #21E6D1; color: #21E6D1; background: rgba(33, 230, 209, 0.12); }
+body.vice-game-open .vcg { display: none !important; }
+@media print { .vcg { display: none !important; } }
 
 /* ==========================================================================
    5. 5-DISTRICT FAST-TRAVEL FOOTER BAR (.vc-travel)
@@ -1246,21 +1496,19 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 }
 
 /* ==========================================================================
-   7. PIXEL PALS CURSOR COMPANION (#tommy)
-   ========================================================================== */
-#tommy { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; will-change: transform; }
-#tommy.on { opacity: 1; }
-#tommy .sp { image-rendering: pixelated; display: block; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55)); }
-
-/* ==========================================================================
-   8. RESPONSIVE BREAKPOINTS (1024px · 768px · 480px)
+   7. RESPONSIVE BREAKPOINTS (1024px · 768px · 480px)
    ========================================================================== */
 @media (max-width: 1024px) {
   .vc-districts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
   .vc-districts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vc-zone { right: 14px; bottom: 72px; font-size: clamp(26px, 8vw, 40px); }
+  .vcg { right: 10px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  #vcTommyCv { width: 56px; height: 70px; }
+  .vcg-pad::after { width: 44px; }
+  .vcg-tag { font-size: 0.54rem; padding: 2px 5px; }
+  .vcg-bub { max-width: 200px; font-size: 0.7rem; }
+  .vcg-panel { width: min(254px, calc(100vw - 20px)); max-height: min(calc(100svh - 128px), 380px); }
   .rad { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: min(204px, calc(100vw - 24px)); }
   .rad.open { width: min(264px, calc(100vw - 24px)); }
   .rad.open .rad-tape { display: none; }
