@@ -100,12 +100,12 @@ import {
   getLeonidaZone,
   createLeonidaVectorMapCanvas,
   buildLeonidaWorld
-} from './leonida-world.js?v=10';
+} from './leonida-world.js?v=11';
 import {
   getImageBillboardMaterials,
   buildImageBillboardMesh,
   buildMountainRopeway
-} from './leonida-props.js?v=7';
+} from './leonida-props.js?v=8';
 import {
   createSpeedboat,
   createJetSki,
@@ -369,6 +369,7 @@ const CORE_WAYPOINTS = [
   { id: 'ai-launches', label: '04 AI Impact', zone: 'Ambrosia Downtown', county: 'Leonard County', x: -963.0, z: -1790, yaw: 0 },
   { id: 'pier', label: 'Carnival Pier', zone: 'Vice Pier Carnival', county: 'Vice-Dale County', x: 24, z: -430, yaw: -Math.PI / 2 },
   { id: 'journey', label: '05 Journey App', zone: 'Key Lento Village', county: 'Leonida Keys', x: -443.0, z: 1320, yaw: 0 },
+  { id: 'razorsense', label: '06 RazorSense', zone: 'Washington Beach', county: 'Vice-Dale County', x: -4.2, z: 100, yaw: 0 },
   { id: 'vice-key', label: 'Vice Key', zone: 'Vice Key Island', county: 'Vice-Dale County', x: 144, z: -620, yaw: -Math.PI / 2 },
   { id: 'prawn-island', label: 'Prawn Studios', zone: 'Prawn Island', county: 'Vice-Dale County', x: 148, z: -940, yaw: -Math.PI / 2 },
   { id: 'north-mall', label: 'North Point Mall [IN]', zone: 'North Point Mall', county: 'Vice-Dale County', x: -13.0, z: -1018, yaw: Math.PI / 2 },
@@ -768,6 +769,13 @@ const SHOWROOMS = [
     desc: 'Calm mobile travel companion unifying multi-leg flights, stays, and live itinerary conflict resolution.',
     img: '/assets/images/journey-cover-v2.jpg', url: '/journey/',
     accent: 0xffd36b, accentHex: '#FFD36B', x: -457.0, z: 1320, rotY: 0, parkX: -443.0, parkZ: 1320
+  },
+  {
+    id: 'razorsense', num: '06', district: 'Washington Beach · Vice City', title: 'RazorSense',
+    stat: '4 Emotional States · 8 Blade Primitives · Framer',
+    desc: 'Razorpay’s living design language for the human and AI era — built in Framer with 15 bespoke motion reels and fluted geometry.',
+    img: '/assets/images/mockup-razorsense-v2.webp', url: '/razorsense/',
+    accent: 0x4f8bff, accentHex: '#4F8BFF', x: -17.0, z: 100, rotY: 0, parkX: -4.2, parkZ: 100
   }
 ];
 
@@ -2829,6 +2837,7 @@ class ViceCity3DApp {
 
   buildOpenWorld(maxAniso) {
     const texLoader = new THREE.TextureLoader();
+    texLoader.setCrossOrigin(undefined);
 
     // 1. Sky Dome (follows camera every frame) & Reflective Atlantic/Gulf Ocean across all of Leonida
     this.skyDome = createViceSkyDome();

@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RazorSense — Washington Beach · Akshat Singh</title>
+  <meta name="description" content="RazorSense — Razorpay's living design language for the human and AI era, engineered in Framer by Akshat Singh with 4 emotional states, glyph-derived geometry, fluted motion reels, and 8 living Blade primitives.">
+  <meta property="og:title" content="RazorSense — Razorpay Design Language · Akshat Singh">
+  <meta property="og:description" content="Framer production case study of RazorSense — Razorpay's living design language where every state carries an emotion and every interaction has a pulse.">
+  <meta property="og:image" content="/assets/images/mockup-razorsense-v2.webp">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312051F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='16' fill='%234F8BFF'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/vice-theme.css?v=12">
+  <link rel="stylesheet" href="/assets/vice-game.css?v=32">
+  <style>
+    /* ==========================================================================
+       DISTRICT 06: WASHINGTON BEACH — RAZORSENSE (LIVING DESIGN LANGUAGE)
+       Electric cobalt flutes + luminous studio bezels inside Vice City night.
+       ========================================================================== */
+    :root {
+      --rs-state: #4F8BFF;
+      --rs-state-2: #21E6D1;
+      --rs-hue: 0deg;
+      --rs-flute-speed: 3.2s;
+    }
+
+    /* ── Custom Cobalt Chrome Row inside Iconic Vice City Hero Title ───────── */
+    .vc-hero-title .vc-cobalt {
+      background-image: linear-gradient(180deg, #F4F9FF 0%, #9CC2FF 32%, #4F8BFF 72%, #1D4ED8 100%);
+      filter: drop-shadow(3px 5px 0 #1B0A2E) drop-shadow(0 0 26px rgba(79, 139, 255, 0.42));
+    }
+
+    /* ── Hero Stage ─────────────────────────────────────────────────────────── */
+    .rs-hero {
+      padding: clamp(32px, 5.5vh, 60px) 0 clamp(46px, 6.5vh, 76px);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(760px 420px at 84% 18%, color-mix(in srgb, var(--rs-state) 22%, transparent), transparent 68%),
+        linear-gradient(180deg, rgba(79, 139, 255, 0.08) 0%, transparent 56%),
+        repeating-linear-gradient(108deg, rgba(255, 245, 238, 0.022) 0 1px, transparent 1px 58px);
+      transition: background 0.5s ease;
+    }
+    .rs-hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: clamp(26px, 4.2vw, 52px);
+      align-items: center;
+    }
+
+    /* ── Hero Right: "Try RazorSense" Living Fluted Motion Studio ─────────── */
+    .rs-studio {
+      border-radius: 18px;
+      border: 1px solid color-mix(in srgb, var(--rs-state) 48%, rgba(255, 245, 238, 0.14));
+      background: #0B0316;
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.66),
+        0 0 0 1px color-mix(in srgb, var(--rs-state) 16%, transparent),
+        0 0 56px color-mix(in srgb, var(--rs-state) 16%, transparent);
+      overflow: hidden;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+    .rs-studio-bar {
+      padding: 11px 16px;
+      background: rgba(18, 7, 34, 0.94);
+      border-bottom: 1px solid var(--vc-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vc-ink-3);
+    }
+    .rs-studio-bar strong {
+      color: var(--rs-state);
+      font-weight: 600;
+      transition: color 0.35s ease;
+    }
+
+    /* Living Fluted Canvas with REAL flutes-bg.mp4 + Interactive Optical Ribs */
+    .rs-stage {
+      position: relative;
+      padding: 24px 22px 22px;
+      min-height: 344px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+      isolation: isolate;
+      --rx: 50%;
+      --ry: 50%;
+    }
+    .rs-stage-vid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+      opacity: 0.34;
+      filter: hue-rotate(var(--rs-hue)) saturate(1.45) contrast(1.12);
+      transition: filter 0.6s ease, opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .rs-flute-ribs {
+      position: absolute;
+      inset: -24% -16%;
+      z-index: -2;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 5px;
+      transform: skewX(-18deg);
+      pointer-events: none;
+    }
+    .rs-rib {
+      border-radius: 3px;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        color-mix(in srgb, var(--rs-state) 26%, transparent) 38%,
+        color-mix(in srgb, var(--rs-state-2) 20%, transparent) 72%,
+        transparent 100%
+      );
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      animation: rs-breathe var(--rs-flute-speed) ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.14s);
+      transition: background 0.45s ease;
+    }
+    @keyframes rs-breathe {
+      0%, 100% { transform: scaleY(0.84) translateY(7px); opacity: 0.3; }
+      50%      { transform: scaleY(1.08) translateY(-7px); opacity: 0.85; }
+    }
+    .rs-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(360px circle at var(--rx) var(--ry), color-mix(in srgb, var(--rs-state) 34%, transparent), transparent 62%),
+        linear-gradient(180deg, rgba(11, 3, 22, 0.32) 0%, rgba(11, 3, 22, 0.86) 100%);
+    }
+
+    .rs-stage-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .rs-glyph-lock {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .rs-glyph-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--rs-state) 20%, rgba(14, 5, 28, 0.9));
+      border: 1px solid color-mix(in srgb, var(--rs-state) 58%, transparent);
+      color: var(--rs-state);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--rs-state) 26%, transparent);
+      transition: all 0.35s ease;
+    }
+    .rs-glyph-box svg { width: 20px; height: 20px; }
+    .rs-state-name {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--vc-ink);
+    }
+    .rs-state-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vc-ink-2);
+      margin-top: 4px;
+    }
+    .rs-spec-readout {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.6;
+      color: var(--vc-ink-2);
+    }
+    .rs-spec-readout b { color: var(--rs-state); font-weight: 600; }
+
+    /* Live Payment Companion Card inside Hero Studio */
+    .rs-comp-card {
+      padding: 18px 20px;
+      border-radius: 13px;
+      border: 1px solid color-mix(in srgb, var(--rs-state) 48%, rgba(255, 255, 255, 0.14));
+      background: rgba(12, 5, 26, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: grid;
+      gap: 9px;
+      transition: border-color 0.35s ease, transform 0.3s ease;
+    }
+    .rs-comp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rs-state);
+    }
+    .rs-comp-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--vc-ink);
+      line-height: 1.32;
+    }
+    .rs-comp-body {
+      font-size: 13.5px;
+      color: var(--vc-ink-2);
+      line-height: 1.55;
+    }
+    .rs-comp-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .rs-comp-track i {
+      display: block;
+      height: 100%;
+      width: 72%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--rs-state), var(--rs-state-2));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+
+    /* Controls Footer inside Hero Studio */
+    .rs-studio-controls {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--vc-line);
+      background: rgba(11, 3, 22, 0.96);
+      display: grid;
+      gap: 10px;
+    }
+    .rs-mood-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rs-mood-btn {
+      padding: 9px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--vc-line);
+      background: rgba(27, 10, 46, 0.65);
+      color: var(--vc-ink-2);
+      font-family: var(--font-cond);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .rs-mood-btn i {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      transform: skewX(-18deg);
+      background: var(--mc);
+      flex: none;
+    }
+    .rs-mood-btn:hover { border-color: var(--mc); color: var(--vc-ink); transform: translateY(-1px); }
+    .rs-mood-btn.active {
+      border-color: var(--mc);
+      background: color-mix(in srgb, var(--mc) 20%, rgba(18, 5, 31, 0.95));
+      color: var(--vc-ink);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--mc) 32%, transparent);
+    }
+    .rs-journey-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 9px;
+      background: linear-gradient(108deg, var(--rs-state), var(--rs-state-2));
+      color: #090312;
+      font-family: var(--font-cond);
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+    .rs-journey-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .rs-journey-btn:active { transform: scale(0.99); }
+
+    /* ── Studio Video / Reel Bezel (harmonizes light RazorSense surfaces into Vice night) ── */
+    .rs-reel-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--vc-line-hi);
+      background: #0B0316;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      transition: border-color 0.24s ease, transform 0.24s ease;
+    }
+    .rs-reel-frame:hover { border-color: color-mix(in srgb, var(--rs-state) 68%, #FFF5EE); }
+    .rs-reel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(18, 7, 34, 0.96);
+      border-bottom: 1px solid var(--vc-line);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--vc-ink-3);
+    }
+    .rs-reel-bar strong { color: var(--vc-ink-2); font-weight: 500; }
+    .rs-reel-stage {
+      position: relative;
+      background: #F4F8FF;
+      overflow: hidden;
+    }
+    .rs-reel-stage video,
+    .rs-reel-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rs-reel-cap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--vc-line);
+      background: rgba(14, 5, 28, 0.96);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--vc-ink-3);
+    }
+    .rs-reel-cap strong { color: var(--vc-ink); font-weight: 500; }
+
+    /* ── Section 01: Philosophy Hero Surface + 4 Emotional Cards ─────────────── */
+    .rs-manifesto-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--vc-line-hi);
+      background: #0B0316;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.52);
+    }
+    .rs-manifesto-media {
+      position: relative;
+      aspect-ratio: 16 / 8.4;
+      background: #EAF2FF;
+      overflow: hidden;
+    }
+    .rs-manifesto-media img,
+    .rs-manifesto-media video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.45s ease;
+    }
+    .rs-manifesto-media video { opacity: 0; pointer-events: none; }
+    .rs-manifesto-stage.live-mode .rs-manifesto-media video { opacity: 1; }
+    .rs-manifesto-stage.live-mode .rs-manifesto-media img { opacity: 0.14; mix-blend-mode: multiply; }
+
+    .rs-token-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .rs-token-card {
+      text-align: left;
+      padding: 20px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--vc-line);
+      background: rgba(24, 10, 42, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease;
+    }
+    .rs-token-card:hover { border-color: var(--mc); transform: translateY(-3px); }
+    .rs-token-card.active {
+      border-color: var(--mc);
+      background: color-mix(in srgb, var(--mc) 13%, rgba(18, 7, 34, 0.95));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+    .rs-token-swatch {
+      width: 28px;
+      height: 10px;
+      border-radius: 3px;
+      transform: skewX(-18deg);
+      background: var(--mc);
+    }
+    .rs-token-card h3 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--vc-ink);
+    }
+    .rs-token-card p { font-size: 13.5px; line-height: 1.55; color: var(--vc-ink-2); }
+    .rs-token-specs {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--vc-line);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--vc-ink-3);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ── Section 02: Born from the Glyph (Live Reel + Geometry Inspector) ──── */
+    .rs-glyph-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: clamp(22px, 3vw, 34px);
+      align-items: stretch;
+    }
+    .rs-lens-card {
+      border-radius: 16px;
+      border: 1px solid var(--vc-line-hi);
+      background: linear-gradient(160deg, rgba(24, 10, 44, 0.88), rgba(11, 3, 22, 0.96));
+      padding: clamp(20px, 2.8vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .rs-blueprint {
+      border-radius: 12px;
+      border: 1px solid var(--vc-line);
+      background:
+        repeating-linear-gradient(90deg, rgba(79, 139, 255, 0.06) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(0deg, rgba(79, 139, 255, 0.06) 0 1px, transparent 1px 26px),
+        rgba(10, 3, 20, 0.92);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .rs-lens-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--vc-line);
+    }
+    .rs-lens-metrics strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--vc-accent);
+    }
+    .rs-lens-metrics span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--vc-ink-3);
+    }
+
+    /* ── Section 03: Powered by the Flutes (Dual Live Reels + Equalizer) ───── */
+    .rs-dual-cinema {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .rs-flute-deck {
+      margin-top: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--vc-line-hi);
+      background: linear-gradient(155deg, rgba(22, 10, 44, 0.88), rgba(11, 3, 22, 0.96));
+      overflow: hidden;
+    }
+    .rs-deck-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--vc-line);
+      background: rgba(14, 5, 28, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .rs-deck-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      padding: clamp(20px, 2.8vw, 32px);
+      align-items: center;
+    }
+    .rs-eq-box {
+      border-radius: 13px;
+      border: 1px solid var(--vc-line);
+      background: #080212;
+      padding: 22px 18px;
+      display: grid;
+      gap: 16px;
+    }
+    .rs-eq-bars {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .rs-ebar {
+      width: 13px;
+      height: var(--h, 52px);
+      border-radius: 4px;
+      transform: skewX(-18deg);
+      background: linear-gradient(180deg, var(--fc1, #4F8BFF), var(--fc2, #21E6D1));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--fc1, #4F8BFF) 38%, transparent);
+      animation: rs-epulse var(--fs, 1.4s) ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.07s);
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes rs-epulse {
+      0%, 100% { transform: skewX(-18deg) scaleY(0.72); opacity: 0.62; }
+      50%      { transform: skewX(-18deg) scaleY(1.16); opacity: 1; }
+    }
+    .rs-eq-log {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--vc-line);
+      background: rgba(24, 10, 42, 0.72);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--vc-ink);
+    }
+
+    /* ── Section 04: ALL 8 LIVING PRIMITIVES (REAL LIVE MP4 GALLERY + INSPECTOR) ── */
+    .rs-inspector {
+      border-radius: 18px;
+      border: 1px solid color-mix(in srgb, var(--rs-state) 45%, var(--vc-line));
+      background: linear-gradient(155deg, rgba(24, 10, 44, 0.92), rgba(11, 3, 22, 0.98));
+      padding: clamp(20px, 2.8vw, 30px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(20px, 3vw, 34px);
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .rs-insp-video-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #F4F8FF;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.46);
+    }
+    .rs-insp-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rs-insp-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--vc-line);
+    }
+    .rs-insp-specs dt {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vc-ink-3);
+      margin-bottom: 4px;
+    }
+    .rs-insp-specs dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--vc-ink);
+    }
+
+    /* 4x2 Living Reel Bento Grid */
+    .rs-prim-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .rs-pcard {
+      text-align: left;
+      padding: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--vc-line);
+      background: rgba(18, 7, 34, 0.86);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .rs-pcard:hover {
+      transform: translateY(-4px);
+      border-color: var(--vc-accent);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    }
+    .rs-pcard.active {
+      border-color: var(--vc-accent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--vc-accent) 42%, transparent), 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .rs-pcard-vid {
+      aspect-ratio: 4 / 3;
+      background: #F4F8FF;
+      overflow: hidden;
+      position: relative;
+    }
+    .rs-pcard-vid video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rs-pcard-body {
+      padding: 13px 14px 15px;
+      border-top: 1px solid var(--vc-line);
+      display: grid;
+      gap: 3px;
+    }
+    .rs-pcard-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vc-accent);
+    }
+    .rs-pcard-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--vc-ink);
+    }
+    .rs-pcard-note { font-size: 12.5px; color: var(--vc-ink-3); }
+
+    /* ── Section 05: Morphing Multi-Device Framer Inspector + Build Craft ──── */
+    .rs-dev-stage {
+      margin-bottom: 28px;
+      padding: clamp(16px, 2.8vw, 30px);
+      border-radius: 20px;
+      border: 1px solid var(--vc-line-hi);
+      background:
+        radial-gradient(540px 260px at 50% 0%, rgba(79, 139, 255, 0.14), transparent 72%),
+        #0A0214;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .rs-bezel {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(79, 139, 255, 0.48);
+      background: #F6F9FF;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
+      transition: max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, border-radius 0.35s ease;
+    }
+    .rs-bezel.tablet { max-width: 580px; border-color: var(--vc-teal); border-radius: 18px; }
+    .rs-bezel.mobile { max-width: 340px; border-color: var(--vc-pink); border-radius: 28px; }
+    .rs-bezel.mobile .cs-dev-dots,
+    .rs-bezel.mobile .cs-dev-url { display: none; }
+    .rs-bezel.mobile .cs-dev-island { display: block; }
+
+    /* Simulated Responsive RazorSense Mini-Page inside the Morphing Bezel */
+    .rs-sim-vp {
+      height: clamp(410px, 56vh, 520px);
+      overflow-y: auto;
+      background: #F7FAFF;
+      color: #0D162C;
+      container-type: inline-size;
+      scrollbar-width: thin;
+      scrollbar-color: #4F8BFF rgba(13, 22, 44, 0.08);
+    }
+    .rs-sim-hero {
+      position: relative;
+      padding: 36px 26px 32px;
+      overflow: hidden;
+      text-align: center;
+      border-bottom: 1px solid rgba(13, 22, 44, 0.08);
+    }
+    .rs-sim-hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .rs-sim-hero-in { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+    .rs-sim-hero h4 {
+      font-family: var(--font-sans);
+      font-size: clamp(22px, 5cqi, 36px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: #09132B;
+    }
+    .rs-sim-hero p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: #364566;
+      line-height: 1.5;
+    }
+    .rs-sim-bento {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @container (max-width: 480px) {
+      .rs-sim-bento { grid-template-columns: 1fr; padding: 14px; }
+    }
+    .rs-sim-tile {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(13, 22, 44, 0.08);
+      box-shadow: 0 8px 24px rgba(13, 22, 44, 0.06);
+    }
+    .rs-sim-tile video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .rs-sim-tile div { padding: 11px 13px; }
+    .rs-sim-tile strong { display: block; font-size: 13.5px; color: #09132B; }
+    .rs-sim-tile span { font-size: 11.5px; color: #546485; }
+
+    .rs-craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .rs-scores {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .rs-scell {
+      padding: 18px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--vc-line);
+      background: rgba(24, 10, 42, 0.74);
+      text-align: center;
+    }
+    .rs-scell strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--vc-accent);
+    }
+    .rs-scell span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--vc-ink-3);
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────────────── */
+    @media (max-width: 1040px) {
+      .rs-hero-grid,
+      .rs-glyph-grid,
+      .rs-dual-cinema,
+      .rs-deck-body,
+      .rs-inspector,
+      .rs-craft-grid { grid-template-columns: 1fr; }
+      .rs-token-grid,
+      .rs-prim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rs-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .rs-mood-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rs-token-grid,
+      .rs-prim-grid { grid-template-columns: 1fr; }
+      .rs-blueprint { grid-template-columns: 1fr; text-align: center; }
+      .rs-blueprint svg { max-width: 120px; margin: 0 auto; }
+      .rs-insp-specs { grid-template-columns: 1fr; }
+      .rs-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body data-project="razorsense">
+  <main>
+    <!-- ── HERO: VICE CHROME DISPLAY + LIVING FLUTED MOTION STUDIO ────────── -->
+    <section class="rs-hero">
+      <div class="cs-wrap rs-hero-grid">
+        <div data-reveal>
+          <div class="cs-kicker">District 06 · Washington Beach · Razorpay Design Language</div>
+          <h1 class="vc-hero-title">
+            <span class="vc-hero-row vc-cobalt">RAZORSENSE.</span>
+            <span class="vc-hero-row vc-teal">A LIVING DESIGN</span>
+            <span class="vc-hero-row vc-cobalt">LANGUAGE.</span>
+          </h1>
+          <p class="cs-lead">
+            Built the production Framer experience for RazorSense — Razorpay's design language for the human and AI era, giving every state a feeling, every interaction a pulse, and every action a reason to feel alive.
+          </p>
+          <div class="cs-meta-line">
+            <strong>Role</strong> Framer Developer · <strong>System</strong> Blade Design System · <strong>States</strong> 4 Emotional Modes · <strong>Motion</strong> 15 Live Reels
+          </div>
+          <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="cs-btn-primary" href="https://razorpay.com/razorsense/" target="_blank" rel="noopener">Visit Live Site ↗</a>
+            <a class="cs-btn-ghost" href="#components">Watch 8 Live Primitives ↓</a>
+          </div>
+        </div>
+
+        <!-- Interactive Try RazorSense Living Motion Studio -->
+        <div class="rs-studio" data-reveal data-delay="90" aria-label="Interactive Try RazorSense Emotional State Engine">
+          <div class="rs-studio-bar">
+            <span>TRY RAZORSENSE · LIVE MOTION SURFACE</span>
+            <strong id="rsStudioMode">CALM · 3.2s BREATHE</strong>
+          </div>
+
+          <div class="rs-stage" id="rsStage">
+            <video class="rs-stage-vid" autoplay muted loop playsinline preload="metadata" poster="/assets/images/razorsense-hero-surface.webp" aria-hidden="true">
+              <source src="/assets/video/razorsense/flutes-bg.mp4" type="video/mp4">
+            </video>
+            <div class="rs-flute-ribs" aria-hidden="true">
+              <span class="rs-rib" style="--i:0"></span><span class="rs-rib" style="--i:1"></span>
+              <span class="rs-rib" style="--i:2"></span><span class="rs-rib" style="--i:3"></span>
+              <span class="rs-rib" style="--i:4"></span><span class="rs-rib" style="--i:5"></span>
+              <span class="rs-rib" style="--i:6"></span><span class="rs-rib" style="--i:7"></span>
+              <span class="rs-rib" style="--i:8"></span><span class="rs-rib" style="--i:9"></span>
+              <span class="rs-rib" style="--i:10"></span><span class="rs-rib" style="--i:11"></span>
+            </div>
+
+            <div class="rs-stage-top">
+              <div class="rs-glyph-lock">
+                <div class="rs-glyph-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M13.8 3L7.2 14.5h4.2L9.4 21l8.4-12.2h-4.5L13.8 3z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="rs-state-name" id="rsStateName">Calm</div>
+                  <div class="rs-state-sub" id="rsStateSub">Assured · Quiet Confidence</div>
+                </div>
+              </div>
+              <div class="rs-spec-readout">
+                <div>SLASH <b>18° VECTOR</b></div>
+                <div>PULSE <b id="rsStatePulse">3.2s EASE</b></div>
+              </div>
+            </div>
+
+            <div class="rs-comp-card">
+              <div class="rs-comp-head">
+                <span id="rsCompKicker">RAZORPAY · LIVE SETTLEMENT</span>
+                <span id="rsCompMetric">99.98% UPTIME</span>
+              </div>
+              <div class="rs-comp-title" id="rsCompTitle">₹1,48,200 scheduled for morning settlement</div>
+              <div class="rs-comp-body" id="rsCompBody">All 142 UPI and card captures verified cleanly. Cobalt flutes hold a calm breathing cadence so merchants stay focused.</div>
+              <div class="rs-comp-track"><i id="rsCompBar" style="width:74%"></i></div>
+            </div>
+          </div>
+
+          <div class="rs-studio-controls">
+            <div class="rs-mood-row" role="tablist" aria-label="Choose emotional state">
+              <button class="rs-mood-btn active" type="button" role="tab" aria-selected="true" data-mood="calm" style="--mc:#4F8BFF"><i aria-hidden="true"></i>Calm</button>
+              <button class="rs-mood-btn" type="button" role="tab" aria-selected="false" data-mood="joyful" style="--mc:#21E6D1"><i aria-hidden="true"></i>Joyful</button>
+              <button class="rs-mood-btn" type="button" role="tab" aria-selected="false" data-mood="caution" style="--mc:#FFD36B"><i aria-hidden="true"></i>Caution</button>
+              <button class="rs-mood-btn" type="button" role="tab" aria-selected="false" data-mood="regret" style="--mc:#FF4D6D"><i aria-hidden="true"></i>Regret</button>
+            </div>
+            <button class="rs-journey-btn" type="button" id="rsPlayJourney">⚡ Play 4-State Payment Choreography</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SHARED MARQUEE RIBBON ──────────────────────────────────────────── -->
+    <div class="cs-marquee" aria-label="RazorSense design language highlights">
+      <div class="cs-marquee-track">
+        <span class="cs-marquee-item">RazorSense<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item">Design Language for the AI Era<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item">Calm · Joyful · Caution · Regret<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item">Born from the Glyph<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item">Powered by the Flutes<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item">8 Living Blade Primitives<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item">15 Motion Reels in Framer<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item" aria-hidden="true">RazorSense<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item" aria-hidden="true">Design Language for the AI Era<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item" aria-hidden="true">Calm · Joyful · Caution · Regret<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item" aria-hidden="true">Born from the Glyph<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item" aria-hidden="true">Powered by the Flutes<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item" aria-hidden="true">8 Living Blade Primitives<span class="cs-marquee-sep">·</span></span>
+        <span class="cs-marquee-item" aria-hidden="true">15 Motion Reels in Framer<span class="cs-marquee-sep">·</span></span>
+      </div>
+    </div>
+
+    <!-- ── 01 · DESIGN PHILOSOPHY — ALIVE AT EVERY TOUCHPOINT ──────────────── -->
+    <section class="cs-sec" id="philosophy">
+      <div class="cs-wrap">
+        <div class="cs-sec-head" data-reveal>
+          <div>
+            <div class="cs-eyebrow">01 · Design Philosophy</div>
+            <h2 class="cs-h2">Alive At Every <span>Touchpoint</span>.</h2>
+          </div>
+          <p class="cs-sub">
+            RazorSense understands that every interaction carries an emotion — so colour, form, shape, and motion move with the user like an intelligent companion. Switch any emotional state below to shift the entire page's live chromatic pulse.
+          </p>
+        </div>
+
+        <div class="rs-manifesto-stage" id="rsManifestoStage" data-reveal>
+          <div class="rs-reel-bar">
+            <span class="cs-dev-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong>razorpay.com/razorsense · Hero Identity Surface</strong>
+            <button class="cs-vp-btn" type="button" id="rsToggleLiveBg">▶ Toggle Live Flutes Motion</button>
+          </div>
+          <div class="rs-manifesto-media" data-zoom data-zoom-cap="RazorSense — Design Language for Humans in the AI Era">
+            <img src="/assets/images/razorsense-hero-surface.webp" alt="RazorSense official launch artwork with fluted prism rays" loading="lazy" referrerpolicy="no-referrer">
+            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+              <source src="/assets/video/razorsense/flutes-bg.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="rs-reel-cap">
+            <strong>Official Launch Surface · Luminous Fluted Identity</strong>
+            <span>Click artwork to inspect fullscreen ↗</span>
+          </div>
+        </div>
+
+        <div class="rs-token-grid" data-reveal>
+          <button class="rs-token-card active" type="button" data-mood-card="calm" style="--mc:#4F8BFF">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="rs-token-swatch" aria-hidden="true"></span>
+              <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--vc-ink-3);">01 / 04</span>
+            </div>
+            <h3>Calm</h3>
+            <p>Steady cobalt clarity for dashboards, scheduled settlements, and daily review — letting complex financial state breathe effortlessly.</p>
+            <div class="rs-token-specs"><span>#4F8BFF</span><span>3.2s Breathe</span></div>
+          </button>
+
+          <button class="rs-token-card" type="button" data-mood-card="joyful" style="--mc:#21E6D1">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="rs-token-swatch" aria-hidden="true"></span>
+              <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--vc-ink-3);">02 / 04</span>
+            </div>
+            <h3>Joyful</h3>
+            <p>Bright mint bloom celebrating instant UPI payouts, milestone revenue, and completed onboarding without visual noise.</p>
+            <div class="rs-token-specs"><span>#21E6D1</span><span>1.6s Spring</span></div>
+          </button>
+
+          <button class="rs-token-card" type="button" data-mood-card="caution" style="--mc:#FFD36B">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="rs-token-swatch" aria-hidden="true"></span>
+              <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--vc-ink-3);">03 / 04</span>
+            </div>
+            <h3>Caution</h3>
+            <p>Warm amber focus when refund spikes, KYC deadlines, or threshold anomalies appear — inviting calm action instead of alarm.</p>
+            <div class="rs-token-specs"><span>#FFD36B</span><span>2.2s Focus</span></div>
+          </button>
+
+          <button class="rs-token-card" type="button" data-mood-card="regret" style="--mc:#FF4D6D">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="rs-token-swatch" aria-hidden="true"></span>
+              <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--vc-ink-3);">04 / 04</span>
+            </div>
+            <h3>Regret</h3>
+            <p>Empathetic coral-rose recovery when issuing bank rails pause — clarifying what stayed safe and queueing automatic retry.</p>
+            <div class="rs-token-specs"><span>#FF4D6D</span><span>4.0s Settle</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 02 · THE CORE — BORN FROM THE GLYPH (LIVE REEL + ANATOMY LAB) ──── -->
+    <section class="cs-sec" id="glyph">
+      <div class="cs-wrap">
+        <div class="cs-sec-head" data-reveal>
+          <div>
+            <div class="cs-eyebrow">02 · The Signature Core</div>
+            <h2 class="cs-h2">Born From The <span>Glyph</span>.</h2>
+          </div>
+          <p class="cs-sub">
+            Every edge, chamfer, and light angle of RazorSense is pulled straight from the iconic Razorpay logo — treating the glyph as the atomic root so every product moment feels unmistakably Razorpay.
+          </p>
+        </div>
+
+        <div class="rs-glyph-grid">
+          <div class="rs-reel-frame" data-reveal>
+            <div class="rs-reel-bar">
+              <span><strong>glyph-construction.mp4</strong> · Real Site Motion Reel</span>
+              <button class="cs-vp-btn" type="button" data-vid-toggle="rsGlyphVid">❚❚ Pause</button>
+            </div>
+            <div class="rs-reel-stage" style="aspect-ratio:16/10;">
+              <video id="rsGlyphVid" autoplay muted loop playsinline preload="metadata" aria-label="Animated Razorpay glyph geometric construction from RazorSense">
+                <source src="/assets/video/razorsense/glyph.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="rs-reel-cap">
+              <strong>Atomic Glyph Construction Animation</strong>
+              <span>18° Iconic Slash Geometry</span>
+            </div>
+          </div>
+
+          <div class="rs-lens-card" data-reveal>
+            <div>
+              <div class="cs-tabs" role="tablist" aria-label="Glyph geometry lenses">
+                <button class="cs-tab active" type="button" role="tab" aria-selected="true" data-lens="0">01 Slash Vector</button>
+                <button class="cs-tab" type="button" role="tab" aria-selected="false" data-lens="1">02 Fluted Grid</button>
+                <button class="cs-tab" type="button" role="tab" aria-selected="false" data-lens="2">03 Blade Tokens</button>
+              </div>
+
+              <div class="rs-blueprint" style="margin-top:18px;">
+                <svg viewBox="0 0 140 140" fill="none" aria-hidden="true">
+                  <line x1="20" y1="122" x2="62" y2="16" stroke="rgba(79,139,255,0.48)" stroke-dasharray="4 4"/>
+                  <line x1="68" y1="122" x2="110" y2="16" stroke="rgba(33,230,209,0.52)" stroke-dasharray="4 4"/>
+                  <line x1="12" y1="110" x2="128" y2="110" stroke="rgba(255,255,255,0.18)"/>
+                  <path id="rsGlyphPath" d="M88 22L36 86h28L52 118l56-68H78L88 22Z" fill="rgba(79,139,255,0.24)" stroke="#4F8BFF" stroke-width="2.2"/>
+                  <circle cx="88" cy="22" r="3.5" fill="#21E6D1"/>
+                  <circle cx="52" cy="118" r="3.5" fill="#21E6D1"/>
+                </svg>
+                <div>
+                  <h3 style="font-family:var(--font-display);font-size:32px;font-weight:900;line-height:0.95;text-transform:uppercase;color:var(--vc-ink);" id="rsLensTitle">18° Iconic Slash Vector</h3>
+                  <p style="margin-top:9px;font-size:14.5px;line-height:1.6;color:var(--vc-ink-2);" id="rsLensDesc">
+                    Instead of inventing decorative flourishes, RazorSense extracts the forward momentum of the Razorpay mark. Every flute rib, skeleton wave, and specular highlight travels along this exact 18° trajectory.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rs-lens-metrics" id="rsLensMetrics">
+              <div><strong class="tnum">18°</strong><span>Signature Slant</span></div>
+              <div><strong class="tnum">1 Core</strong><span>Shared Atomic Root</span></div>
+              <div><strong class="tnum">100%</strong><span>Brand Continuity</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 · THE PULSE — POWERED BY THE FLUTES (DUAL LIVE REELS + DECK) ── -->
+    <section class="cs-sec" id="flutes">
+      <div class="cs-wrap">
+        <div class="cs-sec-head" data-reveal>
+          <div>
+            <div class="cs-eyebrow">03 · The Intelligence Layer</div>
+            <h2 class="cs-h2">Powered By The <span>Flutes</span>.</h2>
+          </div>
+          <p class="cs-sub">
+            If the glyph is the body, the Flutes are the brain — a dynamic, thinking, conversing visual engine that reads context and subtly morphs to guide users through AI-powered payment journeys.
+          </p>
+        </div>
+
+        <div class="rs-dual-cinema" data-reveal>
+          <div class="rs-reel-frame">
+            <div class="rs-reel-bar">
+              <span><strong>the-flutes.mp4</strong> · Living Pulse Engine</span>
+              <button class="cs-vp-btn" type="button" data-vid-toggle="rsFlutesVid">❚❚ Pause</button>
+            </div>
+            <div class="rs-reel-stage" style="aspect-ratio:16/10;">
+              <video id="rsFlutesVid" autoplay muted loop playsinline preload="metadata" aria-label="RazorSense royal blue living flutes kinetic prism animation">
+                <source src="/assets/video/razorsense/flutes.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="rs-reel-cap">
+              <strong>The Flutes · Context-Aware Kinetic Prism</strong>
+              <span>Live Motion Reel</span>
+            </div>
+          </div>
+
+          <div class="rs-reel-frame">
+            <div class="rs-reel-bar">
+              <span><strong>ask-ray.mp4</strong> · Conversational AI</span>
+              <button class="cs-vp-btn" type="button" data-vid-toggle="rsAskRayVid">❚❚ Pause</button>
+            </div>
+            <div class="rs-reel-stage" style="aspect-ratio:16/10;">
+              <video id="rsAskRayVid" autoplay muted loop playsinline preload="metadata" aria-label="Ask Ray conversational AI onboarding live UI animation">
+                <source src="/assets/video/razorsense/ask-ray.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="rs-reel-cap">
+              <strong>Ask Ray · Real-Time Onboarding Flow</strong>
+              <span>Live Motion Reel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-flute-deck" data-reveal>
+          <div class="rs-deck-head">
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--vc-ink-3);">Interactive Flute Frequency Deck</span>
+            <div class="cs-tabs" role="tablist" aria-label="Choose Flute scenario">
+              <button class="cs-tab active" type="button" role="tab" aria-selected="true" data-scen="0">01 Ask Ray Setup</button>
+              <button class="cs-tab" type="button" role="tab" aria-selected="false" data-scen="1">02 +12% Insight</button>
+              <button class="cs-tab" type="button" role="tab" aria-selected="false" data-scen="2">03 Risk Caution</button>
+              <button class="cs-tab" type="button" role="tab" aria-selected="false" data-scen="3">04 Instant Payout</button>
+            </div>
+          </div>
+          <div class="rs-deck-body">
+            <div>
+              <div class="cs-eyebrow" id="rsScenKicker">Scenario 01 · Conversational Thinking</div>
+              <h3 style="font-family:var(--font-display);font-size:clamp(30px,3.8vw,44px);font-weight:900;line-height:0.95;text-transform:uppercase;color:var(--vc-ink);" id="rsScenTitle">
+                Ask Ray: Test Keys &amp; Replit SDK
+              </h3>
+              <p style="margin-top:12px;font-size:15px;line-height:1.65;color:var(--vc-ink-2);" id="rsScenDesc">
+                When a builder asks Ray to integrate Razorpay Checkout, the Flutes accelerate into an intelligent cobalt-mint sweep — visualizing transparent step-by-step orchestration rather than an opaque spinner.
+              </p>
+              <div style="margin-top:15px;padding-top:13px;border-top:1px solid var(--vc-line);font-family:var(--font-mono);font-size:11.5px;color:var(--vc-ink-3);" id="rsScenMeta">
+                Cadence · <strong style="color:var(--vc-ink);font-weight:500;">1.35s Harmonic Sweep · Calm → Thinking</strong>
+              </div>
+            </div>
+            <div class="rs-eq-box">
+              <div class="rs-eq-bars" id="rsEqBars" aria-hidden="true"></div>
+              <div class="rs-eq-log" id="rsEqLog">RAY ENGINE · Initiating Onboarding → Setting up test API keys &amp; Replit integration...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 04 · EVERY DETAIL, DELIBERATE — 8 REAL LIVE BLADE PRIMITIVES ────── -->
+    <section class="cs-sec" id="components">
+      <div class="cs-wrap">
+        <div class="cs-sec-head" data-reveal>
+          <div>
+            <div class="cs-eyebrow">04 · Every Detail, Deliberate</div>
+            <h2 class="cs-h2">8 Living <span>Primitives</span>.</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <p class="cs-sub" style="max-width:44ch;">Every authentic motion component from razorpay.com/razorsense running live — click any primitive to inspect its Blade specs.</p>
+            <a class="cs-btn-ghost" href="https://blade.razorpay.com/" target="_blank" rel="noopener">Explore Blade System ↗</a>
+          </div>
+        </div>
+
+        <!-- Enlarged Focused Primitive Inspector -->
+        <div class="rs-inspector" data-reveal id="rsInspector" aria-live="polite">
+          <div class="rs-insp-video-wrap">
+            <video id="rsInspVid" autoplay muted loop playsinline preload="metadata" aria-label="Selected RazorSense living primitive preview">
+              <source src="/assets/video/razorsense/card.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div>
+            <div class="cs-eyebrow" id="rsInspKicker">Blade Primitive 01 / 08 · Live Motion Reel</div>
+            <h3 style="font-family:var(--font-display);font-size:clamp(34px,4.2vw,50px);font-weight:900;line-height:0.93;text-transform:uppercase;color:var(--vc-ink);" id="rsInspTitle">
+              Card · Revenue Surface
+            </h3>
+            <p style="margin-top:14px;font-size:15.5px;line-height:1.65;color:var(--vc-ink-2);" id="rsInspDesc">
+              Surface containers dynamically reflect live payment trends ("Collected Payment ₹32k ▲ 14% from last week") with fluid fluted highlights and an inline Ray deep-dive action.
+            </p>
+            <dl class="rs-insp-specs">
+              <div><dt>Motion Curve</dt><dd id="rsInspCurve">cubic-bezier(.22,1,.36,1)</dd></div>
+              <div><dt>Primary State</dt><dd id="rsInspState">Calm → Joyful</dd></div>
+              <div><dt>Blade Binding</dt><dd id="rsInspBlade">Card + RayTrigger</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- All 8 Real Looping Primitives in a 4x2 Living Gallery -->
+        <div class="rs-prim-grid" data-reveal role="tablist" aria-label="8 RazorSense Living Primitives">
+          <button class="rs-pcard active" type="button" role="tab" aria-selected="true" data-prim="0">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/card.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>01</span><span>Blade</span></div>
+              <div class="rs-pcard-name">Card</div>
+              <div class="rs-pcard-note">Collected payment &amp; trend lift</div>
+            </div>
+          </button>
+
+          <button class="rs-pcard" type="button" role="tab" aria-selected="false" data-prim="1">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/button.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>02</span><span>Blade</span></div>
+              <div class="rs-pcard-name">Button</div>
+              <div class="rs-pcard-note">Fluted light sheen CTA</div>
+            </div>
+          </button>
+
+          <button class="rs-pcard" type="button" role="tab" aria-selected="false" data-prim="2">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/insights.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>03</span><span>Ray AI</span></div>
+              <div class="rs-pcard-name">Insights</div>
+              <div class="rs-pcard-note">+12% payment growth callout</div>
+            </div>
+          </button>
+
+          <button class="rs-pcard" type="button" role="tab" aria-selected="false" data-prim="3">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/skeleton.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>04</span><span>Motion</span></div>
+              <div class="rs-pcard-name">Skeleton Loader</div>
+              <div class="rs-pcard-note">18° fluted shimmer sweep</div>
+            </div>
+          </button>
+
+          <button class="rs-pcard" type="button" role="tab" aria-selected="false" data-prim="4">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/thinking.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>05</span><span>Ray AI</span></div>
+              <div class="rs-pcard-name">Thinking State</div>
+              <div class="rs-pcard-note">Live step-by-step trace</div>
+            </div>
+          </button>
+
+          <button class="rs-pcard" type="button" role="tab" aria-selected="false" data-prim="5">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/ray-load.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>06</span><span>Ray AI</span></div>
+              <div class="rs-pcard-name">Ray Loading</div>
+              <div class="rs-pcard-note">4-petal mint bloom spark</div>
+            </div>
+          </button>
+
+          <button class="rs-pcard" type="button" role="tab" aria-selected="false" data-prim="6">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/progress.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>07</span><span>Motion</span></div>
+              <div class="rs-pcard-name">Progress Bar</div>
+              <div class="rs-pcard-note">Velocity-aware onboarding bar</div>
+            </div>
+          </button>
+
+          <button class="rs-pcard" type="button" role="tab" aria-selected="false" data-prim="7">
+            <div class="rs-pcard-vid"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/success.mp4" type="video/mp4"></video></div>
+            <div class="rs-pcard-body">
+              <div class="rs-pcard-meta"><span>08</span><span>Joyful</span></div>
+              <div class="rs-pcard-name">Success State</div>
+              <div class="rs-pcard-note">"You're officially in!" delight</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 05 · FRAMER PRODUCTION BUILD + MORPHING DEVICE VIEWPORT + CREDIT ── -->
+    <section class="cs-sec" id="build">
+      <div class="cs-wrap">
+        <div class="cs-sec-head" data-reveal>
+          <div>
+            <div class="cs-eyebrow">05 · Framer Production Craft</div>
+            <h2 class="cs-h2">Watch RazorSense <span>Reflow</span> Live.</h2>
+          </div>
+          <div class="cs-tabs" role="tablist" aria-label="Device breakpoint selector">
+            <button class="cs-tab active" type="button" role="tab" aria-selected="true" data-dev="desktop">Desktop · 1440px</button>
+            <button class="cs-tab" type="button" role="tab" aria-selected="false" data-dev="tablet">Tablet · 768px</button>
+            <button class="cs-tab" type="button" role="tab" aria-selected="false" data-dev="mobile">Mobile · 390px</button>
+          </div>
+        </div>
+
+        <!-- Morphing Multi-Device Viewport Inspector (Inspired by Agentic Payments!) -->
+        <div class="rs-dev-stage" data-reveal>
+          <div class="rs-bezel" id="rsBezel">
+            <div class="cs-dev-chrome">
+              <span class="cs-dev-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="cs-dev-url">razorpay.com/razorsense</span>
+              <span class="cs-dev-island" aria-hidden="true"></span>
+              <span id="rsDevTag">1440px · Live Framer Preview</span>
+            </div>
+            <div class="rs-sim-vp" id="rsSimVp" tabindex="0" aria-label="Responsive RazorSense live layout preview">
+              <div class="rs-sim-hero">
+                <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                  <source src="/assets/video/razorsense/flutes-bg.mp4" type="video/mp4">
+                </video>
+                <div class="rs-sim-hero-in">
+                  <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1D4ED8;margin-bottom:8px;">Razorpay · Design Language</div>
+                  <h4>The new Razorpay design language, built for the future.</h4>
+                  <p>Where every product moment thinks, responds, and feels more alive.</p>
+                </div>
+              </div>
+              <div class="rs-sim-bento">
+                <div class="rs-sim-tile">
+                  <video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/glyph.mp4" type="video/mp4"></video>
+                  <div><strong>Born from the Glyph</strong><span>Atomic slash geometry &amp; optical grid</span></div>
+                </div>
+                <div class="rs-sim-tile">
+                  <video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/flutes.mp4" type="video/mp4"></video>
+                  <div><strong>Powered by the Flutes</strong><span>Dynamic, thinking, conversing pulse</span></div>
+                </div>
+                <div class="rs-sim-tile">
+                  <video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/card.mp4" type="video/mp4"></video>
+                  <div><strong>Living Blade Cards</strong><span>Adaptive revenue &amp; trend states</span></div>
+                </div>
+                <div class="rs-sim-tile">
+                  <video autoplay muted loop playsinline preload="metadata"><source src="/assets/video/razorsense/success.mp4" type="video/mp4"></video>
+                  <div><strong>Joyful Completion</strong><span>Human warmth in every payment moment</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cs-vp-bar">
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--vc-ink-3);" id="rsDevCap">Desktop · 1440px Production Breakpoint · Scroll inside frame to preview responsive reflow</div>
+            <div class="cs-vp-acts">
+              <a class="cs-vp-btn" href="https://razorpay.com/razorsense/" target="_blank" rel="noopener">Open Live Production Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-craft-grid" data-reveal>
+          <article class="cs-card" data-tilt="4">
+            <div class="cs-eyebrow">Framer Craft 01</div>
+            <h3 style="font-family:var(--font-cond);font-size:21px;text-transform:uppercase;margin-bottom:8px;">15 Reels Orchestrated</h3>
+            <p style="font-size:14px;color:var(--vc-ink-2);">Engineered viewport-gated autoplay, compressed streaming loops, and clean poster fallbacks across 15 bespoke MP4 motion reels so scrolling holds a rock-solid 60fps.</p>
+          </article>
+          <article class="cs-card" data-tilt="4">
+            <div class="cs-eyebrow">Framer Craft 02</div>
+            <h3 style="font-family:var(--font-cond);font-size:21px;text-transform:uppercase;margin-bottom:8px;">Emotional Variant System</h3>
+            <p style="font-size:14px;color:var(--vc-ink-2);">Structured the 4 emotional states and 8 Blade component showcases into reusable Framer component variants for fast iteration between brand and product design teams.</p>
+          </article>
+          <article class="cs-card" data-tilt="4">
+            <div class="cs-eyebrow">Framer Craft 03</div>
+            <h3 style="font-family:var(--font-cond);font-size:21px;text-transform:uppercase;margin-bottom:8px;">5-Breakpoint Precision</h3>
+            <p style="font-size:14px;color:var(--vc-ink-2);">Balanced diagonal fluted proportions, editorial type rhythm, and touch-friendly interactive demos from 390px phones up to ultra-wide desktop monitors.</p>
+          </article>
+        </div>
+
+        <div class="rs-scores" data-reveal>
+          <div class="rs-scell"><strong class="tnum" data-count="4">4</strong><span>Emotional States</span></div>
+          <div class="rs-scell"><strong class="tnum" data-count="8">8</strong><span>Living Primitives</span></div>
+          <div class="rs-scell"><strong class="tnum" data-count="15">15</strong><span>Motion Reels</span></div>
+          <div class="rs-scell"><strong class="tnum" data-count="5">5</strong><span>Breakpoints</span></div>
+          <div class="rs-scell"><strong class="tnum">60fps</strong><span>Fluid Motion</span></div>
+          <div class="rs-scell"><strong class="tnum">Blade</strong><span>System Synced</span></div>
+        </div>
+
+        <!-- FULL-RECTANGLE EDITORIAL PORTRAIT OF AKSHAT SINGH -->
+        <aside class="cs-creator" data-reveal data-tilt="3" aria-label="Built by Akshat Singh">
+          <div class="cs-creator-photo" data-zoom data-zoom-cap="Akshat Singh — Framer Developer for RazorSense at Razorpay">
+            <img src="/assets/images/agentic-payments-4.webp" alt="Akshat Singh full portrait" width="662" height="1024" loading="lazy" referrerpolicy="no-referrer">
+          </div>
+          <div class="cs-creator-body">
+            <div class="cs-creator-role">Built By · Framer Production Developer · Razorpay Design Language</div>
+            <div class="cs-creator-name">Akshat Singh</div>
+            <p class="cs-creator-bio">
+              Built Razorpay's RazorSense launch website in Framer — uniting 15 bespoke motion reels, 4 emotional states, glyph-derived geometry, and 8 living Blade primitives into a smooth, responsive showcase for Razorpay's human &amp; AI design era.
+            </p>
+            <div class="cs-creator-meta">
+              <span><b>District</b> Washington Beach</span>
+              <span><b>Platform</b> Framer · Blade System</span>
+              <span><b>Live URL</b> razorpay.com/razorsense</span>
+            </div>
+            <div class="cs-creator-acts">
+              <a class="cs-btn-primary" href="https://razorpay.com/razorsense/" target="_blank" rel="noopener">Visit RazorSense Live ↗</a>
+              <a class="cs-btn-ghost" href="/#projects">All Projects ←</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const fx = () => window.ViceFX || { burst() {}, beep() {} };
+
+      /* 1. Try RazorSense 4-Emotional-State Engine + Auto Choreography Tour */
+      const MOODS = {
+        calm: {
+          name: 'Calm', sub: 'Assured · Quiet Confidence', mode: 'CALM · 3.2s BREATHE', pulse: '3.2s EASE',
+          c1: '#4F8BFF', c2: '#21E6D1', hue: '0deg', speed: '3.2s',
+          kicker: 'RAZORPAY · LIVE SETTLEMENT', metric: '99.98% UPTIME',
+          title: '₹1,48,200 scheduled for morning settlement',
+          body: 'All 142 UPI and card captures verified cleanly. Cobalt flutes hold a calm breathing cadence so merchants stay focused.',
+          pct: '74%'
+        },
+        joyful: {
+          name: 'Joyful', sub: 'Luminous · Instant Milestone', mode: 'JOYFUL · 1.6s BLOOM', pulse: '1.6s SPRING',
+          c1: '#21E6D1', c2: '#6CFFB8', hue: '-48deg', speed: '1.6s',
+          kicker: 'INSTANT PAYOUT · SETTLED', metric: '1.1s LATENCY',
+          title: 'Payment captured · ₹24,990 settled instantly',
+          body: 'Zero friction on UPI Autopay. Flutes accelerate into an upward mint bloom that celebrates momentum effortlessly.',
+          pct: '100%'
+        },
+        caution: {
+          name: 'Caution', sub: 'Attentive · Guided Review', mode: 'CAUTION · 2.2s FOCUS', pulse: '2.2s PULSE',
+          c1: '#FFD36B', c2: '#FF8A2A', hue: '155deg', speed: '2.2s',
+          kicker: 'RAY INSIGHT · REVIEW READY', metric: '2 FLAGGED',
+          title: 'Unusual refund velocity detected on Checkout',
+          body: 'Warm amber cadence draws calm attention to 2 high-value orders awaiting review, surfacing one-click resolution inline.',
+          pct: '52%'
+        },
+        regret: {
+          name: 'Regret', sub: 'Empathetic · Safe Recovery', mode: 'REGRET · 4.0s SETTLE', pulse: '4.0s GENTLE',
+          c1: '#FF4D6D', c2: '#FF8A2A', hue: '125deg', speed: '4.0s',
+          kicker: 'BANK RAIL PAUSED · AUTO-RETRY', metric: '₹0 DEBITED',
+          title: 'Issuing bank timed out — customer funds are safe',
+          body: 'Replaces harsh error banners with reassuring coral warmth and an automatic retry queue so trust stays intact.',
+          pct: '28%'
+        }
+      };
+
+      const root = document.documentElement;
+      const stage = document.getElementById('rsStage');
+      let journeyTimers = [];
+
+      function setMood(key, evt) {
+        const m = MOODS[key];
+        if (!m) return;
+        root.style.setProperty('--rs-state', m.c1);
+        root.style.setProperty('--rs-state-2', m.c2);
+        root.style.setProperty('--rs-hue', m.hue);
+        root.style.setProperty('--rs-flute-speed', m.speed);
+
+        document.getElementById('rsStudioMode').textContent = m.mode;
+        document.getElementById('rsStateName').textContent = m.name;
+        document.getElementById('rsStateSub').textContent = m.sub;
+        document.getElementById('rsStatePulse').textContent = m.pulse;
+        document.getElementById('rsCompKicker').textContent = m.kicker;
+        document.getElementById('rsCompMetric').textContent = m.metric;
+        document.getElementById('rsCompTitle').textContent = m.title;
+        document.getElementById('rsCompBody').textContent = m.body;
+        document.getElementById('rsCompBar').style.width = m.pct;
+
+        document.querySelectorAll('[data-mood]').forEach(b => {
+          const on = b.dataset.mood === key;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        document.querySelectorAll('[data-mood-card]').forEach(c => {
+          c.classList.toggle('active', c.dataset.moodCard === key);
+        });
+
+        if (evt) {
+          fx().beep(key === 'joyful' ? 'success' : 'tick');
+          if (evt.clientX && evt.clientY) fx().burst(evt.clientX, evt.clientY, [m.c1, m.c2, '#FFF5EE']);
+        }
+      }
+
+      document.querySelectorAll('[data-mood]').forEach(b => b.addEventListener('click', e => {
+        journeyTimers.forEach(clearTimeout);
+        setMood(b.dataset.mood, e);
+      }));
+      document.querySelectorAll('[data-mood-card]').forEach(c => c.addEventListener('click', e => {
+        journeyTimers.forEach(clearTimeout);
+        setMood(c.dataset.moodCard, e);
+      }));
+
+      /* 4-State Payment Choreography Auto-Play */
+      document.getElementById('rsPlayJourney').addEventListener('click', e => {
+        journeyTimers.forEach(clearTimeout);
+        journeyTimers = [];
+        const seq = ['calm', 'caution', 'regret', 'joyful'];
+        const btn = e.currentTarget;
+        btn.textContent = 'Running 4-State Choreography...';
+        seq.forEach((mood, idx) => {
+          journeyTimers.push(setTimeout(() => {
+            setMood(mood, idx === seq.length - 1 ? e : null);
+            if (idx < seq.length - 1) fx().beep('tick');
+            if (idx === seq.length - 1) btn.textContent = '⚡ Replay 4-State Choreography';
+          }, idx * 1250));
+        });
+      });
+
+      /* Pointer light refraction inside Hero Studio */
+      stage.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        stage.style.setProperty('--rx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+        stage.style.setProperty('--ry', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+      });
+
+      /* Section 01 Live Flutes Overlay Toggle */
+      const manStage = document.getElementById('rsManifestoStage');
+      const liveBgBtn = document.getElementById('rsToggleLiveBg');
+      liveBgBtn.addEventListener('click', () => {
+        const on = manStage.classList.toggle('live-mode');
+        liveBgBtn.textContent = on ? '◼ Show Static Hero Artwork' : '▶ Toggle Live Flutes Motion';
+        fx().beep('tick');
+      });
+
+      /* Video Pause/Play Utility Buttons */
+      document.querySelectorAll('[data-vid-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = document.getElementById(btn.dataset.vidToggle);
+          if (!v) return;
+          if (v.paused) { v.play(); btn.textContent = '❚❚ Pause'; }
+          else { v.pause(); btn.textContent = '▶ Play'; }
+          fx().beep('tick');
+        });
+      });
+
+      /* 2. Born from the Glyph — 3 Geometry Lenses */
+      const LENSES = [
+        {
+          title: '18° Iconic Slash Vector',
+          desc: 'Instead of inventing decorative flourishes, RazorSense extracts the forward momentum of the Razorpay mark. Every flute rib, skeleton wave, and specular highlight travels along this exact 18° trajectory.',
+          stroke: '#4F8BFF', fill: 'rgba(79,139,255,0.24)',
+          metrics: [['18°', 'Signature Slant'], ['1 Core', 'Shared Atomic Root'], ['100%', 'Brand Continuity']]
+        },
+        {
+          title: 'Fluted Optical Grid',
+          desc: 'Repeating the glyph angle at harmonic intervals builds the Flutes — glass prism ribs that refract ambient emotional hues while giving AI interfaces unmistakable spatial depth.',
+          stroke: '#21E6D1', fill: 'rgba(33,230,209,0.24)',
+          metrics: [['12 Ribs', 'Harmonic Cadence'], ['60fps', 'GPU Transform'], ['4 Hues', 'Prism Spectrum']]
+        },
+        {
+          title: 'Blade Token Inheritance',
+          desc: 'The geometry flows straight into Blade components: directional loading rays, luminous button sheens, and responsive cards share the exact same proportions from mobile to 4K.',
+          stroke: '#FFD36B', fill: 'rgba(255,211,107,0.22)',
+          metrics: [['8 Reels', 'Living Primitives'], ['Blade', 'Design System'], ['5 BPs', 'Fluid Scaling']]
+        }
+      ];
+      document.querySelectorAll('[data-lens]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = LENSES[Number(btn.dataset.lens)];
+          document.querySelectorAll('[data-lens]').forEach(b => {
+            const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on));
+          });
+          document.getElementById('rsLensTitle').textContent = d.title;
+          document.getElementById('rsLensDesc').textContent = d.desc;
+          const p = document.getElementById('rsGlyphPath');
+          p.setAttribute('stroke', d.stroke); p.setAttribute('fill', d.fill);
+          document.getElementById('rsLensMetrics').innerHTML = d.metrics
+            .map(([v, l]) => '<div><strong class="tnum" style="color:' + d.stroke + '">' + v + '</strong><span>' + l + '</span></div>')
+            .join('');
+          fx().beep('tick');
+        });
+      });
+
+      /* 3. Powered by the Flutes — 4 Live Scenarios */
+      const SCENARIOS = [
+        {
+          kicker: 'Scenario 01 · Conversational Thinking',
+          title: 'Ask Ray: Test Keys & Replit SDK',
+          desc: 'When a builder asks Ray to integrate Razorpay Checkout, the Flutes accelerate into an intelligent cobalt-mint sweep — visualizing transparent step-by-step orchestration rather than an opaque spinner.',
+          meta: 'Cadence · <strong style="color:var(--vc-ink);font-weight:500;">1.35s Harmonic Sweep · Calm → Thinking</strong>',
+          log: 'RAY ENGINE · Initiating Onboarding → Setting up test API keys & Replit integration...',
+          c1: '#4F8BFF', c2: '#21E6D1', speed: '1.35s',
+          heights: [32, 58, 86, 52, 94, 72, 44, 88, 66, 92, 54, 76, 46, 36]
+        },
+        {
+          kicker: 'Scenario 02 · Ray Insights',
+          title: 'Payment Volume Up +12% MoM',
+          desc: 'As RazorSense synthesizes merchant revenue telemetry, Flutes organize into ascending harmonic columns spotlighting clear growth signals without chart clutter.',
+          meta: 'Cadence · <strong style="color:var(--vc-ink);font-weight:500;">1.75s Analytical Rise · Insights Active</strong>',
+          log: 'RAY INSIGHTS · Payment has gone up by 12% since last month · Deep dive ready ✓',
+          c1: '#21E6D1', c2: '#4F8BFF', speed: '1.75s',
+          heights: [24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 90, 82, 74, 66]
+        },
+        {
+          kicker: 'Scenario 03 · Guided Caution',
+          title: 'Refund Velocity Guard Active',
+          desc: 'When anomalous refund spikes occur, the Flute waveform tightens into an attentive amber pulse — keeping finance teams calm while flagging exact orders.',
+          meta: 'Cadence · <strong style="color:var(--vc-ink);font-weight:500;">2.1s Focused Beat · Caution State</strong>',
+          log: 'CAUTION GUARD · 2 high-value refunds queued for 1-click verification before release.',
+          c1: '#FFD36B', c2: '#FF8A2A', speed: '2.1s',
+          heights: [40, 78, 42, 82, 46, 86, 46, 82, 42, 78, 42, 72, 44, 60]
+        },
+        {
+          kicker: 'Scenario 04 · Joyful Settlement',
+          title: 'Instant Merchant Payout Cleared',
+          desc: 'The instant funds land in the merchant account, Flutes bloom into a radiant emerald crescendo — turning routine confirmation into tangible delight.',
+          meta: 'Cadence · <strong style="color:var(--vc-ink);font-weight:500;">1.15s Upward Bloom · Joyful State</strong>',
+          log: 'SETTLEMENT COMPLETE · ₹3,12,450 credited via IMPS in 1.1s · "You\'re officially in!" ✓',
+          c1: '#21E6D1', c2: '#6CFFB8', speed: '1.15s',
+          heights: [48, 72, 94, 82, 102, 92, 106, 94, 88, 98, 78, 86, 68, 56]
+        }
+      ];
+      function renderScen(i) {
+        const s = SCENARIOS[i];
+        document.getElementById('rsScenKicker').textContent = s.kicker;
+        document.getElementById('rsScenTitle').textContent = s.title;
+        document.getElementById('rsScenDesc').textContent = s.desc;
+        document.getElementById('rsScenMeta').innerHTML = s.meta;
+        document.getElementById('rsEqLog').textContent = s.log;
+        document.getElementById('rsEqBars').innerHTML = s.heights
+          .map((h, idx) => '<span class="rs-ebar" style="--i:' + idx + ';--h:' + h + 'px;--fc1:' + s.c1 + ';--fc2:' + s.c2 + ';--fs:' + s.speed + '"></span>')
+          .join('');
+      }
+      document.querySelectorAll('[data-scen]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-scen]').forEach(b => {
+            const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on));
+          });
+          renderScen(Number(btn.dataset.scen));
+          fx().beep('tick');
+        });
+      });
+      renderScen(0);
+
+      /* 4. 8 Real Living Primitives Inspector */
+      const PRIMS = [
+        {
+          kicker: 'Blade Primitive 01 / 08 · Live Motion Reel',
+          title: 'Card · Revenue Surface',
+          desc: 'Surface containers dynamically reflect live payment trends ("Collected Payment ₹32k ▲ 14% from last week") with fluid fluted highlights and an inline Ray deep-dive action.',
+          src: '/assets/video/razorsense/card.mp4',
+          curve: 'cubic-bezier(.22,1,.36,1)', state: 'Calm → Joyful', blade: 'Card + RayTrigger'
+        },
+        {
+          kicker: 'Blade Primitive 02 / 08 · Live Motion Reel',
+          title: 'Button · Fluted Action CTA',
+          desc: 'Primary actions like "Create invoice" channel directional light along the 18° glyph slash — delivering tactile visual response the instant intent is expressed.',
+          src: '/assets/video/razorsense/button.mp4',
+          curve: 'spring(320, 26)', state: 'Calm · Interactive', blade: 'Button · Primary'
+        },
+        {
+          kicker: 'Blade Primitive 03 / 08 · Live Motion Reel',
+          title: 'Insights · Ray Synthesis',
+          desc: 'Translates raw payment telemetry into crisp editorial statements ("Payment has gone up by 12% since the last month") paired with luminous mint warmth.',
+          src: '/assets/video/razorsense/insights.mp4',
+          curve: 'cubic-bezier(.16,1,.3,1)', state: 'Joyful · Growth', blade: 'RayInsightCard'
+        },
+        {
+          kicker: 'Blade Primitive 04 / 08 · Live Motion Reel',
+          title: 'Skeleton Loader · 18° Sweep',
+          desc: 'Waiting states stay on-brand: shimmer luminance glides along Razorpay\'s exact 18° glyph trajectory instead of generic grey pulsing rectangles.',
+          src: '/assets/video/razorsense/skeleton.mp4',
+          curve: 'linear · 1.8s loop', state: 'Calm · Loading', blade: 'Skeleton · Fluted'
+        },
+        {
+          kicker: 'Blade Primitive 05 / 08 · Live Motion Reel',
+          title: 'Thinking State · Live AI Trace',
+          desc: 'Replaces black-box AI waits with transparent step progression ("Setting up test API keys · Generating your Replit integration"), building instant developer confidence.',
+          src: '/assets/video/razorsense/thinking.mp4',
+          curve: 'ease-out · staggered', state: 'Thinking · Active', blade: 'RayThinkingTrace'
+        },
+        {
+          kicker: 'Blade Primitive 06 / 08 · Live Motion Reel',
+          title: 'Ray Loading · 4-Petal Bloom',
+          desc: 'Razorpay\'s signature 4-petal mint spark breathes over soft diagonal flutes — signaling active conversational intelligence with feather-light elegance.',
+          src: '/assets/video/razorsense/ray-load.mp4',
+          curve: 'cubic-bezier(.4,0,.2,1)', state: 'Ray Active', blade: 'RaySpinner'
+        },
+        {
+          kicker: 'Blade Primitive 07 / 08 · Live Motion Reel',
+          title: 'Progress Bar · Onboarding Flow',
+          desc: 'Fluid cobalt flute ribbons travel inside progress tracks ("Onboarding · Get set up quickly") to communicate forward velocity instead of rigid mechanical steps.',
+          src: '/assets/video/razorsense/progress.mp4',
+          curve: 'cubic-bezier(.22,1,.36,1)', state: 'Calm · Velocity', blade: 'ProgressBar'
+        },
+        {
+          kicker: 'Blade Primitive 08 / 08 · Live Motion Reel',
+          title: 'Success State · Joyful Closure',
+          desc: 'Celebrates account activation and settled payments ("You\'re officially in!") with crisp emerald clarity, reassuring copy, and an inviting next CTA.',
+          src: '/assets/video/razorsense/success.mp4',
+          curve: 'spring(260, 20)', state: 'Joyful · Complete', blade: 'SuccessFeedback'
+        }
+      ];
+
+      const inspVid = document.getElementById('rsInspVid');
+      document.querySelectorAll('[data-prim]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const p = PRIMS[Number(btn.dataset.prim)];
+          document.querySelectorAll('[data-prim]').forEach(b => {
+            const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on));
+          });
+          document.getElementById('rsInspKicker').textContent = p.kicker;
+          document.getElementById('rsInspTitle').textContent = p.title;
+          document.getElementById('rsInspDesc').textContent = p.desc;
+          document.getElementById('rsInspCurve').textContent = p.curve;
+          document.getElementById('rsInspState').textContent = p.state;
+          document.getElementById('rsInspBlade').textContent = p.blade;
+          inspVid.src = p.src;
+          inspVid.play().catch(() => {});
+          fx().beep('tick');
+          if (e.clientX && e.clientY) fx().burst(e.clientX, e.clientY, ['#4F8BFF', '#21E6D1', '#FFF5EE']);
+        });
+      });
+
+      /* 5. Morphing Multi-Device Viewport Inspector */
+      const bezel = document.getElementById('rsBezel');
+      const devTag = document.getElementById('rsDevTag');
+      const devCap = document.getElementById('rsDevCap');
+      const DEVS = {
+        desktop: { cls: '', tag: '1440px · Live Framer Preview', cap: 'Desktop · 1440px Production Breakpoint · Scroll inside frame to preview responsive reflow' },
+        tablet:  { cls: 'tablet', tag: '768px · Tablet Breakpoint', cap: 'Tablet · 768px Breakpoint · Balanced 2-column Bento and fluid Flutes hero scaling' },
+        mobile:  { cls: 'mobile', tag: '390px · Mobile Viewport', cap: 'Mobile · 390px Breakpoint · Single-column touch choreography with 60fps compressed reels' }
+      };
+      document.querySelectorAll('[data-dev]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = DEVS[btn.dataset.dev];
+          document.querySelectorAll('[data-dev]').forEach(b => {
+            const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on));
+          });
+          bezel.className = 'rs-bezel' + (d.cls ? ' ' + d.cls : '');
+          devTag.textContent = d.tag;
+          devCap.textContent = d.cap;
+          fx().beep('tick');
+        });
+      });
+    })();
+  </script>
+  <script src="/assets/vice-district.js?v=14"></script>
+  <script src="/assets/vice-game.js?v=58"></script>
+</body>
+</html>

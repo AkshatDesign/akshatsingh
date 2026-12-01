@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Portfolio Archives — Akshat Singh</title>
+  <meta name="description" content="Portfolio Archives of Akshat Singh — Current 2026 Vice City Edition, Portfolio '24–25, Design Portfolio '23, and Design Portfolio '22. Getting better, one step at a time.">
+  <meta name="theme-color" content="#12051F">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio Archives — Akshat Singh">
+  <meta property="og:description" content="Explore every chapter of Akshat Singh's design portfolio — 2026, 2024–25, 2023, and 2022.">
+  <meta property="og:image" content="/assets/images/archive-2024-25.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/vice-theme.css?v=12">
+  <link rel="stylesheet" href="/assets/vice-game.css?v=32">
+  <style>
+    /* =====================================================================
+       PORTFOLIO ARCHIVES — STICKY STACKING CARD DECK (2026 → 2022)
+       Faithful to Akshat's signature Framer sticky-stack archive aesthetic,
+       crafted seamlessly inside the 2026 Vice City visual language.
+       ===================================================================== */
+    .ar-head {
+      padding: clamp(56px, 9vh, 96px) 0 clamp(32px, 5vh, 52px);
+      text-align: center;
+    }
+    .ar-head-in {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ar-lead {
+      margin-top: 18px;
+      max-width: 54ch;
+      font-size: clamp(16px, 1.35vw, 18.5px);
+      line-height: 1.65;
+      color: var(--vc-ink-2);
+      text-wrap: balance;
+    }
+    .ar-jump {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--vc-line-hi);
+      background: rgba(18, 5, 31, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .ar-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-family: var(--font-cond);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--vc-ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease;
+    }
+    .ar-jump-btn em {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.65;
+      font-variant-numeric: tabular-nums;
+    }
+    .ar-jump-btn:hover {
+      color: var(--vc-ink);
+      background: rgba(255, 245, 238, 0.08);
+    }
+    .ar-jump-btn.active {
+      background: linear-gradient(135deg, var(--vc-pink), var(--vc-orange));
+      color: #FFF5EE;
+      box-shadow: 0 6px 18px rgba(255, 46, 136, 0.34);
+    }
+    .ar-jump-btn.active em {
+      opacity: 0.95;
+    }
+
+    /* Sticky Stacking Scroll Lane */
+    .ar-deck-sec {
+      padding: clamp(16px, 3vh, 36px) 0 clamp(72px, 11vh, 132px);
+    }
+    .ar-lane {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: clamp(20px, 3.5vw, 44px) clamp(16px, 3.5vw, 40px);
+      border-left: 1px solid rgba(255, 46, 136, 0.22);
+      border-right: 1px solid rgba(255, 46, 136, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 7vh, 76px);
+    }
+
+    /* Anchor targets so clicking a year jumps to the exact scroll slot */
+    .ar-slot {
+      position: sticky;
+      top: calc(var(--vc-nav-h) + var(--stack-offset, 24px));
+      scroll-margin-top: calc(var(--vc-nav-h) + 20px);
+      transform-origin: center top;
+      will-change: transform, opacity;
+      transition: filter 0.22s ease;
+    }
+
+    /* Individual Edition Card */
+    .ar-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--card-bg);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(20px, 3vw, 36px);
+      align-items: center;
+      min-height: clamp(390px, 48vh, 450px);
+      padding: clamp(24px, 3.2vw, 40px);
+      isolation: isolate;
+    }
+    /* Subtle architectural dot grid texture inside each card */
+    .ar-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.45;
+      mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.15));
+      -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.15));
+    }
+    /* Interactive pointer spotlight overlay */
+    .ar-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 62%);
+    }
+    .ar-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Curated Era Palettes (echoing the exact old archive hues + 2026 Vice City) */
+    .ar-card--2026 {
+      --card-bg:
+        radial-gradient(520px 320px at 88% 14%, rgba(255, 211, 107, 0.22), transparent 68%),
+        linear-gradient(135deg, #240840 0%, #6D145C 52%, #B82563 100%);
+      --card-accent: #21E6D1;
+    }
+    .ar-card--2024 {
+      --card-bg:
+        radial-gradient(520px 320px at 88% 14%, rgba(241, 179, 165, 0.30), transparent 68%),
+        linear-gradient(135deg, #3A1008 0%, #8A2611 52%, #CF3F1F 100%);
+      --card-accent: #FFD36B;
+    }
+    .ar-card--2023 {
+      --card-bg:
+        radial-gradient(520px 320px at 88% 14%, rgba(114, 164, 255, 0.26), transparent 68%),
+        linear-gradient(135deg, #04133D 0%, #0335B1 58%, #1A52DB 100%);
+      --card-accent: #9EC5FF;
+    }
+    .ar-card--2022 {
+      --card-bg:
+        radial-gradient(520px 320px at 88% 14%, rgba(82, 230, 176, 0.22), transparent 68%),
+        linear-gradient(135deg, #051B14 0%, #0C4130 58%, #15664C 100%);
+      --card-accent: #7CF2C6;
+    }
+
+    .ar-card-copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .ar-card-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--vc-teal));
+      font-variant-numeric: tabular-nums;
+    }
+    .ar-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4.8vw, 4.1rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.005em;
+      color: #FFF5EE;
+      text-wrap: balance;
+    }
+    .ar-card-sub {
+      font-family: var(--font-cond);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 245, 238, 0.92);
+    }
+    .ar-card-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(255, 245, 238, 0.80);
+      max-width: 38ch;
+    }
+    .ar-card-acts {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ar-visit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: #FFF5EE;
+      color: #12051F;
+      font-family: var(--font-cond);
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ar-visit-btn:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+    }
+    .ar-sec-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(12, 3, 22, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFF5EE;
+      font-family: var(--font-cond);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .ar-sec-btn:hover {
+      border-color: #FFF5EE;
+      background: rgba(12, 3, 22, 0.56);
+      transform: translateY(-2px);
+    }
+
+    /* Visual Mockup Window on Right Half of Card */
+    .ar-card-media {
+      position: relative;
+      z-index: 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: #0B0315;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+    }
+    .ar-card-media[data-zoom] {
+      cursor: zoom-in;
+    }
+    .ar-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ar-card:hover .ar-card-media img {
+      transform: scale(1.04);
+    }
+    .ar-zoom-cap {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(10, 2, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(255, 245, 238, 0.88);
+      pointer-events: none;
+    }
+
+    /* Authentic Studio Preview of the 2026 Vice City Website */
+    .ar-v26-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #0E041A;
+    }
+    .ar-v26-chrome {
+      height: 28px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #140624;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+    .ar-v26-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .ar-v26-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: block;
+    }
+    .ar-v26-dots i:nth-child(1) { background: #FF2E88; }
+    .ar-v26-dots i:nth-child(2) { background: #FFD36B; }
+    .ar-v26-dots i:nth-child(3) { background: #21E6D1; }
+    .ar-v26-url {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 245, 238, 0.56);
+      letter-spacing: 0.06em;
+    }
+    .ar-v26-canvas {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+      gap: 12px;
+      padding: 18px 20px;
+      background: linear-gradient(180deg, #14052B 0%, #3A0F5E 36%, #B3236F 66%, #FF6A3D 86%, #FFB35A 100%);
+    }
+    .ar-v26-sun {
+      position: absolute;
+      left: 50%;
+      bottom: 12%;
+      width: 52%;
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #FFE27A 0%, #FF9A3C 48%, #FF2E88 100%);
+      box-shadow: 0 0 60px rgba(255, 90, 100, 0.55);
+      pointer-events: none;
+    }
+    .ar-v26-sun::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-linear-gradient(180deg, transparent 0 calc(14% - 2px), #B3236F calc(14% - 2px) 14%);
+      -webkit-mask: linear-gradient(180deg, transparent 42%, #000 100%);
+      mask: linear-gradient(180deg, transparent 42%, #000 100%);
+    }
+    .ar-v26-skyline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      pointer-events: none;
+    }
+    .ar-v26-skyline svg {
+      width: 100%;
+      height: 100%;
+    }
+    .ar-v26-txt {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ar-v26-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #21E6D1;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+    .ar-v26-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 0.84;
+      text-transform: uppercase;
+      transform: skewX(-9deg);
+      transform-origin: left bottom;
+    }
+    .ar-v26-title span {
+      display: block;
+    }
+    .ar-v26-title .t1 {
+      background: linear-gradient(180deg, #fff 8%, #FFC2E0 40%, #FF2E88 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(2px 3px 0 #0E8F86);
+    }
+    .ar-v26-title .t2 {
+      background: linear-gradient(180deg, #fff 8%, #BFFFF6 40%, #21E6D1 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(2px 3px 0 #A3125E);
+    }
+    .ar-v26-roles {
+      font-family: var(--font-cond);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFF5EE;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+    .ar-v26-pass {
+      position: relative;
+      z-index: 2;
+      justify-self: end;
+      width: min(150px, 100%);
+      padding: 6px;
+      border-radius: 10px;
+      background: linear-gradient(155deg, #2A0B45, #12051F 65%, #3A0F5E);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+      transform: rotate(2.5deg);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ar-card--2026:hover .ar-v26-pass {
+      transform: rotate(0deg) translateY(-4px);
+    }
+    .ar-v26-pass-h {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-cond);
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vc-gold);
+      margin-bottom: 5px;
+    }
+    .ar-v26-pass-img {
+      aspect-ratio: 4 / 4.4;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #1A0630;
+    }
+    .ar-v26-pass-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+
+    /* Closing Manifesto ("Getting better, one step at a time.") */
+    .ar-manifesto {
+      padding: clamp(64px, 10vh, 120px) 0 clamp(72px, 11vh, 120px);
+      border-top: 1px solid var(--vc-line);
+      text-align: center;
+    }
+    .ar-manifesto-in {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ar-manifesto-h {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7.6vw, 6.2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.9;
+      color: var(--vc-ink);
+      text-wrap: balance;
+    }
+    .ar-manifesto-h span {
+      background: linear-gradient(100deg, var(--vc-pink), var(--vc-orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .ar-manifesto-sub {
+      margin-top: 18px;
+      max-width: 52ch;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--vc-ink-2);
+    }
+    .ar-socials {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .ar-lane {
+        border-left: 0;
+        border-right: 0;
+        gap: 28px;
+        padding: 12px clamp(16px, 4vw, 28px);
+      }
+      .ar-slot {
+        position: relative;
+        top: auto;
+        transform: none !important;
+        filter: none !important;
+      }
+      .ar-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+      .ar-card-media {
+        order: -1;
+      }
+    }
+    @media (max-width: 520px) {
+      .ar-jump {
+        width: 100%;
+      }
+      .ar-jump-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+      .ar-v26-pass {
+        width: 112px;
+      }
+    }
+  </style>
+</head>
+<body data-project="archive">
+
+  <main>
+    <!-- CENTERED EDITORIAL HERO -->
+    <section class="ar-head" id="top">
+      <div class="ar-head-in">
+        <p class="cs-kicker">Portfolio Time Capsule · 2026 to 2022</p>
+        <h1 class="vc-hero-title vc-center">
+          <span class="vc-hero-row vc-pink">Portfolio</span>
+          <span class="vc-hero-row vc-teal">Archives</span>
+        </h1>
+        <p class="ar-lead">
+          Four years of shipping, breaking, and rebuilding my corner of the web — scroll through the stacked deck from today’s 2026 Vice City build back to where it all started in 2022.
+        </p>
+
+        <nav class="ar-jump" aria-label="Jump to portfolio edition">
+          <a class="ar-jump-btn active" href="#ed-2026" data-jump="ed-2026"><em>01</em><span>2026 Current</span></a>
+          <a class="ar-jump-btn" href="#ed-2024" data-jump="ed-2024"><em>02</em><span>'24–25</span></a>
+          <a class="ar-jump-btn" href="#ed-2023" data-jump="ed-2023"><em>03</em><span>'23</span></a>
+          <a class="ar-jump-btn" href="#ed-2022" data-jump="ed-2022"><em>04</em><span>'22</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- STICKY STACKING CARD DECK -->
+    <section class="ar-deck-sec" id="deck" aria-label="Archived portfolio editions">
+      <div class="ar-lane">
+
+        <!-- CARD 01: CURRENT · PORTFOLIO '26 (VICE CITY EDITION) -->
+        <div class="ar-slot" id="ed-2026" style="--stack-offset: 24px">
+          <article class="ar-card ar-card--2026">
+            <div class="ar-card-copy">
+              <div class="ar-card-kicker">
+                <span>01</span>
+                <span aria-hidden="true">·</span>
+                <span>Current</span>
+                <span aria-hidden="true">·</span>
+                <span>2026</span>
+              </div>
+              <h2 class="ar-card-title">Portfolio '26</h2>
+              <p class="ar-card-sub">Vice City Edition — Active Site</p>
+              <p class="ar-card-desc">
+                Built to feel like a living place: interactive Miami sunset hero, holographic Resident Pass, live Web Audio FM car radio, 5 Razorpay &amp; mobile UX district case studies, and a playable 3D Vice Drive.
+              </p>
+              <div class="ar-card-acts">
+                <a class="ar-visit-btn" href="/">Explore Home →</a>
+                <button class="ar-sec-btn" type="button" data-open-game>Play Vice Drive</button>
+              </div>
+            </div>
+
+            <div class="ar-card-media" aria-label="Preview of the 2026 Vice City Portfolio">
+              <div class="ar-v26-frame">
+                <div class="ar-v26-chrome" aria-hidden="true">
+                  <span class="ar-v26-dots"><i></i><i></i><i></i></span>
+                  <span class="ar-v26-url">akshat · vice city 2026</span>
+                  <span style="width:28px"></span>
+                </div>
+                <div class="ar-v26-canvas">
+                  <div class="ar-v26-sun" aria-hidden="true"></div>
+                  <div class="ar-v26-skyline" aria-hidden="true">
+                    <svg viewBox="0 0 600 140" preserveAspectRatio="none">
+                      <path fill="#1D0633" d="M0 140V92l28-6V68h22v24l24-5V54h26v38l22-4V74h20v18l30-8V40h22v52l26-5V66h24v28l28 4V52h22v46l24-6V74h28v24l24-8V34h26v64l30-4V72h22v26l28 3V60h24v40l26-6V68h26v34l28-4H600V140z"/>
+                    </svg>
+                  </div>
+                  <div class="ar-v26-txt">
+                    <span class="ar-v26-badge">Portfolio 2026 · Active</span>
+                    <div class="ar-v26-title">
+                      <span class="t1">Akshat</span>
+                      <span class="t2">Singh</span>
+                    </div>
+                    <span class="ar-v26-roles">Design Engineer · Product Designer</span>
+                  </div>
+                  <div class="ar-v26-pass">
+                    <div class="ar-v26-pass-h"><span>Vice Club</span><span>Pass</span></div>
+                    <div class="ar-v26-pass-img">
+                      <img src="/hero.jpg" alt="Akshat Singh 2026 Vice City Resident Pass portrait" referrerpolicy="no-referrer">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 02: PORTFOLIO '24-25 -->
+        <div class="ar-slot" id="ed-2024" style="--stack-offset: 46px">
+          <article class="ar-card ar-card--2024">
+            <div class="ar-card-copy">
+              <div class="ar-card-kicker">
+                <span>02</span>
+                <span aria-hidden="true">·</span>
+                <span>2024–25</span>
+                <span aria-hidden="true">·</span>
+                <span>Awwwards Nominee '24</span>
+              </div>
+              <h2 class="ar-card-title">Portfolio '24–25</h2>
+              <p class="ar-card-sub">Best of All Time!</p>
+              <p class="ar-card-desc">
+                The breakout Framer portfolio from my Top 1% Creator era — dark editorial canvas, vivid orange 3D character visuals, custom interactive grids, and “Inconsistency is Creativity.”
+              </p>
+              <div class="ar-card-acts">
+                <a class="ar-visit-btn" href="https://akshatuxui.framer.website" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+                <button class="ar-sec-btn" type="button" data-zoom-src="/assets/images/archive-2024-25.webp" data-zoom-cap="Portfolio '24–25 — Best of All Time!">Zoom Preview</button>
+              </div>
+            </div>
+
+            <div class="ar-card-media" data-zoom data-zoom-cap="Portfolio '24–25 — Best of All Time!">
+              <img src="/assets/images/archive-2024-25.webp" alt="Akshat Singh Portfolio 2024–25 studio preview featuring orange 3D characters on a dark canvas" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="ar-zoom-cap">Click to enlarge</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 03: DESIGN PORTFOLIO '23 -->
+        <div class="ar-slot" id="ed-2023" style="--stack-offset: 68px">
+          <article class="ar-card ar-card--2023">
+            <div class="ar-card-copy">
+              <div class="ar-card-kicker">
+                <span>03</span>
+                <span aria-hidden="true">·</span>
+                <span>2023</span>
+                <span aria-hidden="true">·</span>
+                <span>Framer</span>
+              </div>
+              <h2 class="ar-card-title">Design Portfolio '23</h2>
+              <p class="ar-card-sub">Archive of Design Portfolio 2023</p>
+              <p class="ar-card-desc">
+                Stark monochrome Swiss typography paired with subtle architectural grids, light &amp; dark mode switching, and sharp UX/UI storytelling — “Design the Delight.”
+              </p>
+              <div class="ar-card-acts">
+                <a class="ar-visit-btn" href="https://akshatdesign2023.framer.website" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+                <button class="ar-sec-btn" type="button" data-zoom-src="/assets/images/archive-2023.webp" data-zoom-cap="Design Portfolio '23 — Archive of Design Portfolio 2023">Zoom Preview</button>
+              </div>
+            </div>
+
+            <div class="ar-card-media" data-zoom data-zoom-cap="Design Portfolio '23 — Archive of Design Portfolio 2023">
+              <img src="/assets/images/archive-2023.webp" alt="Akshat Singh Design Portfolio 2023 monochrome laptop preview reading UX/UI Designer — Design the Delight" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="ar-zoom-cap">Click to enlarge</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 04: DESIGN PORTFOLIO '22 -->
+        <div class="ar-slot" id="ed-2022" style="--stack-offset: 90px">
+          <article class="ar-card ar-card--2022">
+            <div class="ar-card-copy">
+              <div class="ar-card-kicker">
+                <span>04</span>
+                <span aria-hidden="true">·</span>
+                <span>2022</span>
+                <span aria-hidden="true">·</span>
+                <span>Framer</span>
+              </div>
+              <h2 class="ar-card-title">Design Portfolio '22</h2>
+              <p class="ar-card-sub">Archive of Design Portfolio 2022</p>
+              <p class="ar-card-desc">
+                Where the online portfolio journey began — bright editorial whitespace, punchy electric green highlights, custom illustration, and a direct problem-solving voice.
+              </p>
+              <div class="ar-card-acts">
+                <a class="ar-visit-btn" href="https://akshatdesign2022.framer.website" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+                <button class="ar-sec-btn" type="button" data-zoom-src="/assets/images/archive-2022.webp" data-zoom-cap="Design Portfolio '22 — Archive of Design Portfolio 2022">Zoom Preview</button>
+              </div>
+            </div>
+
+            <div class="ar-card-media" data-zoom data-zoom-cap="Design Portfolio '22 — Archive of Design Portfolio 2022">
+              <img src="/assets/images/archive-2022.webp" alt="Akshat Singh Design Portfolio 2022 green and white laptop preview reading Designer and a problem solver" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="ar-zoom-cap">Click to enlarge</span>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CLOSING MANIFESTO -->
+    <section class="ar-manifesto" id="manifesto">
+      <div class="ar-manifesto-in" data-reveal>
+        <p class="cs-eyebrow">Archive Note</p>
+        <h2 class="ar-manifesto-h">Getting better, <span>one step at a time.</span></h2>
+        <p class="ar-manifesto-sub">
+          Every past edition stays online as an honest time capsule of how taste, engineering, and craft compound with every rebuild.
+        </p>
+        <div class="ar-socials">
+          <a class="cs-btn-ghost" href="https://www.linkedin.com/in/akshatdesign/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="cs-btn-ghost" href="https://x.com/Akshat_Design" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a>
+          <a class="cs-btn-ghost" href="https://www.behance.net/akshatsingh20" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+          <a class="cs-btn-ghost" href="https://dribbble.com/Akshat_Design" target="_blank" rel="noopener noreferrer">Dribbble ↗</a>
+          <button class="cs-btn-primary" type="button" id="arCopyEmail">Copy Email</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/vice-district.js?v=14"></script>
+  <script src="/assets/vice-game.js?v=58"></script>
+  <script>
+    (function () {
+      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lane = document.querySelector('.ar-lane');
+      const slots = Array.from(document.querySelectorAll('.ar-slot'));
+      const cards = Array.from(document.querySelectorAll('.ar-card'));
+      const jumpBtns = Array.from(document.querySelectorAll('[data-jump]'));
+
+      // Compute each sticky slot's true unstuck document Y so anchor jumps always work up & down
+      function getSlotNaturalTop(index) {
+        if (!lane || !slots[index]) return 0;
+        const laneStyle = getComputedStyle(lane);
+        const padTop = parseFloat(laneStyle.paddingTop) || 0;
+        const gap = parseFloat(laneStyle.rowGap || laneStyle.gap) || 0;
+        let y = lane.getBoundingClientRect().top + scrollY + padTop;
+        for (let i = 0; i < index; i++) {
+          y += slots[i].offsetHeight + gap;
+        }
+        return y;
+      }
+
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#ed-"]');
+        if (!a) return;
+        const id = a.getAttribute('href').slice(1);
+        const index = slots.findIndex(s => s.id === id);
+        if (index < 0) return;
+        e.preventDefault();
+        const offset = 88 + index * 16;
+        const targetY = Math.max(0, getSlotNaturalTop(index) - offset);
+        window.scrollTo({ top: targetY, behavior: RM ? 'auto' : 'smooth' });
+      });
+
+      // Interactive pointer spotlight on cards
+      if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        cards.forEach(card => {
+          card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+          });
+        });
+      }
+
+      // Smooth scroll-linked stacking depth recession + active jump highlight
+      let ticking = false;
+      function updateStack() {
+        ticking = false;
+        const desktop = innerWidth > 860 && !RM;
+        let activeId = slots[0] ? slots[0].id : '';
+        const probe = scrollY + 210;
+
+        slots.forEach((slot, i) => {
+          if (probe >= getSlotNaturalTop(i)) activeId = slot.id;
+
+          if (!desktop) {
+            slot.style.transform = '';
+            slot.style.filter = '';
+            return;
+          }
+
+          const next = slots[i + 1];
+          if (!next) {
+            slot.style.transform = '';
+            slot.style.filter = '';
+            return;
+          }
+          const nextRect = next.getBoundingClientRect();
+          const overlapStart = innerHeight * 0.78;
+          const overlapEnd = 140;
+          const p = Math.max(0, Math.min(1, (overlapStart - nextRect.top) / (overlapStart - overlapEnd)));
+          const scale = 1 - p * 0.048;
+          const dim = 1 - p * 0.24;
+          slot.style.transform = `scale(${scale.toFixed(4)})`;
+          slot.style.filter = `brightness(${dim.toFixed(3)})`;
+        });
+
+        jumpBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.jump === activeId);
+        });
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateStack);
+        }
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      updateStack();
+
+      // Copy Email with ViceFX confirmation
+      const copyBtn = document.getElementById('arCopyEmail');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard) navigator.clipboard.writeText('akshat018singh@gmail.com').catch(() => {});
+          copyBtn.textContent = 'Copied ✓';
+          if (window.ViceFX) {
+            window.ViceFX.beep('success');
+            const r = copyBtn.getBoundingClientRect();
+            window.ViceFX.burst(r.left + r.width * 0.5, r.top + r.height * 0.5);
+          }
+          setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

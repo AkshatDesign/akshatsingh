@@ -85,7 +85,7 @@ const resolveBillboardUrl = (file) => {
   }
 };
 
-export const BILLBOARD_IMAGE_URLS = [
+const BILLBOARD_FILES = [
   '01_deadbull_4d55fd8f.webp',
   '02_rotflix_watching_008214ce.webp',
   '03_rotflix_binge_1539a056.webp',
@@ -120,7 +120,9 @@ export const BILLBOARD_IMAGE_URLS = [
   '46_valraise_the_movie_deedf71e.webp',
   '49_lumiere_seoul_dewy_glow_ab82ce0d.webp',
   '56_rouge_obsession_seoul_876a903c.webp'
-].map(resolveBillboardUrl);
+];
+
+export const BILLBOARD_IMAGE_URLS = BILLBOARD_FILES.map(resolveBillboardUrl);
 
 let _cachedBillboardMats = null;
 let _sharedBbSteelMat = null;
@@ -128,34 +130,100 @@ let _sharedBbDarkMat = null;
 let _sharedBbConcreteMat = null;
 let _sharedBbLampMat = null;
 
+function loadBillboardTextureWithFallback(file, maxAniso, mat, stats) {
+  const tex = new THREE.Texture();
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(8, Math.max(1, maxAniso));
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+
+  const candidates = Array.from(new Set([
+    resolveBillboardUrl(file),
+    `/assets/aistudio/${file}`,
+    `/public/assets/aistudio/${file}`
+  ]));
+
+  const applyImage = (img, revokeUrl) => {
+    tex.image = img;
+    tex.needsUpdate = true;
+    mat.map = tex;
+    mat.emissiveMap = tex;
+    mat.needsUpdate = true;
+    stats.loaded++;
+    if (revokeUrl) {
+      setTimeout(() => {
+        try { URL.revokeObjectURL(revokeUrl); } catch (_) {}
+      }, 4000);
+    }
+  };
+
+  // Load same-origin image WITHOUT crossOrigin='anonymous' so published cookie-protected hosts send session cookies!
+  const tryDirectImg = (idx) => {
+    if (idx >= candidates.length) {
+      tryFetchBlob(0);
+      return;
+    }
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      if (img.naturalWidth > 0) applyImage(img, null);
+      else tryDirectImg(idx + 1);
+    };
+    img.onerror = () => tryDirectImg(idx + 1);
+    img.src = candidates[idx];
+  };
+
+  // Fallback: fetch with credentials -> Blob -> local untainted ObjectURL
+  const tryFetchBlob = (idx) => {
+    if (idx >= candidates.length || typeof fetch !== 'function') {
+      stats.errors++;
+      return;
+    }
+    fetch(candidates[idx], { credentials: 'include' })
+      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((blob) => {
+        const objUrl = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          if (img.naturalWidth > 0) applyImage(img, objUrl);
+          else {
+            URL.revokeObjectURL(objUrl);
+            tryFetchBlob(idx + 1);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          tryFetchBlob(idx + 1);
+        };
+        img.src = objUrl;
+      })
+      .catch(() => tryFetchBlob(idx + 1));
+  };
+
+  tryDirectImg(0);
+  return tex;
+}
+
 export function getImageBillboardMaterials(maxAniso = 4) {
   if (_cachedBillboardMats) return _cachedBillboardMats;
-  const loader = new THREE.TextureLoader();
-  const stats = { total: BILLBOARD_IMAGE_URLS.length, loaded: 0, errors: 0 };
+  const stats = { total: BILLBOARD_FILES.length, loaded: 0, errors: 0 };
   if (typeof window !== 'undefined') window.__VICE_BILLBOARD_STATS__ = stats;
 
-  _cachedBillboardMats = BILLBOARD_IMAGE_URLS.map((url) => {
-    const tex = loader.load(
-      url,
-      () => { stats.loaded++; },
-      undefined,
-      () => { stats.errors++; }
-    );
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = Math.min(8, Math.max(1, maxAniso));
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    tex.wrapS = THREE.ClampToEdgeWrapping;
-    tex.wrapT = THREE.ClampToEdgeWrapping;
-    return new THREE.MeshStandardMaterial({
-      map: tex,
+  _cachedBillboardMats = BILLBOARD_FILES.map((file) => {
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
       emissive: new THREE.Color(0xffffff),
-      emissiveMap: tex,
-      emissiveIntensity: 0.42,
+      emissiveIntensity: 0.48,
       roughness: 0.44,
       metalness: 0.04
     });
+    const tex = loadBillboardTextureWithFallback(file, maxAniso, mat, stats);
+    mat.map = tex;
+    mat.emissiveMap = tex;
+    return mat;
   });
   return _cachedBillboardMats;
 }

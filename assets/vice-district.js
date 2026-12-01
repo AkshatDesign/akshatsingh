@@ -18,6 +18,8 @@
       num: '01',
       city: 'Ocean Beach',
       project: 'FixMyItch',
+      stat: '10,000+ founder problems · 3m 07s avg. session',
+      img: '/assets/images/mockup-fix-my-itch.webp',
       color: '#FF2E88',
       url: '/fix-my-itch/',
       liveUrl: 'https://razorpay.com/m/fix-my-itch/',
@@ -35,6 +37,8 @@
       num: '02',
       city: 'Starfish Island',
       project: 'Magic Checkout',
+      stat: '5× faster checkout · −36.4% RTO · 12 islands',
+      img: '/assets/images/mockup-magic-checkout-v3.webp',
       color: '#21E6D1',
       url: '/magic-checkout/',
       liveUrl: 'https://razorpay.com/magic-checkout/',
@@ -53,6 +57,8 @@
       num: '03',
       city: 'Downtown Vice',
       project: 'Agentic Payments',
+      stat: '5 breakpoints · 13+ launch partners · 0 bugs',
+      img: '/assets/images/mockup-agentic-payments.webp',
       color: '#FF8A2A',
       url: '/razorpay-agentic-payments/',
       liveUrl: 'https://razorpay.com/agentic-payments/',
@@ -71,6 +77,8 @@
       num: '04',
       city: 'Vice Point',
       project: 'India AI Impact',
+      stat: '4 live AI launches · 14-day summit sprint',
+      img: '/assets/images/mockup-ai-launches.webp',
       color: '#21E6D1',
       url: '/razorpay-ai-launches/',
       liveUrl: 'https://razorpay.com/m/india-ai-impact-summit-2026-razorpay-launches/',
@@ -88,6 +96,8 @@
       num: '05',
       city: 'Little Havana',
       project: 'Journey',
+      stat: '3 connected legs · live conflict resolution',
+      img: '/assets/images/journey-cover-v2.jpg',
       color: '#FFD36B',
       url: '/journey/',
       liveUrl: 'https://www.figma.com/design/xsINV0vO8eoy53lH5GeV0V/Journey-App---Multi-Travel-UI-Design---AKSHAT-SINGH?node-id=0-1&t=bRnfDkt2r72Zo9ve-1',
@@ -99,19 +109,60 @@
         { id: 'flow', label: 'Flow' },
         { id: 'screens', label: 'Prototype' }
       ]
+    },
+    {
+      key: 'razorsense',
+      stamp: 'razorsense',
+      num: '06',
+      city: 'Washington Beach',
+      project: 'RazorSense',
+      stat: '4 emotional states · 8 living Blade primitives',
+      img: '/assets/images/mockup-razorsense-v2.webp',
+      color: '#4F8BFF',
+      url: '/razorsense/',
+      liveUrl: 'https://razorpay.com/razorsense/',
+      liveLabel: 'Live Site ↗',
+      nav: [
+        { id: 'philosophy', label: 'Philosophy' },
+        { id: 'glyph', label: 'The Glyph' },
+        { id: 'flutes', label: 'The Flutes' },
+        { id: 'components', label: '8 Primitives' },
+        { id: 'build', label: 'Framer Build' }
+      ]
     }
   ];
 
+  const ARCHIVE_PAGE = {
+    key: 'archive',
+    isArchive: true,
+    city: 'Portfolio Vault',
+    project: 'Portfolio Archives',
+    color: '#FF2E88',
+    url: '/archive/',
+    liveUrl: '/',
+    liveLabel: '← Portfolio Home',
+    liveInternal: true,
+    nav: [
+      { id: 'ed-2026', label: "'26 Current" },
+      { id: 'ed-2024', label: "'24–25" },
+      { id: 'ed-2023', label: "'23" },
+      { id: 'ed-2022', label: "'22" },
+      { id: 'manifesto', label: 'Connect' }
+    ]
+  };
+
   const key = document.body && document.body.getAttribute('data-project');
-  const active = DISTRICTS.find(d => d.key === key);
+  const active = key === 'archive' ? ARCHIVE_PAGE : DISTRICTS.find(d => d.key === key);
   if (!active) return;
 
-  // Record Resident Pass stamp
+  // Record Resident Pass stamp (only for the 5 case study districts)
   let visited = new Set();
   try {
     visited = new Set(JSON.parse(localStorage.getItem('vc_stamps') || '[]'));
-    visited.add(active.stamp);
-    localStorage.setItem('vc_stamps', JSON.stringify([...visited]));
+    if (!active.isArchive && active.stamp) {
+      visited.add(active.stamp);
+      localStorage.setItem('vc_stamps', JSON.stringify([...visited]));
+    }
   } catch (_) {}
 
   /* ========================================================================
@@ -309,7 +360,7 @@
       `</nav>` +
       `<div class="vc-actions">` +
         `<button class="vo-nav-play" type="button" data-open-game title="Play Vice City Ocean Drive (Shift+G)"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span>Play Game</span></button>` +
-        `<a class="vc-cta" href="${active.liveUrl}" target="_blank" rel="noopener">${active.liveLabel}</a>` +
+        `<a class="vc-cta" href="${active.liveUrl}"${active.liveInternal ? '' : ' target="_blank" rel="noopener"'}>${active.liveLabel}</a>` +
         `<button class="vc-burger" type="button" aria-label="Toggle section menu" aria-expanded="false"><span><b></b><b></b><b></b></span></button>` +
       `</div>` +
     `</div>` +
@@ -320,6 +371,7 @@
   drawer.setAttribute('aria-label', 'Mobile section navigation');
   drawer.innerHTML =
     active.nav.map(item => `<a href="#${item.id}" data-sec="${item.id}"><span>${item.label}</span><span>→</span></a>`).join('') +
+    (active.isArchive ? '' : `<a href="/archive/"><span>Archive</span><span>→</span></a>`) +
     `<a href="#" data-open-game><span>Play Game</span><span>▶</span></a>` +
     `<a href="/#projects"><span>All Projects</span><span>←</span></a>`;
 
@@ -423,18 +475,34 @@
   /* ========================================================================
      3. 5-DISTRICT FAST-TRAVEL FOOTER BAR (.vc-travel)
      ======================================================================== */
+  const activeIdx = DISTRICTS.findIndex(d => d.key === active.key);
+  const nextDistrict = activeIdx >= 0 ? DISTRICTS[(activeIdx + 1) % DISTRICTS.length] : null;
+  const nextBannerHtml = nextDistrict
+    ? `<a class="vc-next" href="${nextDistrict.url}" style="--nc:${nextDistrict.color}">` +
+        `<div class="vc-next-thumb"><img src="${nextDistrict.img}" alt="${nextDistrict.project} preview" loading="lazy" referrerpolicy="no-referrer"></div>` +
+        `<div class="vc-next-body">` +
+          `<div class="vc-next-kicker">Up Next · District ${nextDistrict.num} · ${nextDistrict.city}</div>` +
+          `<div class="vc-next-title">${nextDistrict.project}</div>` +
+          `<div class="vc-next-stat">${nextDistrict.stat}</div>` +
+        `</div>` +
+        `<div class="vc-next-go">Next Case Study →</div>` +
+      `</a>`
+    : '';
+
   const travel = document.createElement('section');
   travel.className = 'vc-travel';
   travel.setAttribute('aria-label', 'Vice City District Fast Travel');
   travel.innerHTML =
     `<div class="vc-travel-in">` +
+      nextBannerHtml +
       `<div class="vc-travel-top">` +
         `<div>` +
-          `<div class="vc-travel-eyebrow">Vice City Districts · ${visited.size} / 5 Explored</div>` +
+          `<div class="vc-travel-eyebrow">Vice City Districts · ${visited.size} / ${DISTRICTS.length} Explored</div>` +
           `<h2 class="vc-travel-h">Explore Another District</h2>` +
         `</div>` +
         `<div class="vc-travel-acts">` +
           `<button class="vc-travel-home" type="button" data-open-game>Play Vice Drive</button>` +
+          (active.isArchive ? '' : `<a class="vc-travel-home" href="/archive/">Archive</a>`) +
           `<a class="vc-travel-home" href="/#projects">← Back to Portfolio</a>` +
         `</div>` +
       `</div>` +

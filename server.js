@@ -101,6 +101,18 @@ app.use(
   })
 );
 
+// Custom Vice City 404 fallback for unknown routes
+app.use((req, res) => {
+  res.status(404);
+  if (req.accepts('html') && !path.extname(req.path)) {
+    const notFoundPage = path.join(__dirname, '404.html');
+    if (fs.existsSync(notFoundPage)) {
+      return res.sendFile(notFoundPage);
+    }
+  }
+  return res.type('text/plain').send('404 Not Found');
+});
+
 if (!process.env.VERCEL) {
   app.listen(PORT, HOST, () => {
     console.log(`Server listening on http://${HOST}:${PORT}`);

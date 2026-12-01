@@ -19,7 +19,7 @@
   const INTRO_VIDEO_SRC = resolveAsset('./aistudio/vice-intro-loading.mp4');
   const INTRO_VIDEO_FALLBACK_SRC = resolveAsset('./aistudio/video-output-48E6302F-A817-4C11-AA9E-976B53580E70-1_23a49bf0.MP4');
   const INTRO_RJ_SRC = resolveAsset('./aistudio/Intro-RJ_902dec53.mp3');
-  const moduleUrl = resolveAsset('./vice-game-3d.js?v=52');
+  const moduleUrl = resolveAsset('./vice-game-3d.js?v=54');
 
   function isMobileViewport() {
     try {
